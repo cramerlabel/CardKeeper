@@ -12,24 +12,19 @@ import { flattenHistory } from './history';
 interface CribbageHistoryProps {
   /** From `buildHistorySections`: newest deal first. */
   sections: readonly HistorySection[];
-  onSelectScore: (id: string) => void;
+  /** Omit for a read-only list (rows are announced as plain text, not buttons). */
+  onSelectScore?: (id: string) => void;
 }
 
 interface RowViewProps {
   row: HistoryRow;
   fontSize: number;
-  onSelectScore: (id: string) => void;
+  onSelectScore?: (id: string) => void;
 }
 
 const RowView = memo(function RowView({ row, fontSize, onSelectScore }: RowViewProps) {
-  return (
-    <Pressable
-      onPress={() => onSelectScore(row.id)}
-      accessibilityRole="button"
-      accessibilityLabel={`${row.description}. ${row.playerName} now has ${row.total}.`}
-      accessibilityHint="Opens this score for editing"
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-    >
+  const content = (
+    <>
       <View
         style={[styles.swatch, { backgroundColor: laneColor(row.player) }]}
         importantForAccessibility="no-hide-descendants"
@@ -52,11 +47,31 @@ const RowView = memo(function RowView({ row, fontSize, onSelectScore }: RowViewP
       <Text maxFontSizeMultiplier={1.2} style={[styles.total, { fontSize }]}>
         {row.total}
       </Text>
+    </>
+  );
+  const label = `${row.description}. ${row.playerName} now has ${row.total}.`;
+
+  if (!onSelectScore) {
+    return (
+      <View accessible accessibilityLabel={label} style={styles.row}>
+        {content}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      onPress={() => onSelectScore(row.id)}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint="Opens this score for editing"
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      {content}
     </Pressable>
   );
 });
 
-/** Scores grouped under "Deal N" headers, newest first; tapping a score opens it for editing. */
+/** Scores grouped under "Deal N" headers, newest first; tapping a score opens it for editing (unless read-only). */
 export function CribbageHistory({ sections, onSelectScore }: CribbageHistoryProps) {
   const scale = useTextScale();
   const fontSize = scale(typography.body.fontSize);

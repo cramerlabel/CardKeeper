@@ -94,10 +94,10 @@ export function buildCribbageSummary(
   } else if (hasChampion) {
     const second = Math.max(...totals.filter((_, i) => i !== leaders[0]));
     headline = 'Game ended early';
-    subline = `${players[leaders[0]]} leads by ${plural(best - second, 'point')} after ${dealText}. ${noSkunk}`;
+    subline = `${players[leaders[0]]} leads by ${plural(best - second, 'point')} when the game ended in deal ${deals}. ${noSkunk}`;
   } else {
     headline = "It's a tie!";
-    subline = `Game ended early with ${joinNames(leaders.map((i) => players[i]))} level on ${best}. ${noSkunk}`;
+    subline = `Game ended early in deal ${deals} with ${joinNames(leaders.map((i) => players[i]))} level on ${best}. ${noSkunk}`;
   }
 
   const rows: SummaryRow[] = totals

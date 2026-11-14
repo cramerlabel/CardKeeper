@@ -151,13 +151,18 @@ describe('buildCribbageSummary', () => {
     expect(s.hasChampion).toBe(true);
     expect(s.headline).toBe('Game ended early');
     expect(s.subline).toBe(
-      'Alice leads by 57 points after 6 deals. Nobody reached 121, so no skunk applies.',
+      'Alice leads by 57 points when the game ended in deal 6. Nobody reached 121, so no skunk applies.',
     );
     expect(s.skunkNotes).toEqual([]);
     expect(s.rows.map((r) => [r.name, r.winner, r.emphasis, r.skunk])).toEqual([
       ['Alice', false, true, 'none'],
       ['Bob', false, false, 'none'],
     ]);
+  });
+
+  it('names the deal in progress instead of claiming it was completed when ended early', () => {
+    expect(summarize([12, 5], { deals: 1 }).subline).toContain('when the game ended in deal 1.');
+    expect(summarize([8, 8], { deals: 1 }).subline).toContain('Game ended early in deal 1 with');
   });
 
   it('does not skunk a trailing player when a 61 game ends early', () => {
@@ -181,7 +186,7 @@ describe('buildCribbageSummary', () => {
     expect(s.hasChampion).toBe(false);
     expect(s.headline).toBe("It's a tie!");
     expect(s.subline).toBe(
-      'Game ended early with Alice and Bob level on 60. Nobody reached 121, so no skunk applies.',
+      'Game ended early in deal 6 with Alice and Bob level on 60. Nobody reached 121, so no skunk applies.',
     );
     expect(s.rows.map((r) => [r.name, r.place, r.emphasis])).toEqual([
       ['Alice', 1, true],

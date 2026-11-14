@@ -80,6 +80,8 @@ storage key 'card-keeper/cribbage', version 1, history max 20 (newest first, fin
 | 9 | [step-09-game-over](./step-09-game-over/plan.md) | summary builder + `/cribbage/game-over` | 2, 6, 8 |
 | 10 | [step-10-qa-and-release](./step-10-qa-and-release/plan.md) | full verification, emulator QA, docs, version bump | all |
 
+**Status: all 10 steps complete.** Cribbage shipped in release **1.1.0 (versionCode 2)**; see the step 10 Handoff for QA results and the deferred items (tablet re-pass, real-device peg smoothness, the font-scale Activity-recreation crash).
+
 ## Session protocol (applies to every step)
 1. Read this overview, your step's `plan.md`, and the **Handoff** sections of every earlier step (they list the *actual* APIs and gotchas).
 2. Before touching Expo/RN APIs, check docs for SDK 58 (`https://docs.expo.dev/versions/v58.0.0/`, `https://docs.expo.dev/llms.txt`); do not rely on memory. Use `npx expo install <pkg>` for dependencies.

@@ -25,10 +25,26 @@ Verify everything end to end, fix defects found, and produce a release APK.
 - All checks green; QA matrix complete with no open blockers.
 - Release APK builds, is signed with the release key, installs over the previous version and keeps existing Gin Rummy data.
 
-## Handoff (fill in when done)
-- Final version / versionCode:
-- APK path and `apksigner` result:
-- QA results and screenshots list:
-- Deferred issues / future ideas (e.g. card-counting helper, 4-player teams):
+## Handoff
+- Final version / versionCode: **1.1.0 / 2** (`app.json`; `package.json` still says 1.0.0, it is not used for the build).
+- APK path and `apksigner` result: `dist/CardKeeper-1.1.0.apk` (git-ignored, 75 MB; ABIs `armeabi-v7a`, `arm64-v8a`, `x86_64`). `apksigner verify --print-certs`: verifies (v2 scheme), signer `CN=Steve, O=Card Keeper, C=US`, SHA-256 `118e4787…3eb9` — **identical to the 1.0.0 APK**; `aapt dump badging`: versionName 1.1.0, versionCode 2, not debuggable. Built with `npx expo prebuild --platform android --clean` + `./gradlew assembleRelease` (~17 min cold; Gradle warns that the daemon ran out of metaspace — harmless, but `org.gradle.jvmargs` could be raised).
+- Automated: `npm run lint`, `npm run typecheck` clean; `npm test` 31 suites / 468 tests (4 new); `npx expo-doctor` 20/20; `npx expo install --check` "Dependencies are up to date".
+- Code changes made in this step:
+  - Game-over screen: link-style **"Undo last score"** (confirmation alert "Reopen the game?", then `undoLastScore()` and back to the board; hidden when the result only exists in `history`). Tests in `cribbageGameOverScreen.test.tsx`.
+  - Early-end sublines now read "… leads by N points when the game ended in deal D." / "Game ended early in deal D with … level on N." (was "after D deals", which counted the deal in progress). Tests in `summary.test.ts`.
+- QA results (release 1.1.0 on the Pixel 7 API 35 emulator, 1080×2400, driven with `adb` + `uiautomator` dumps):
+  - **Upgrade**: clean install of the real 1.0.0 release APK, played a Gin game (incl. undo, GinaRummy 14 – Player 2 0), then `adb install -r` of 1.1.0 → versionCode 2 and the home screen's Continue card still showed "GinaRummy 14, Player 2 0. 1 hand played.".
+  - **Gin regression on 1.1.0**: continue, scoring (Gin hand = deadwood + 25), game over ("Player 2 wins! Reached 100 after 3 hands"), return to menu leaves no Continue card, rules page.
+  - **Cribbage on 1.1.0**: duplicate-name validation ("Players must have different names."), 2 players / 61 / chosen first dealer, His heels auto-targets the dealer for 2, scoring pegging/hand/crib/other, 61-game result ("Kim was skunked, finishing below 31."), "Review scores" + hardware back closes the list first, "Undo last score" from the result, edit (58 → 49) and delete (Kim 20 → 0) of scores, 3-player game with app kill + relaunch (Continue card kept 38/18/11), Next deal rotating the dealer, the real score modal to 121 → redirect → double-skunk result, "End game now" early result.
+  - **Font scale 1.5** (looked at screenshots): home, board (portrait and landscape), score modal (portrait and landscape; nothing important below the fold), game-over (portrait scrolls; landscape scrolls and keeps buttons + Undo link reachable). The landscape-board history is short but scrolls, so no header-button text-scale cap was added.
+  - **Accessibility** (uiautomator tree, i.e. what TalkBack reads): "Cribbage board. Sam 0, Kim 0. Sam is dealing.", "Sam: 0 points, dealer, has the crib", "Ann: 38 points, leading", "Cy +3 (Pegging). Cy now has 11.", result rows "Sam: 61 points, winner." / "Kim: 20 points, skunked.", "Game menu", "Back to menu", "Undo last score and reopen the game". No spoken TalkBack session.
+  - Screenshots added to `docs/qa/`: `cribbage-boardscreen-phone-{portrait,landscape}-3p-font15.png`, `cribbage-score-phone-{portrait,landscape}-3p-font15.png`, `cribbage-gameover-phone-{portrait,landscape}-3p-font15.png`, `cribbage-gameover-phone-portrait-3p-undo-link.png`, `cribbage-gameover-phone-portrait-3p-early-deal1.png`.
+- **Defect found, not fixed (pre-existing, not Cribbage-specific):** changing the system font size while the app is open recreates the Activity (`fontScale` is not in `android:configChanges`); tapping "Continue" a few seconds later on the heavily loaded software-GL emulator crashed with expo-router's `The imperative router is unavailable before the first render has finished.` (reproduced twice; cold starts at font scale 1.5 are fine). Candidate fix to investigate: add `fontScale` (and `density`) to `configChanges` via a config plugin, or guard the imperative `router` calls; needs a rebuild + retest, so deferred.
+- Deferred / not done:
+  - Tablet and small-phone re-pass of the final build (only the phone emulator was used; earlier steps' tablet screenshots still apply, the new Undo link was not checked on a tablet).
+  - Peg-animation smoothness on a real mid-range phone or hardware-GPU emulator (the emulators here use SwiftShader).
+  - Not re-run on the release build (covered by Jest tests only): an edit that changes the winner (truncation warning), saved-game replace prompt, ErrorBoundary reset clearing cribbage data, reduce-motion, haptics toggle, 3-player 61 game; spoken TalkBack check of "Next deal".
+  - iOS: the README documents running on an iPhone (Expo Go built with `eas go`, or a development build), but nothing was run on iOS (no Xcode or iPhone here).
+  - Future ideas: card-counting helper, 4-player teams, raise `org.gradle.jvmargs` metaspace.
 
-**Before ending:** commit `Cribbage step 10: QA and release 1.1.0` (or the chosen version).
+**Before ending:** commit `Cribbage step 10: QA and release 1.1.0`.

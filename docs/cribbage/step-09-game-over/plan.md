@@ -44,10 +44,10 @@ Celebrate the result, show final positions on the board, and offer next actions.
   - **"Review scores" decision**: the simpler option, an in-screen toggle (no navigation, no new route). It swaps the result for a read-only `CribbageHistory` ("All scores" + "Back to result" button); deals without scores (including the empty current deal) are dropped and every header says "dealt". Hardware back closes the list first, then leaves for the menu.
   - Board: `animate={false}`, keyed by game id, no `dealer`. Portrait: single column banner -> skunk callout -> table -> buttons -> board (buttons come before the board so they are reachable without scrolling on a phone; the top of the board peeks below them). Box = content width (capped 480 for 3 players, 560 for 2) with an aspect ratio of 1.25 / 1.7 computed in JS (Yoga applies `aspectRatio` before `maxWidth`, so a capped width kept the uncapped height). Landscape: two columns (banner + table + callout + buttons | board). Dense landscape (phones on their side): skunk label inline with the name, compact callout without the hint line, buttons in one row, and the board box exactly fills the safe-area height, so everything fits a 411 dp tall phone without scrolling.
   - "New game" goes to `/cribbage/setup`, which already prefills the last-used names (saved by setup on start).
-- Known issues:
-  - No "undo last score" on this screen (gin has one for hands); a mistaken winning score can currently only be fixed by starting over. Worth considering in step 10 or later: `undoLastScore()` already reopens a finished game.
-  - Early-end `deals` counts the deal in progress, so "after 1 deal" is also shown for a game ended during the first deal.
-  - Not checked: TalkBack output (row labels come from `describeRow`: "Bob: 90 points, skunked."), font scale 1.5, and the real score-entry path to 121 on the emulator (the screen was reached through a temporary seed route that wrote the same store state; the redirect from the board is covered by `cribbageBoardScreen.test.tsx`).
+- Known issues (all three addressed in step 10 — see its Handoff):
+  - ~~No "undo last score" on this screen~~ — added in step 10 (link-style "Undo last score" with a confirmation, like gin).
+  - ~~Early-end `deals` counts the deal in progress~~ — step 10 reworded the early-end sublines to "… when the game ended in deal N".
+  - ~~Not checked: TalkBack, font scale 1.5, real score-entry path to 121~~ — checked in step 10 (accessibility tree via uiautomator, font scale 1.5 portrait/landscape, real modal → redirect → result).
 - Updates made to later step plans: step 10 "Context from previous steps" (game-over notes, screenshots, open items).
 
 **Before ending:** update `step-10-qa-and-release/plan.md`; commit `Cribbage step 9: game over`.

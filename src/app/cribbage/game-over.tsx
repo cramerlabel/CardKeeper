@@ -1,6 +1,6 @@
 import { Redirect, Stack, router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { BackHandler, StyleSheet, Text, View } from 'react-native';
+import { Alert, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
@@ -131,6 +131,28 @@ export default function CribbageGameOverScreen() {
     );
   }
 
+  // History-only results (no currentGame) are not reopenable.
+  const canUndo = current?.status === 'finished';
+  const confirmUndo = () => {
+    const last = game.events[game.events.length - 1];
+    Alert.alert(
+      'Reopen the game?',
+      `${game.players[last.player]}'s last score (${last.points}) will be removed and play resumes from the previous scores.`,
+      [
+        { text: 'Keep result', style: 'cancel' },
+        {
+          text: 'Undo score',
+          style: 'destructive',
+          onPress: () => {
+            setLeaving(true);
+            useCribbageStore.getState().undoLastScore();
+            router.replace('/cribbage/board' as never);
+          },
+        },
+      ],
+    );
+  };
+
   const actionStyle = isDense ? styles.denseAction : undefined;
   const banner = (
     <WinnerBanner
@@ -142,20 +164,34 @@ export default function CribbageGameOverScreen() {
   const callout = <SkunkCallout notes={summary.skunkNotes} dense={isDense} />;
   const table = <ResultsTable rows={summary.rows} dense={isDense} />;
   const actions = (
-    <View style={isDense ? styles.denseActions : styles.actions}>
-      <Button label="New game" onPress={() => leave('/cribbage/setup')} style={actionStyle} />
-      <Button
-        label="Review scores"
-        variant="secondary"
-        onPress={() => setReviewing(true)}
-        style={actionStyle}
-      />
-      <Button
-        label="Back to menu"
-        variant="secondary"
-        onPress={() => leave('/')}
-        style={actionStyle}
-      />
+    <View style={styles.actions}>
+      <View style={isDense ? styles.denseActions : styles.actions}>
+        <Button label="New game" onPress={() => leave('/cribbage/setup')} style={actionStyle} />
+        <Button
+          label="Review scores"
+          variant="secondary"
+          onPress={() => setReviewing(true)}
+          style={actionStyle}
+        />
+        <Button
+          label="Back to menu"
+          variant="secondary"
+          onPress={() => leave('/')}
+          style={actionStyle}
+        />
+      </View>
+      {canUndo ? (
+        <Pressable
+          onPress={confirmUndo}
+          accessibilityRole="button"
+          accessibilityLabel="Undo last score and reopen the game"
+          style={styles.link}
+        >
+          <Text maxFontSizeMultiplier={1.3} style={styles.linkText}>
+            Undo last score
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 
@@ -219,6 +255,12 @@ const styles = StyleSheet.create({
   actions: { gap: spacing.md },
   denseActions: { flexDirection: 'row', gap: spacing.sm },
   denseAction: { flex: 1, paddingHorizontal: spacing.sm },
+  link: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  linkText: {
+    ...typography.bodyStrong,
+    color: colors.textSecondary,
+    textDecorationLine: 'underline',
+  },
   review: { gap: spacing.md },
   reviewHeader: {
     flexDirection: 'row',

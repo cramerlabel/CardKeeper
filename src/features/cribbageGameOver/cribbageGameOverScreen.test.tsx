@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { BackHandler, Dimensions, Text } from 'react-native';
+import { Alert, BackHandler, Dimensions, Text } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import CribbageGameOverScreen from '@/app/cribbage/game-over';
@@ -66,6 +66,16 @@ const press = (r: ReactTestRenderer, label: string) =>
   });
 const hasButton = (r: ReactTestRenderer, label: string) =>
   r.root.findAllByType(Button).some((b) => b.props.label === label);
+const findUndo = (r: ReactTestRenderer) =>
+  r.root.findAll(
+    (node) =>
+      node.props.accessibilityLabel === 'Undo last score and reopen the game' &&
+      typeof node.props.onPress === 'function',
+  )[0];
+const pressUndo = (r: ReactTestRenderer) =>
+  act(() => {
+    findUndo(r)!.props.onPress();
+  });
 const allText = (r: ReactTestRenderer) =>
   r.root.findAllByType(Text).map((node) => [node.props.children].flat().join(''));
 
@@ -252,6 +262,51 @@ describe('CribbageGameOverScreen actions', () => {
     expect(store().currentGame).toBeNull();
     expect(mockRedirect).not.toHaveBeenCalled();
     expect(r.root.findAllByType(WinnerBanner)).toHaveLength(0);
+  });
+
+  it('"Undo last score" reopens the game after confirming and returns to the board', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    finishWithAnnWinning();
+    const eventsBefore = store().currentGame!.events.length;
+    const r = await render();
+
+    pressUndo(r);
+    expect(alert).toHaveBeenCalledTimes(1);
+    const [title, message, buttons] = alert.mock.calls[0];
+    expect(title).toBe('Reopen the game?');
+    expect(message).toContain("Ann's last score");
+    // Nothing changes until the destructive button is chosen.
+    expect(store().currentGame!.status).toBe('finished');
+
+    act(() => {
+      buttons!.find((b) => b.style === 'destructive')!.onPress!();
+    });
+    expect(store().currentGame!.status).toBe('inProgress');
+    expect(store().currentGame!.events).toHaveLength(eventsBefore - 1);
+    expect(store().history).toHaveLength(0);
+    expect(mockReplace).toHaveBeenCalledWith('/cribbage/board');
+    expect(r.root.findAllByType(WinnerBanner)).toHaveLength(0);
+  });
+
+  it('"Undo last score" keeps the result when the confirmation is cancelled', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    finishWithAnnWinning();
+    const r = await render();
+    pressUndo(r);
+    const buttons = alert.mock.calls[0][2]!;
+    expect(buttons.find((b) => b.style === 'cancel')!.onPress).toBeUndefined();
+    expect(store().currentGame!.status).toBe('finished');
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it('offers no undo for a result that only exists in history', async () => {
+    finishWithAnnWinning();
+    act(() => {
+      store().abandonGame();
+    });
+    const r = await render();
+    expect(r.root.findByType(WinnerBanner).props.headline).toBe('Ann wins!');
+    expect(findUndo(r)).toBeUndefined();
   });
 
   it('"Review scores" shows a read-only list of every score and goes back to the result', async () => {

@@ -15,8 +15,8 @@ export { dealerOf, nextPlayer, passDirectionOf } from './players';
 export {
   ERROR_HEARTS_COUNT,
   ERROR_HEARTS_RANGE,
-  errorHeartsSum,
   ERROR_QUEEN_RANGE,
+  errorHeartsSum,
   isMoon,
   scoreHand,
   validateHand,

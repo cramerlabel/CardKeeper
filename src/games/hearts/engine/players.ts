@@ -12,8 +12,10 @@ export function nextPlayer(player: PlayerIndex): PlayerIndex {
   return ((player + 1) % PLAYER_COUNT) as PlayerIndex;
 }
 
+const PASS_CYCLE: readonly PassDirection[] = ['left', 'right', 'across', 'hold'];
+
 /** Pass direction for hand `handNumber` (1-based): left, right, across, hold, then repeat. */
 export function passDirectionOf(handNumber: number): PassDirection {
-  const cycle = (((handNumber - 1) % 4) + 4) % 4;
-  return (['left', 'right', 'across', 'hold'] as const)[cycle];
+  const length = PASS_CYCLE.length;
+  return PASS_CYCLE[(((handNumber - 1) % length) + length) % length];
 }

@@ -44,8 +44,18 @@ describe('validateHand', () => {
   });
 
   it('collects every error at once', () => {
-    const errors = validateHand(input([14, 0, 0, -1], 9 as never), config());
-    expect(errors).toEqual([ERROR_HEARTS_RANGE, ERROR_QUEEN_RANGE]);
+    expect(validateHand(input([14, 0, 0, -1], 9 as never), config())).toEqual([
+      ERROR_HEARTS_RANGE,
+      ERROR_QUEEN_RANGE,
+    ]);
+    expect(validateHand(input([5, 4, 3, 0], 9 as never), config())).toEqual([
+      errorHeartsSum(12),
+      ERROR_QUEEN_RANGE,
+    ]);
+    expect(validateHand({ hearts: [5, 4, 3] as never, queen: 9 as never }, config())).toEqual([
+      ERROR_HEARTS_COUNT,
+      ERROR_QUEEN_RANGE,
+    ]);
   });
 });
 
@@ -99,6 +109,19 @@ describe('scoreHand', () => {
     expect(result.raw).toEqual([26, 0, 0, 0]);
     expect(result.points).toEqual([-26, 0, 0, 0]);
     expect(result.shooter).toBe(0);
+  });
+
+  it('applies the moon rule to whichever player shoots', () => {
+    // Player 3 takes all 13 hearts and the queen.
+    const hand = input([0, 0, 0, 13], 3);
+    expect(scoreHand(hand, config('othersAdd')).points).toEqual([26, 26, 26, 0]);
+    expect(scoreHand(hand, config('shooterSubtracts')).points).toEqual([0, 0, 0, -26]);
+    expect(scoreHand(hand, config()).shooter).toBe(3);
+  });
+
+  it('returns independent raw and points arrays', () => {
+    const result = scoreHand(input([5, 4, 3, 1], 2), config());
+    expect(result.points).not.toBe(result.raw);
   });
 
   it('always totals 26 for non-moon hands', () => {

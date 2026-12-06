@@ -1,4 +1,4 @@
-import { PASS_LABELS, dealerOf, nextPlayer, passDirectionOf } from './index';
+import { dealerOf, nextPlayer, passDirectionOf } from './index';
 import type { PassDirection, PlayerIndex } from './index';
 
 describe('dealerOf', () => {
@@ -45,16 +45,5 @@ describe('passDirectionOf', () => {
     expect(passDirectionOf(5)).toBe('left');
     expect(passDirectionOf(8)).toBe('hold');
     expect(passDirectionOf(9)).toBe('left');
-  });
-});
-
-describe('PASS_LABELS', () => {
-  it('labels every direction', () => {
-    expect(PASS_LABELS).toEqual({
-      left: 'Pass left',
-      right: 'Pass right',
-      across: 'Pass across',
-      hold: 'No pass',
-    });
   });
 });

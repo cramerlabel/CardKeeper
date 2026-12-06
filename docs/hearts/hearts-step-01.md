@@ -26,11 +26,11 @@ Create the pure, fully tested building blocks of the Hearts engine under `src/ga
 `npm run lint && npm run typecheck && npm test -- hearts`
 
 ## Handoff (fill in when done)
-- Files created:
-- Final exported API (note any deviations from the overview contract):
-- Validation error constants:
-- Scoring decisions/ambiguities resolved (esp. moon detection, negative points):
-- Gotchas:
-- Updates made to later step plans:
+- Files created: `src/games/hearts/engine/{types,config,players,scoring,index}.ts`, `config.test.ts`, `players.test.ts`, `scoring.test.ts` (100% stmt/branch/func/line coverage of the engine).
+- Final exported API (matches the overview contract; additions marked +): `PLAYER_COUNT`, `HEARTS_PER_HAND`, `QUEEN_POINTS`, `HAND_POINTS`, `DEFAULT_TARGET`, `DEFAULT_MOON_RULE`, `getConfig(target, moonRule = 'othersAdd')`, `TARGET_OPTIONS` (`{value,label}[]`), `MOON_RULE_OPTIONS` (`{value,label,caption}[]`), `PASS_LABELS` (`Record<PassDirection,string>`), `dealerOf`, `nextPlayer`, `passDirectionOf`, `validateHand`, `isMoon`, `scoreHand`; + types `PlayerIndex`, `MoonRule`, `PassDirection`, `TargetScore` (+), `HeartsConfig`, `GameContext`, `HandInput`, `HandScore` (+), `HandRecord`; + option types `TargetOption`, `MoonRuleOption` (+). `validateHand(input, config)` takes the config but currently ignores it (kept for signature stability; step 2+ may use it).
+- Validation error constants: `ERROR_HEARTS_COUNT` ("Enter hearts taken for all 4 players."), `ERROR_HEARTS_RANGE` ("Hearts taken must be a whole number from 0 to 13."), `ERROR_QUEEN_RANGE` ("Choose who took the queen of spades."), and **`errorHeartsSum(sum)` is a function, not a constant** (message embeds the current sum: "Hearts must add up to 13 — currently N."). `validateHand` returns errors in this order: hearts count → hearts range → hearts sum → queen range. The sum error is suppressed when a range error is present (the sum would be meaningless).
+- Scoring decisions/ambiguities resolved: moon = `hearts[queen] === 13` (queen holder took all hearts); `scoreHand` returns `raw` (hearts + 13 for queen holder, always sums to 26), `points` (moon rule applied: `othersAdd` → shooter 0, others +26 each; `shooterSubtracts` → shooter −26, others 0), and `shooter`. `isMoon(input)` exported separately for the UI.
+- Gotchas: a "hand total is 26" invariant test must avoid cases where one player has all 13 hearts (that is a moon → 39 or 0+26·3). `getConfig` defaults `moonRule` to `'othersAdd'`.
+- Updates made to later step plans: none needed — step 2's context section already matches the real API.
 
 **Before ending:** update `hearts-step-02.md` ("Context from previous steps") with the real API and commit `Hearts step 1: engine foundations`.

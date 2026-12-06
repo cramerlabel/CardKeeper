@@ -4,6 +4,8 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./
 
 ## Context from previous steps
 - Components/builders from step 6 (player panel, pass badge, history, `rankPlayers`), hand-entry route from step 7 (`/hearts/hand`, `?handId=`), store + selectors (step 3), saved-games home wiring and reuse verdict (step 4), setup (step 5).
+- Step 4 saved-games wiring is already present in `src/app/index.tsx`: `buildSavedGames` receives Hearts `{ players, totals, handCount }`, its Continue card shows four names/totals in a 2×2 grid, and discard calls `useHeartsStore.getState().abandonGame()`. The card is withheld by the registry's `available` flag, so this step's flip unlocks it. `ContinueGameCard` is unchanged visually for 2–3 players.
+- Step 4 says to build Hearts-specific score/history components, while reusing the generic `GameMenu`; do not try to force Hearts into Gin's `ScorePanel` or `HandHistory`.
 - Reference screen: `src/app/gin/scoreboard.tsx` plus `src/features/scoreboard/{GameMenu,useTextScale}`: focus-based redirect to game-over, hydration guard, responsive portrait/landscape layouts, menu, confirmations. Mirror it (and `src/app/spades/scoreboard.tsx` / cribbage's board if present).
 - `/hearts/game-over` is built in step 9. Use `router.replace('/hearts/game-over' as never)`; implement the focus redirect now exactly like gin (it only fires when a game finishes). Until step 9 a finished game may sit on the scoreboard.
 - Registry entry `hearts` is `available: false`; this step flips it.

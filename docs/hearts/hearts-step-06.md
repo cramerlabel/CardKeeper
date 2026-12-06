@@ -5,6 +5,7 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [2](./
 ## Context from previous steps
 - Engine: `computeHandResults` (per-hand dealer, pass direction, raw/points, shooter, totals), `computeResult` (ranking, stats), `dealerOf`, `passDirectionOf`, `PASS_LABELS`; store selectors `selectHandResults`, `selectTotals`, `selectDealer`, `selectHandNumber`, `selectPassDirection`, `selectResult`.
 - Reference UI: `src/features/scoreboard/{ScorePanel,HandHistory,GameMenu,history,useTextScale}.ts*` (+ `history.test.ts`), and Spades' `src/features/spadesScoreboard/*` if landed.
+- Step 4 reuse verdict: build separate `HeartsPlayerPanel` / `HeartsHistory` components because the existing `ScorePanel` and `HandHistory` encode Gin's higher-score progress, `handsWon`, deadwood and two-player row shape. Reuse `GameMenu` unchanged.
 - No screen is built in this step — step 8 assembles these pieces. Build and unit-test the pure logic, and build the presentational components so they can be dropped into the screen.
 - **Hearts is lowest-wins**: "leader" = lowest total; progress toward the target is a *danger* indicator (the closer to the target, the worse). Don't reuse gin's "progress to win" styling as-is.
 

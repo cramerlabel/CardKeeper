@@ -9,7 +9,7 @@ import { colors, spacing, typography } from '@/theme';
 
 interface ContinueGameCardProps {
   gameName: string;
-  /** 2–3 players; `totals` is in the same order. */
+  /** 2–4 players; `totals` is in the same order. */
   players: readonly string[];
   totals: readonly number[];
   /** Short progress text such as "3 hands played". */
@@ -47,14 +47,14 @@ export function ContinueGameCard({
       </View>
       <Text style={styles.title}>{gameName}</Text>
       <View
-        style={styles.scoreRow}
+        style={[styles.scoreRow, players.length === 4 && styles.scoreGrid]}
         accessible
         accessibilityLabel={`${players.map((p, i) => `${p} ${totals[i]}`).join(', ')}. ${progressLabel}.`}
       >
         {players.map((name, i) => (
           <Fragment key={i}>
             {i > 0 && players.length === 2 && <Text style={styles.vs}>vs</Text>}
-            <View style={styles.player}>
+            <View style={[styles.player, players.length === 4 && styles.gridPlayer]}>
               <Text style={styles.playerName} numberOfLines={1}>
                 {name}
               </Text>
@@ -87,7 +87,9 @@ const styles = StyleSheet.create({
   label: { ...typography.label, color: colors.gold },
   title: { ...typography.heading, color: colors.textPrimary },
   scoreRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  scoreGrid: { flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.sm },
   player: { flex: 1, alignItems: 'center' },
+  gridPlayer: { flex: 0, width: '46%' },
   playerName: { ...typography.caption, color: colors.textSecondary },
   score: { ...typography.title, color: colors.cream },
   vs: { ...typography.caption, color: colors.textSecondary },

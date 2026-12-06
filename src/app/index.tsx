@@ -14,6 +14,12 @@ import {
   useCribbageStore,
 } from '@/games/cribbage/store';
 import {
+  selectHasSavedGame as selectHasSavedHearts,
+  selectTotals as selectHeartsTotals,
+  useHeartsHydrated,
+  useHeartsStore,
+} from '@/games/hearts/store';
+import {
   selectHasSavedGame as selectHasSavedGin,
   selectTotals as selectGinTotals,
   useGinHydrated,
@@ -26,6 +32,8 @@ import { useResponsive } from '@/hooks/useResponsive';
 import { useSettingsStore } from '@/settings';
 import { colors, radius, spacing, typography } from '@/theme';
 import { haptics } from '@/utils/haptics';
+
+const heartsAvailable = games.find((game) => game.id === 'hearts')?.available === true;
 
 export default function HomeScreen() {
   const { scale, width, height } = useResponsive();
@@ -42,6 +50,10 @@ export default function HomeScreen() {
   const cribbageSaved = useCribbageStore(selectHasSavedCribbage);
   const cribbageGame = useCribbageStore((s) => s.currentGame);
   const cribbageTotals = useCribbageStore(selectCribbageTotals);
+  const heartsHydrated = useHeartsHydrated();
+  const heartsSaved = useHeartsStore(selectHasSavedHearts);
+  const heartsGame = useHeartsStore((s) => s.currentGame);
+  const heartsTotals = useHeartsStore(selectHeartsTotals);
 
   const savedGames = useMemo(
     () =>
@@ -54,6 +66,14 @@ export default function HomeScreen() {
           cribbageHydrated && cribbageSaved && cribbageGame
             ? { players: cribbageGame.players, totals: cribbageTotals, deal: cribbageGame.deal }
             : null,
+        hearts:
+          heartsAvailable && heartsHydrated && heartsSaved && heartsGame
+            ? {
+                players: heartsGame.players,
+                totals: heartsTotals,
+                handCount: heartsGame.hands.length,
+              }
+            : null,
       }),
     [
       ginHydrated,
@@ -64,12 +84,17 @@ export default function HomeScreen() {
       cribbageSaved,
       cribbageGame,
       cribbageTotals,
+      heartsHydrated,
+      heartsSaved,
+      heartsGame,
+      heartsTotals,
     ],
   );
 
   const discardActions: Record<SavedGameId, () => void> = {
     ginRummy: () => useGinStore.getState().abandonGame(),
     cribbage: () => useCribbageStore.getState().abandonGame(),
+    hearts: () => useHeartsStore.getState().abandonGame(),
   };
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
   const setHapticsEnabled = useSettingsStore((s) => s.setHapticsEnabled);

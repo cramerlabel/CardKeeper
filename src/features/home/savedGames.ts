@@ -1,4 +1,4 @@
-export type SavedGameId = 'ginRummy' | 'cribbage';
+export type SavedGameId = 'ginRummy' | 'cribbage' | 'hearts';
 
 export interface SavedGameSummary {
   gameId: SavedGameId;
@@ -22,10 +22,17 @@ interface SavedCribbageGame {
   deal: number;
 }
 
+interface SavedHeartsGame {
+  players: readonly string[];
+  totals: readonly number[];
+  handCount: number;
+}
+
 export interface SavedGameSources {
   /** Pass null when there is no in-progress game (or the store is not hydrated yet). */
   ginRummy: SavedGinGame | null;
   cribbage: SavedCribbageGame | null;
+  hearts: SavedHeartsGame | null;
 }
 
 /** "A", "A and B", "A, B and C". */
@@ -35,7 +42,11 @@ export function formatNameList(names: readonly string[]): string {
 }
 
 /** In-progress games to offer on the home screen, in a stable order. */
-export function buildSavedGames({ ginRummy, cribbage }: SavedGameSources): SavedGameSummary[] {
+export function buildSavedGames({
+  ginRummy,
+  cribbage,
+  hearts,
+}: SavedGameSources): SavedGameSummary[] {
   const saved: SavedGameSummary[] = [];
   if (ginRummy) {
     saved.push({
@@ -55,6 +66,16 @@ export function buildSavedGames({ ginRummy, cribbage }: SavedGameSources): Saved
       totals: cribbage.totals,
       progressLabel: `Deal ${cribbage.deal}`,
       continueRoute: '/cribbage/board',
+    });
+  }
+  if (hearts) {
+    saved.push({
+      gameId: 'hearts',
+      gameName: 'Hearts',
+      players: hearts.players,
+      totals: hearts.totals,
+      progressLabel: `${hearts.handCount} ${hearts.handCount === 1 ? 'hand' : 'hands'} played`,
+      continueRoute: '/hearts/scoreboard',
     });
   }
   return saved;

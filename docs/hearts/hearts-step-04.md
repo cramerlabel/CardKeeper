@@ -30,10 +30,19 @@ Everything that must exist before building Hearts screens, without making Hearts
 `npm run lint && npm run typecheck && npm test`
 
 ## Handoff (fill in when done)
-- Files created/changed:
-- Final signatures (saved-games builder, `ContinueGameCard` with 4 players, name helpers):
-- Reuse verdict for `ScorePanel` / `HandHistory` / `GameMenu` / `WinnerBanner` / `ScoreBreakdown`:
-- Gotchas:
-- Updates made to later step plans:
+- Files created/changed: `src/games/rules/hearts.ts`, `src/games/rules/rules.test.ts`, `src/games/registry.ts` (+ test), `src/features/home/savedGames.ts` (+ test), `src/features/home/ContinueGameCard.tsx` (+ test), `src/features/setup/playerNames.ts` (+ test), `src/app/index.tsx`, and `src/app/_layout.tsx`.
+- Final signatures:
+  - `buildSavedGames({ ginRummy, cribbage, hearts }): SavedGameSummary[]`; Hearts input is `{ players: readonly string[], totals: readonly number[], handCount: number }`, and its output route is `/hearts/scoreboard`. `SavedGameId` now includes `'hearts'`, ordered after gin and cribbage.
+  - `ContinueGameCard({ gameName, players: readonly string[], totals: readonly number[], progressLabel, onContinue, onDiscard })` now accepts 2–4 players. Two- and three-player rendering is unchanged; four players use a wrapping 2×2 grid, all names/totals remain in the accessibility label, and action buttons still stack at enlarged font scale.
+  - Name helpers now export `HEARTS_NAMES_STORAGE_KEY = 'card-keeper/hearts/last-names'`. `loadLastNameList(storage, key, maxPlayers = MAX_LIST_PLAYERS)` keeps Cribbage's existing 2–3 default; Hearts calls it with `maxPlayers = 4`. `validateNameList` accepts any list length and flags a duplicate on the later field.
+  - Home subscribes to `useHeartsHydrated`, `selectHasSavedGame`, `selectTotals`, and `currentGame`; discard calls `useHeartsStore.getState().abandonGame()`. The saved card is withheld while the Hearts registry entry is unavailable, so Step 8's `available` flip unlocks it. The root ErrorBoundary reset also calls `clear()`.
+- Reuse verdict:
+  - `ScorePanel`: do not reuse for Hearts. Its `handsWon`, "higher is better" leading state and target progress are Gin-specific; build a Hearts player panel for lowest-wins and danger progress.
+  - `HandHistory`: do not reuse. Its row model and table labels are specific to Gin deadwood, two-player winner/points and two totals; build `HeartsHistory`.
+  - `GameMenu`: reuse unchanged; its action-list API is game-neutral.
+  - `WinnerBanner`: reuse unchanged; `headline`, `subline` and `hasChampion` support a four-player result.
+  - `ScoreBreakdown`: do not reuse. It is a two-column table typed around Gin's `BreakdownRow`/`Pair`; Hearts step 9 should build a four-player ranked result.
+- Gotchas: Hearts stays `available: false`, so the registry card remains coming soon even though the home saved-game path is wired. Four-name persistence must pass `4` as the third `loadLastNameList` argument; omitting it intentionally preserves Cribbage's 2–3 player limit. Hearts rule constants, target choices, moon captions and the documented scoring example are all derived from the engine.
+- Updates made to later step plans: `hearts-step-05.md`, `hearts-step-06.md`, `hearts-step-08.md`, and `hearts-step-09.md` now record the actual helper signatures and component reuse verdict.
 
 **Before ending:** update `hearts-step-05.md`, `hearts-step-06.md`, `hearts-step-08.md`, `hearts-step-09.md` with real signatures and the reuse verdict; commit `Hearts step 4: rules, registry, shared UI`.

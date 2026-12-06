@@ -1,5 +1,6 @@
 import {
   CRIBBAGE_NAMES_STORAGE_KEY,
+  HEARTS_NAMES_STORAGE_KEY,
   MAX_NAME_LENGTH,
   NAMES_STORAGE_KEY,
   effectiveName,
@@ -88,6 +89,12 @@ describe('validateNameList', () => {
     expect(v.errors).toEqual([null, null, expect.stringMatching(/different/)]);
   });
 
+  it('flags duplicate names among four players on the later field', () => {
+    const v = validateNameList(['Ann', 'Bob', 'Cy', ' ann ']);
+    expect(v.valid).toBe(false);
+    expect(v.errors).toEqual([null, null, null, expect.stringMatching(/different/)]);
+  });
+
   it('flags a name that collides with another default', () => {
     expect(validateNameList(['Player 3', '', '']).valid).toBe(false);
   });
@@ -109,6 +116,14 @@ describe('last-used name lists', () => {
     await saveLastNameList(['Ann', 'Bob'], storage, key);
     expect(await loadLastNameList(storage, key)).toEqual(['Ann', 'Bob']);
     expect(await loadLastNames(storage)).toBeNull();
+  });
+
+  it('round-trips four Hearts names when four is allowed', async () => {
+    const storage = memoryStorage();
+    const names = ['Ann', 'Bob', 'Cy', 'Dee'];
+    await saveLastNameList(names, storage, HEARTS_NAMES_STORAGE_KEY);
+    expect(await loadLastNameList(storage, HEARTS_NAMES_STORAGE_KEY, 4)).toEqual(names);
+    expect(await loadLastNameList(storage, HEARTS_NAMES_STORAGE_KEY)).toBeNull();
   });
 
   it('returns null for missing, corrupt or wrongly sized data', async () => {

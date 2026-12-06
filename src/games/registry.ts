@@ -22,8 +22,8 @@ export const games: GameDefinition[] = [
   {
     id: 'hearts',
     name: 'Hearts',
-    description: 'Avoid the hearts and the queen of spades.',
-    route: '/hearts',
+    description: 'Lowest score wins. Track hearts, the queen and shooting the moon.',
+    route: '/hearts/setup',
     icon: 'cards-heart-outline',
     playerCount: 4,
     available: false,

@@ -12,6 +12,14 @@ describe('game registry', () => {
     expect(getGame('cribbage')?.route).toBe('/cribbage/setup');
   });
 
+  it('keeps Hearts coming soon while pointing it at its future setup route', () => {
+    expect(getGame('hearts')).toMatchObject({
+      route: '/hearts/setup',
+      available: false,
+      playerCount: 4,
+    });
+  });
+
   it('looks games up by id', () => {
     expect(getGame('ginRummy')?.name).toBe('Gin Rummy');
     expect(getGame('missing')).toBeUndefined();

@@ -1,6 +1,7 @@
 export const MAX_NAME_LENGTH = 20;
 export const NAMES_STORAGE_KEY = 'card-keeper/gin-rummy/last-names';
 export const CRIBBAGE_NAMES_STORAGE_KEY = 'card-keeper/cribbage/last-names';
+export const HEARTS_NAMES_STORAGE_KEY = 'card-keeper/hearts/last-names';
 export const MIN_LIST_PLAYERS = 2;
 export const MAX_LIST_PLAYERS = 3;
 
@@ -79,17 +80,18 @@ export function validateNameList(raw: readonly string[]): NameListValidation {
   return { valid: errors.every((e) => e === null), errors, names };
 }
 
-/** Returns the saved names (2–3 players), or null when nothing (valid) was stored. Never throws. */
+/** Returns a saved name list up to maxPlayers (2–3 by default). Never throws. */
 export async function loadLastNameList(
   storage: NameStorage,
   key: string,
+  maxPlayers = MAX_LIST_PLAYERS,
 ): Promise<string[] | null> {
   try {
     const parsed: unknown = JSON.parse((await storage.getItem(key)) ?? 'null');
     if (
       Array.isArray(parsed) &&
       parsed.length >= MIN_LIST_PLAYERS &&
-      parsed.length <= MAX_LIST_PLAYERS &&
+      parsed.length <= maxPlayers &&
       parsed.every((n) => typeof n === 'string')
     ) {
       return parsed.map((n: string) => n.slice(0, MAX_NAME_LENGTH));

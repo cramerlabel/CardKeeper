@@ -6,6 +6,7 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [2](./
 - Engine `computeResult(hands, ctx)` ⇒ `{ winner, ranking, totals, margin, handsPlayed, stats }` (see step 2 Handoff for behaviour when nobody has won and for tied leaders); store `selectResult`, `finishGame`, `abandonGame`, `startGame`, `history`.
 - The scoreboard redirects to `/hearts/game-over` when the game finishes (step 8).
 - Reference: `src/app/gin/game-over.tsx`, `src/features/gameOver/{WinnerBanner,ScoreBreakdown,summary}.ts*` + `summary.test.ts` (and the cribbage/spades game-over screens if present — reuse whatever generalisation they did).
+- Step 4 reuse verdict: reuse `WinnerBanner` unchanged. Do not reuse `ScoreBreakdown`; it is fixed to two players and Gin's `BreakdownRow`/`Pair`, so build a Hearts-specific four-player ranked result.
 - Register in `src/app/_layout.tsx`: `<Stack.Screen name="hearts/game-over" options={{ animation: 'fade' }} />`.
 
 ## Goal

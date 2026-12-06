@@ -3,7 +3,7 @@
 Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./hearts-step-03.md) and [4](./hearts-step-04.md).
 
 ## Context from previous steps
-- Store: `useHeartsStore.startGame({ names, target, moonRule, firstDealer })`, `selectHasSavedGame`, `useHeartsHydrated`.
+- Store: call `useHeartsStore.getState().startGame({ names, target, moonRule, firstDealer })`. It returns `ActionResult`; `names` is a four-item tuple of seating-order names and invalid count/target/moon-rule/dealer values produce user-presentable errors. `useHeartsHydrated` gates reads of persisted state and `selectHasSavedGame` is true only for an in-progress current game.
 - Shared: `NameField` (`src/features/setup/NameField.tsx`), list-based name helpers with the hearts key `card-keeper/hearts/last-names`, `SegmentedControl`, `Button`, `Card`, `ScreenContainer`, engine `TARGET_OPTIONS` / `MOON_RULE_OPTIONS`.
 - Reference screens: `src/app/gin/setup.tsx` and (if present) `src/app/cribbage/setup.tsx` and `src/app/spades/setup.tsx` (keyboard handling, saved-game guard, rules link, last-names prefill, random first dealer via an injectable `random` fn, pure `buildSetup` helper in `src/features/setup/*Setup.ts`). Mirror them.
 - Hearts is still `available: false`; reach the screen by deep link (`cardkeeper://hearts/setup`) or direct navigation. Do **not** flip `available` here.

@@ -7,7 +7,7 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [1](./
 - If Spades step 4 landed first, its changes (4-name support, spades storage key, ContinueGameCard behaviour for 4 columns, reuse verdict) already exist — add Hearts alongside, don't redo them.
 - Hearts rules page already exists (`src/games/rules/hearts.ts`, registered in `rules/index.ts`). `rules.test.ts` requires sections titled exactly `Goal` and `Winning the game` and at least one section with `scoring` rows for every registry game, plus per-game sync checks (see the gin/cribbage ones).
 - Registry entry `hearts` currently has `route: '/hearts'`, `playerCount: 4`, `available: false`.
-- Store API (step 3): `useHeartsStore.getState().clear()`, `selectHasSavedGame`, `currentGame` shape `HeartsGame`.
+- Store API (step 3): persisted `useHeartsStore`, `useHeartsHydrated`, and the typed `HeartsGame` `{ id, startedAt, players: [string,string,string,string], target, moonRule, firstDealer, hands, status }`. `startGame`, `addHand`, `updateHand`, `undoLastHand` and `finishGame` return `ActionResult`; `abandonGame`/`clear` return `void`. Exported selectors are `selectContext`, `selectHandResults`, `selectTotals`, `selectResult`, `selectDealer`, `selectHandNumber`, `selectPassDirection`, `selectIsGameOver` and `selectHasSavedGame`; the dealer/number/pass selectors describe the next hand and return `null` when no game exists. Saved-game wiring can use `useHeartsStore.getState().clear()` for resets and `abandonGame()` for discard.
 
 ## Goal
 Everything that must exist before building Hearts screens, without making Hearts playable (it stays `available: false`; nothing may link to a missing route).

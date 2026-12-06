@@ -30,10 +30,24 @@ A persisted `useHeartsStore` with the actions/selectors from the overview contra
 `npm run lint && npm run typecheck && npm test -- hearts`
 
 ## Handoff (fill in when done)
-- Files created:
+- Files created: `src/games/hearts/store/{types,persistence,createHeartsStore,selectors,index}.ts` and `createHeartsStore.test.ts`.
 - Final store API (deviations from the overview contract):
+  - `useHeartsStore` persists `HeartsState` as `{ currentGame, history }` at `card-keeper/hearts`, version 1.
+  - `StartGameOptions` is `{ names: readonly [string, string, string, string], target: 50 | 100 | 150, moonRule, firstDealer: PlayerIndex }`; `startGame(options)` returns `ActionResult` and validates the runtime player count, target, moon rule and dealer.
+  - `HeartsGame` has `players` as a four-item tuple plus `target`, `moonRule`, `firstDealer`, `hands` and `status`.
+  - Actions: `startGame`, `addHand`, `updateHand`, `undoLastHand`, `finishGame` return `ActionResult`; `abandonGame` and `clear` return `void`.
+  - Selectors: `selectContext`, `selectHandResults`, `selectTotals`, `selectResult`, `selectIsGameOver`, `selectHasSavedGame`, `selectDealer`, `selectHandNumber`, `selectPassDirection`. The dealer/number/pass selectors describe the **next** hand and return `null` with no game; derived array/object selectors return stable references.
+  - `createHeartsStore(storage)` is exported for isolated storage tests; `useHeartsHydrated()` reports persisted hydration completion.
 - Behaviour notes (`updateHand` reopening a finished game, early finish):
+  - `addHand` rejects finished games, auto-finishes on a unique lowest total once someone reaches the target, and records that game in newest-first history.
+  - `updateHand` and `undoLastHand` replay every input with `rebuildHands`, renumber, truncate hands after the deciding hand, then explicitly re-request in-progress status. A formerly finished game reopens and leaves history when the edited/remaining hands are undecided.
+  - `finishGame` permits an early finish only after at least one hand. `selectIsGameOver` remains the engine outcome (so it is false after an early finish), while `computeResult` retains `winner: null` and ranking for the current leader/tie.
+  - History is finished games only, newest first, capped at 20. `abandonGame` preserves existing history; `clear` removes both the current game and history.
 - Gotchas:
-- Updates made to later step plans:
+  - Hydration validates and rebuilds all hands from their inputs; stored record numbers and extra/tampered scoring fields are ignored. Invalid games are dropped without throwing.
+  - A tied lowest total intentionally does not finish the game even while other players are at/above the target.
+  - Selector memoisation is keyed by the hands-array identity; all store commits replace the array for hand mutations, while the context cache is keyed by setup (`target`, `moonRule`, `firstDealer`).
+  - Safe persistence storage converts failed reads into empty hydration and reports failed writes through the existing `console.warn`.
+- Updates made to later step plans: `hearts-step-04.md` and `hearts-step-05.md` now document the real four-player `StartGameOptions`, exported store/hydration/selectors and `ActionResult` behavior.
 
 **Before ending:** update `hearts-step-04.md` and `hearts-step-05.md` with the real API (`startGame` options, `clear`, selectors) and commit `Hearts step 3: store`.

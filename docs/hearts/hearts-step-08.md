@@ -10,7 +10,12 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./
   - `buildHeartsHistory(handResults, players)`, `rankPlayers(totals)`, and `dangerLevel` from `history.ts`. `HeartsHistoryRow` has `id`, `handNumber`, dealer/pass data, queen data, four `scores: { points, total }`, optional `shooter`, and `cleanPlayers`.
   - For each panel, pass `rankPlayers(totals)[player]`; use the next dealer from `selectDealer` and the latest hand result's `points[player]` for `lastHandPoints`.
   - `HandResult` now includes the explicit `queen` index used by the history builder.
-- Hand-entry route from step 7 (`/hearts/hand`, `?handId=`), store + selectors (step 3), saved-games home wiring and reuse verdict (step 4), setup (step 5).
+- Hand-entry route from step 7:
+  - `/hearts/hand` opens an empty form for the next hand.
+  - `/hearts/hand?handId=<record id>` prefills that record for editing.
+  - It snapshots the game at mount, previews edits from totals before the hand, returns with `router.back()`, and falls back to `/hearts/setup` if a direct deep link has no navigation history. Keep the future scoreboard's calls aligned with that contract: Enter hand has no query, history rows pass the stable `HandRecord.id`.
+  - `previewScores(...)` returns `{ points, newTotals, shooter, isMoon, endsGame, winner } | null`; this is for the entry modal, not a store replacement.
+- Store + selectors (step 3), saved-games home wiring and reuse verdict (step 4), setup (step 5).
 - Step 4 saved-games wiring is already present in `src/app/index.tsx`: `buildSavedGames` receives Hearts `{ players, totals, handCount }`, its Continue card shows four names/totals in a 2×2 grid, and discard calls `useHeartsStore.getState().abandonGame()`. The card is withheld by the registry's `available` flag, so this step's flip unlocks it. `ContinueGameCard` is unchanged visually for 2–3 players.
 - Step 4 says to build Hearts-specific score/history components, while reusing the generic `GameMenu`; do not try to force Hearts into Gin's `ScorePanel` or `HandHistory`.
 - Reference screen: `src/app/gin/scoreboard.tsx` plus `src/features/scoreboard/{GameMenu,useTextScale}`: focus-based redirect to game-over, hydration guard, responsive portrait/landscape layouts, menu, confirmations. Mirror it (and `src/app/spades/scoreboard.tsx` / cribbage's board if present).

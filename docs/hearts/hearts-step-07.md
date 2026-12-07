@@ -36,11 +36,15 @@ A fast, error-resistant way to enter how many hearts each player took and who to
 `npm run lint && npm run typecheck && npm test`; emulator check (reach the route by deep link `cardkeeper://hearts/hand` after starting a game from `/hearts/setup`, since the scoreboard does not exist yet).
 
 ## Handoff (fill in when done)
-- Files created/changed:
-- Route params and navigation contract (`handId`):
-- Helper signatures (`toHandInput`, `previewScores`, `shootMoon`, ...):
-- UI decisions (auto-complete behaviour, moon shortcut, player ordering):
-- Gotchas:
-- Updates made to later step plans:
+- Files created/changed: `src/features/heartsHandEntry/{handEntry.ts,handEntry.test.ts,HeartsStepper.tsx,QueenPicker.tsx,MoonShortcut.tsx,HandPreviewSummary.tsx,components.test.tsx,heartsHandScreen.test.tsx}`; `src/app/hearts/hand.tsx`; `src/app/_layout.tsx`; `src/utils/haptics.ts`.
+- Route params and navigation contract (`handId`): `/hearts/hand` adds the next hand. `/hearts/hand?handId=<id>` edits that existing record; array query values are normalised to the first value. The route takes a mount snapshot so saving/rebuilding the store cannot redirect or flash a different preview. It returns with `router.back()` and falls back to `/hearts/setup` when opened directly without history. The root stack registers the route with `slide_from_bottom`.
+- Helper signatures:
+  - `initEmpty()`, `initFromHand(record)`, `setHearts(form, player, value)`, `setQueen(form, queen)`, `shootMoon(player)`.
+  - `heartsRemaining(form)`, `toHandInput(form): HandInput | null`, `validateForm(form, config): { hearts: [error|null × 4]; queen; form }`, `canScore(form)`.
+  - `previewScores(form, config, previousTotals)` returns `{ points, newTotals, shooter, isMoon, endsGame, winner } | null` and delegates single-hand scoring/outcome to `scoreHand` / `getOutcome`.
+  - `HeartsHandForm` contains the required `hearts` and `queen` fields plus optional `suggested?: PlayerIndex` to preserve the provenance of an auto-filled fourth value.
+- UI decisions (auto-complete behaviour, moon shortcut, player ordering): players stay in the game's seating order. An empty stepper's minus enters `0` and plus enters `1`; entered values are clamped to 0–13. Once exactly three values sum to at most 13, the fourth is filled and dashed/highlighted as "Suggested". Editing another value recalculates that suggestion; touching the suggested stepper makes it explicit. The moon button expands four player choices and fills 13/0/0/0 plus the queen for the chosen player. The form scrolls while Cancel/Save hand stay pinned. Phones use full-width steppers; landscape/tablet use a 2×2 grid and four queen chips in one row.
+- Gotchas: `canScore`/`previewScores` reject an incomplete, out-of-range or non-13 form, while `toHandInput` intentionally performs only structural conversion so validation can report the exact total. Edit preview totals are computed from `game.hands.slice(0, editing.number - 1)`, not the live totals after all hands. The haptics utility now exposes `selection()` for steppers/chips in addition to `tap`, `success` and `warning`.
+- Updates made to later step plans: `hearts-step-08.md` now records the actual add/edit route, query parameter, direct-open fallback, helper return shape, and that history rows should open the route with `handId`.
 
 **Before ending:** update `hearts-step-08.md` with the route contract; commit `Hearts step 7: hand entry`.

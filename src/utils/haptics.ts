@@ -10,6 +10,9 @@ export const haptics = {
   tap: () => {
     if (enabled()) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(ignore);
   },
+  selection: () => {
+    if (enabled()) Haptics.selectionAsync().catch(ignore);
+  },
   success: () => {
     if (enabled())
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(ignore);

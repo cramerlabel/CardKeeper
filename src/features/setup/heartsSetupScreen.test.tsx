@@ -196,6 +196,27 @@ describe('HeartsSetupScreen', () => {
     ]);
   });
 
+  it('prefills the latest finished game players after its current game is cleared', async () => {
+    act(() => {
+      const started = useHeartsStore.getState().startGame({
+        names: ['Ann', 'Bob', 'Cy', 'Dee'],
+        target: 100,
+        moonRule: 'othersAdd',
+        firstDealer: 0,
+      });
+      if (!started.ok) throw new Error(started.errors.join(' '));
+      const added = useHeartsStore.getState().addHand({ hearts: [3, 4, 2, 4], queen: 1 });
+      if (!added.ok) throw new Error(added.errors.join(' '));
+      useHeartsStore.getState().finishGame();
+      useHeartsStore.getState().abandonGame();
+    });
+
+    const renderer = await render();
+    expect(
+      nameFields(renderer).map((field: { props: TextInputProps }) => field.props.value),
+    ).toEqual(['Ann', 'Bob', 'Cy', 'Dee']);
+  });
+
   it('does not overwrite a typed name with late saved-name loading', async () => {
     await AsyncStorage.setItem(
       HEARTS_NAMES_STORAGE_KEY,

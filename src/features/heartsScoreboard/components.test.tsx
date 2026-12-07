@@ -68,6 +68,20 @@ describe('Hearts scoreboard components', () => {
     expect(renderer.root.findByProps({ children: 'No hands yet' })).toBeTruthy();
   });
 
+  it('renders history rows as plain content without an edit action', () => {
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(<HeartsHistory rows={[ROW]} players={PLAYERS} />);
+    });
+    expect(
+      renderer.root.findByProps({
+        accessibilityLabel:
+          'Hand 1. Dealer Alice. Pass left. Queen of spades: Cara. Alice +5, total 5; Bob +4, total 4; Cara +16, total 16; Dee +1, total 1.',
+      }),
+    ).toBeTruthy();
+    expect(renderer.root.findAllByProps({ accessibilityRole: 'button' })).toHaveLength(0);
+  });
+
   it('uses short headers for compact score columns', () => {
     expect(compactPlayerName('Alice')).toBe('ALI');
     expect(compactPlayerName('Mary Jane')).toBe('MJ');

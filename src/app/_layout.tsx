@@ -50,6 +50,7 @@ export default function RootLayout() {
         <Stack.Screen name="cribbage/score" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="cribbage/game-over" options={{ animation: 'fade' }} />
         <Stack.Screen name="hearts/hand" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="hearts/game-over" options={{ animation: 'fade' }} />
       </Stack>
     </SafeAreaProvider>
   );

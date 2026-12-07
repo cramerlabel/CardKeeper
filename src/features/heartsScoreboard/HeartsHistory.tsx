@@ -13,7 +13,8 @@ interface HeartsHistoryProps {
   /** Newest-first rows from `buildHeartsHistory`. */
   rows: readonly HeartsHistoryRow[];
   players: readonly [string, string, string, string];
-  onPressHand: (handId: string) => void;
+  /** Omit for a read-only list (rows are announced as plain text, not buttons). */
+  onPressHand?: (handId: string) => void;
   showTotals?: boolean;
 }
 
@@ -23,7 +24,7 @@ interface RowViewProps {
   pointSize: number;
   metaSize: number;
   showTotals: boolean;
-  onPressHand: (handId: string) => void;
+  onPressHand?: (handId: string) => void;
 }
 
 function signedPoints(points: number): string {
@@ -61,14 +62,8 @@ const RowView = memo(function RowView({
   showTotals,
   onPressHand,
 }: RowViewProps) {
-  return (
-    <Pressable
-      onPress={() => onPressHand(row.id)}
-      accessibilityRole="button"
-      accessibilityLabel={describeHand(row, players)}
-      accessibilityHint="Opens this hand for editing"
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-    >
+  const content = (
+    <>
       <View style={styles.scoreRow}>
         <Text
           maxFontSizeMultiplier={1.2}
@@ -125,6 +120,27 @@ const RowView = memo(function RowView({
       >
         Dlr {row.dealerName} · {row.passLabel}
       </Text>
+    </>
+  );
+  const label = describeHand(row, players);
+
+  if (!onPressHand) {
+    return (
+      <View accessible accessibilityLabel={label} style={styles.row}>
+        {content}
+      </View>
+    );
+  }
+
+  return (
+    <Pressable
+      onPress={() => onPressHand(row.id)}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint="Opens this hand for editing"
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      {content}
     </Pressable>
   );
 });

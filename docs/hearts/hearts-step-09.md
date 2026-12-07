@@ -28,9 +28,11 @@ Celebrate the winner, show the final ranking and highlights, and offer next acti
 `npm run lint && npm run typecheck && npm test`; emulator walkthrough (use target 50 in setup to finish quickly).
 
 ## Handoff (fill in when done)
-- Files created/changed:
-- "Review hands" decision:
-- Known issues:
-- Updates made to later step plans:
+- Files created/changed: `src/features/heartsGameOver/{summary.ts,summary.test.ts,HeartsResults.tsx,heartsGameOverScreen.test.tsx}`, `src/app/hearts/game-over.tsx`; `src/features/heartsScoreboard/HeartsHistory.tsx` now supports a read-only mode; `src/app/hearts/setup.tsx` prefills the latest finished game's player names; `src/features/heartsScoreboard/components.test.tsx`, `src/features/setup/heartsSetupScreen.test.tsx`, and `src/app/_layout.tsx` updated.
+- Final summary contract: `buildHeartsSummary(result, players, config)` returns `{ winner, leaders, hasChampion, headline, subline, rows, highlights }`. `rows` retain engine competition ranks and per-player stats, while `emphasis` is reserved for the actual winner. Highlights contain only populated `moons`, `queens`, `bestHand`, and `worstHand` sections. Early finishes always have no champion: one leader gets "Game ended early"; tied leaders get a joined-name tie headline.
+- "Review hands" decision: "Review hands" replaces the result body with a same-screen, read-only `HeartsHistory` rendered without `onPressHand`. "Back to result" and the first hardware-back press close the review; a later hardware-back leaves the result for home.
+- Leaving/history behaviour: finished games remain newest-first in `history` and out of Continue via `selectHasSavedGame === false`. Leaving clears `currentGame`; history-only deep links show `history[0]`; in-progress games redirect to `/hearts/scoreboard`. "New game" opens `/hearts/setup`, which seeds names from the latest finished Hearts game.
+- Known issues: automated portrait/short-landscape, guards, history fallback, actions, read-only review and name-prefill coverage is green. Emulator walkthrough and phone/tablet visual QA remain for step 10.
+- Updates made to later step plans: `hearts-step-10.md` now includes game-over ranking/highlight copy, 50-point walkthrough, landscape/font-scale review, history fallback, Continue-card, review-mode and setup-prefill QA.
 
 **Before ending:** update `hearts-step-10.md`; commit `Hearts step 9: game over`.

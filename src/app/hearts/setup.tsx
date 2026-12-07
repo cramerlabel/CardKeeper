@@ -46,10 +46,14 @@ const TARGET_SEGMENTS = TARGET_OPTIONS.map((option) => ({
 export default function HeartsSetupScreen() {
   const hydrated = useHeartsHydrated();
   const startGame = useHeartsStore((state) => state.startGame);
+  const recentPlayers = useHeartsStore((state) => state.history[0]?.players ?? null);
   const { width, isLandscape } = useResponsive();
   const sideBySide = isLandscape || width >= MEDIUM_MIN_WIDTH;
 
-  const [rawNames, setRawNames] = useState<string[]>(() => Array<string>(PLAYER_COUNT).fill(''));
+  const prefilled = recentPlayers !== null;
+  const [rawNames, setRawNames] = useState<string[]>(() =>
+    recentPlayers ? [...recentPlayers] : Array<string>(PLAYER_COUNT).fill(''),
+  );
   const [target, setTarget] = useState<TargetScore>(DEFAULT_TARGET);
   const [moonRule, setMoonRule] = useState<MoonRule>(DEFAULT_MOON_RULE);
   const [dealer, setDealer] = useState<FirstDealerChoice>('random');
@@ -58,6 +62,7 @@ export default function HeartsSetupScreen() {
 
   useEffect(() => {
     let active = true;
+    if (prefilled) return () => undefined;
     void loadLastNameList(AsyncStorage, HEARTS_NAMES_STORAGE_KEY, PLAYER_COUNT).then((saved) => {
       if (!active || !saved || edited.current) return;
       setRawNames(Array.from({ length: PLAYER_COUNT }, (_, index) => saved[index] ?? ''));
@@ -65,7 +70,7 @@ export default function HeartsSetupScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [prefilled]);
 
   const { valid, errors, names: effectiveNames } = validateNameList(rawNames);
   const targetCaption =

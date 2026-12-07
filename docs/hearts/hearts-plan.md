@@ -55,7 +55,7 @@ validateHand(input, config): string[]                       // collects all erro
 scoreHand(input, config): { raw: [n,n,n,n]; points: [n,n,n,n]; shooter: PlayerIndex | null }
 createHandRecord(id, number, input, config): HandRecord     // throws InvalidHandError
 rebuildHands(entries: {id, input}[], ctx): HandRecord[]     // renumber, truncate after the deciding hand
-computeHandResults(hands, ctx): HandResult[]                // per hand: dealer, pass, raw, points, shooter, totalsAfter
+computeHandResults(hands, ctx): HandResult[]                // per hand: dealer, pass, queen, raw, points, shooter, totalsAfter
 computeTotals(hands, ctx): [n,n,n,n]
 getOutcome(totals, config): { over: boolean; winner: PlayerIndex | null }
 isGameOver(hands, ctx): boolean

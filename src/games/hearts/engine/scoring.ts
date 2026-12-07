@@ -90,6 +90,7 @@ export function computeHandResults(hands: readonly HandRecord[], ctx: GameContex
       number: hand.number,
       dealer: dealerOf(hand.number, ctx.firstDealer),
       pass: passDirectionOf(hand.number),
+      queen: hand.input.queen,
       raw,
       points,
       shooter,

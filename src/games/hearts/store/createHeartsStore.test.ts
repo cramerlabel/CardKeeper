@@ -113,6 +113,7 @@ describe('heartsStore', () => {
         number: 1,
         dealer: 3,
         pass: 'left',
+        queen: 2,
         raw: [5, 4, 16, 1],
         points: [5, 4, 16, 1],
         totalsAfter: [5, 4, 16, 1],

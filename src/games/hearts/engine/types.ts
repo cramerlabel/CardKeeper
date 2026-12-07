@@ -52,6 +52,8 @@ export interface HandResult {
   number: number;
   dealer: PlayerIndex;
   pass: PassDirection;
+  /** The player who took the queen of spades. */
+  queen: PlayerIndex;
   /** hearts + 13 for the queen holder; always sums to 26. */
   raw: [number, number, number, number];
   /** Points actually scored after the moon rule. */

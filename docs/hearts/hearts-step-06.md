@@ -28,11 +28,30 @@ The reusable scoreboard building blocks for Hearts: four player score panels and
 `npm run lint && npm run typecheck && npm test`
 
 ## Handoff (fill in when done)
-- Files created/changed:
+- Files created/changed: `src/features/heartsScoreboard/{history.ts,history.test.ts,HeartsPlayerPanel.tsx,PassDirectionBadge.tsx,DealerBadge.tsx,HeartsHistory.tsx,components.test.tsx}`; extended `HandResult` with `queen` in the Hearts engine and carried it through `computeHandResults`.
 - Component props (final signatures):
+  - `HeartsPlayerPanel({ name, total, target, rank, leading, tiedLeader, dealer, lastHandPoints?, dense?, style? })`
+  - `PassDirectionBadge({ handNumber, direction, dense? })`
+  - `DealerBadge({ name?, dense? })`
+  - `HeartsHistory({ rows, players: readonly [string,string,string,string], onPressHand, showTotals? })`; `showTotals` defaults to `true`.
+  - Pure helpers: `buildHeartsHistory(handResults, players)`, `rankPlayers(totals)`, `dangerLevel(total, target)`.
 - History row shape:
-- Whether `ScorePanel` was reused or a separate panel built, and why:
+  ```ts
+  {
+    id; handNumber; dealer; dealerName; pass; passLabel;
+    queen; queenTakerName;
+    scores: [{ points; total }, { points; total }, { points; total }, { points; total }];
+    shooter?: PlayerIndex; cleanPlayers: PlayerIndex[];
+  }
+  ```
+  Rows are newest first. Positive/negative points remain numeric and are formatted with a sign only in the UI. `cleanPlayers` means the player's moon-rule-adjusted score was `0` or less.
+- Whether `ScorePanel` was reused or a separate panel built, and why: a separate `HeartsPlayerPanel` was built. Gin's panel models a higher-is-better target and `handsWon`; Hearts needs lowest-total leader state and warning/danger target progress.
 - Gotchas:
-- Updates made to later step plans:
+  - `HandResult.queen` is now explicit. It cannot be reconstructed reliably from `raw` because a 13-heart non-queen hand can make the raw points ambiguous.
+  - `rankPlayers` uses competition ranks (`1, 1, 3, 4`), and every tied lowest player gets `leading: true` plus `tiedLeader: true`.
+  - Danger starts at 75% of the target and becomes danger at 90% (50: 38/45, 100: 75/90, 150: 113/135); negative totals remain `none`.
+  - Compact history headers use two initials for multi-word names and the first three characters (uppercased when shortened) for one-word names. This rule is used below 600dp or at system font scale above 1.15; full names remain in accessibility labels.
+  - The panel's crown and leader border use the warning colour, while positive progress/deltas and danger fills preserve the tested contrast on the card/track tokens.
+- Updates made to later step plans: `hearts-step-08.md` now names the exact imports/props and explains how to feed ranks, latest deltas and the newest-first history rows.
 
 **Before ending:** update `hearts-step-08.md` with the real component props; commit `Hearts step 6: scoreboard components`.

@@ -191,11 +191,13 @@ describe('computeHandResults', () => {
     // Hand 2: player 3 takes all 13 hearts and the queen.
     const hands = records(input([5, 4, 3, 1], 2), input([0, 0, 0, 13], 3));
     const [first, second] = computeHandResults(hands, ctx());
+    expect(first.queen).toBe(2);
     expect(first.raw).toEqual([5, 4, 16, 1]);
     expect(first.points).toEqual([5, 4, 16, 1]);
     expect(first.shooter).toBeNull();
     expect(first.totalsAfter).toEqual([5, 4, 16, 1]);
     expect(second.raw).toEqual([0, 0, 0, 26]);
+    expect(second.queen).toBe(3);
     expect(second.points).toEqual([26, 26, 26, 0]);
     expect(second.shooter).toBe(3);
     expect(second.totalsAfter).toEqual([31, 30, 42, 1]);

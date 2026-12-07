@@ -3,7 +3,14 @@
 Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./hearts-step-03.md), [4](./hearts-step-04.md), [6](./hearts-step-06.md), [7](./hearts-step-07.md).
 
 ## Context from previous steps
-- Components/builders from step 6 (player panel, pass badge, history, `rankPlayers`), hand-entry route from step 7 (`/hearts/hand`, `?handId=`), store + selectors (step 3), saved-games home wiring and reuse verdict (step 4), setup (step 5).
+- Components/builders from step 6:
+  - `HeartsPlayerPanel` from `src/features/heartsScoreboard/HeartsPlayerPanel.tsx`: `{ name, total, target, rank, leading, tiedLeader, dealer, lastHandPoints?, dense?, style? }`.
+  - `PassDirectionBadge`: `{ handNumber, direction, dense? }`.
+  - `HeartsHistory`: `{ rows, players: readonly [string,string,string,string], onPressHand, showTotals? }` (`showTotals` defaults to `true`); rows already arrive newest first.
+  - `buildHeartsHistory(handResults, players)`, `rankPlayers(totals)`, and `dangerLevel` from `history.ts`. `HeartsHistoryRow` has `id`, `handNumber`, dealer/pass data, queen data, four `scores: { points, total }`, optional `shooter`, and `cleanPlayers`.
+  - For each panel, pass `rankPlayers(totals)[player]`; use the next dealer from `selectDealer` and the latest hand result's `points[player]` for `lastHandPoints`.
+  - `HandResult` now includes the explicit `queen` index used by the history builder.
+- Hand-entry route from step 7 (`/hearts/hand`, `?handId=`), store + selectors (step 3), saved-games home wiring and reuse verdict (step 4), setup (step 5).
 - Step 4 saved-games wiring is already present in `src/app/index.tsx`: `buildSavedGames` receives Hearts `{ players, totals, handCount }`, its Continue card shows four names/totals in a 2×2 grid, and discard calls `useHeartsStore.getState().abandonGame()`. The card is withheld by the registry's `available` flag, so this step's flip unlocks it. `ContinueGameCard` is unchanged visually for 2–3 players.
 - Step 4 says to build Hearts-specific score/history components, while reusing the generic `GameMenu`; do not try to force Hearts into Gin's `ScorePanel` or `HandHistory`.
 - Reference screen: `src/app/gin/scoreboard.tsx` plus `src/features/scoreboard/{GameMenu,useTextScale}`: focus-based redirect to game-over, hydration guard, responsive portrait/landscape layouts, menu, confirmations. Mirror it (and `src/app/spades/scoreboard.tsx` / cribbage's board if present).
@@ -16,7 +23,7 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./
 ## Tasks
 1. Header: back chevron, "Hearts", subtitle "Hand N · game to 100" (target from config; lowest score wins), menu button.
 2. Four player panels (step 6) in a 2×2 grid (portrait phone) or a single row / left column (landscape, tablet) fed by `selectTotals`, `selectDealer`, `selectResult().ranking`; lowest total highlighted as leader.
-3. Pass-direction banner for the upcoming hand ("Hand 3 · Pass across", "No pass this hand") and the dealer ("Dealer: Bob").
+3. Pass-direction banner for the upcoming hand ("Hand 3 · Pass across", "No pass this hand") via `PassDirectionBadge`; the player panel already contains its dealer badge.
 4. Primary action **"Enter hand"** (opens `/hearts/hand`).
 5. History (step 6) below/beside; tapping a row opens `/hearts/hand?handId=<id>`.
 6. Menu (`GameMenu`): Undo last hand, End game now, Abandon game, How to play (`openRules('hearts')`), Back to menu — same confirmations as gin.

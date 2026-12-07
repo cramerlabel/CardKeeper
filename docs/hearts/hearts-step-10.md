@@ -5,6 +5,7 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of **all** earl
 ## Context from previous steps
 - Hearts is fully playable (setup, scoreboard, hand entry, game-over). No new native dependencies were added for Hearts, so a native Android regeneration should only be needed if other games (e.g. cribbage `react-native-svg`) added some since the last release — check `git log` and `package.json`.
 - Existing QA conventions: screenshots in `docs/qa/` (phone/small/tablet, portrait/landscape, font scale 1.5), release process in `README.md` ("Building the release APK", "Bumping the version"), Android toolchain notes in the root `step-0.md`/`step-9.md`/`step-10.md` (JDK 17, `ANDROID_HOME`, emulator `emulator-5554`).
+- Step 8 layout contract: at 360×740 portrait all four panels and Enter hand remain on screen while history scrolls independently; tablet portrait places four panels in one row, while landscape uses a 2×2 panel column beside history. Verify the inline pass/action header on 740×360 landscape and system font scale 1.5 at 360×740. Home now exposes Hearts setup and its four-player Continue card (all names/totals, resume and discard).
 
 ## Goal
 Verify Hearts end to end, fix what's found, update docs, and cut a release build.

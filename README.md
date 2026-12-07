@@ -1,6 +1,6 @@
 # Card Keeper
 
-Card-game score keeper for Android phones and tablets, built with Expo (SDK 58) and Expo Router. Gin Rummy and Cribbage are playable (Cribbage includes a racetrack board drawn with `react-native-svg`); Hearts, Spades and Euchre are "coming soon" placeholders with rules pages. The shipped build is the Android APK; iPhones are supported for development only (see below).
+Card-game score keeper for Android phones and tablets, built with Expo (SDK 58) and Expo Router. Gin Rummy, Cribbage and Hearts are playable (Cribbage includes a racetrack board drawn with `react-native-svg`); Spades and Euchre are "coming soon" placeholders with rules pages. The shipped build is the Android APK; iPhones are supported for development only (see below).
 
 ## Development
 

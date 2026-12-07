@@ -26,7 +26,7 @@ export const games: GameDefinition[] = [
     route: '/hearts/setup',
     icon: 'cards-heart-outline',
     playerCount: 4,
-    available: false,
+    available: true,
   },
   {
     id: 'spades',

@@ -46,10 +46,10 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./
 `npm run lint && npm run typecheck && npm test`; emulator walkthrough, portrait + landscape, phone + tablet.
 
 ## Handoff (fill in when done)
-- Files created/changed:
-- Layout breakpoints/decisions:
-- What the game-over screen needs (selectors/routes):
-- Known issues:
-- Updates made to later step plans:
+- Files created/changed: `src/app/hearts/scoreboard.tsx`, `src/features/heartsScoreboard/heartsScoreboardScreen.test.tsx`, `src/features/home/homeScreen.test.tsx`, `src/games/registry.ts` (+ test), and `README.md`.
+- Layout breakpoints/decisions: compact portrait uses a 2×2 panel grid with the pass banner, Enter hand action and independently scrolling history stacked vertically. Tablet portrait (`MEDIUM_MIN_WIDTH`, 600dp) uses one row of four panels. Landscape keeps the pass banner and Enter hand action in the header, then places a 2×2 panel column beside independently scrolling history; short landscape uses dense 104dp panels and reduced container spacing. Large system fonts are kept within the panels' `maxFontSizeMultiplier={1.2}` constraints.
+- What the game-over screen needs (selectors/routes): the scoreboard calls `router.replace('/hearts/game-over' as never)` from `useFocusEffect` when the current game's `status` becomes `finished`. Step 9 should continue to use `useHeartsStore(selectResult)`, the finished `currentGame`, and `history`; leaving game-over must clear/replace `currentGame` so home does not offer it as resumable.
+- Known issues: `/hearts/game-over` is intentionally deferred to Step 9, so a finished Hearts game can remain on the scoreboard until that route exists. Automated verification covers the 360×740 phone layout and 740×360 landscape, including font scale 1.5; visual emulator QA remains for Step 10.
+- Updates made to later step plans: `hearts-step-09.md` now records the exact focus redirect and leaving/history contract; `hearts-step-10.md` includes scoreboard-specific layout, home-loop and font-scale QA.
 
 **Before ending:** update `hearts-step-09.md` and `hearts-step-10.md`; commit `Hearts step 8: scoreboard screen`.

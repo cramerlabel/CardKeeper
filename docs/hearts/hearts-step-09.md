@@ -4,7 +4,8 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [2](./
 
 ## Context from previous steps
 - Engine `computeResult(hands, ctx)` ⇒ `{ winner, ranking, totals, margin, handsPlayed, stats }` (see step 2 Handoff for behaviour when nobody has won and for tied leaders); store `selectResult`, `finishGame`, `abandonGame`, `startGame`, `history`.
-- The scoreboard redirects to `/hearts/game-over` when the game finishes (step 8).
+- The scoreboard redirects with `router.replace('/hearts/game-over' as never)` from `useFocusEffect` when the current game's `status` becomes `finished` (step 8). Finished games remain in both `currentGame` and `history`; every game-over action that leaves must clear or replace `currentGame` so `selectHasSavedGame` stays false and the home Continue card remains hidden.
+- Step 8 exposes the game-over route from hand-entry saves, early finish and initial focus of an already-finished saved game. The scoreboard uses `selectResult` for live ranking and `selectTotals`, `selectDealer`, `selectHandNumber`, `selectPassDirection` and `selectHandResults` for the playing screen.
 - Reference: `src/app/gin/game-over.tsx`, `src/features/gameOver/{WinnerBanner,ScoreBreakdown,summary}.ts*` + `summary.test.ts` (and the cribbage/spades game-over screens if present — reuse whatever generalisation they did).
 - Step 4 reuse verdict: reuse `WinnerBanner` unchanged. Do not reuse `ScoreBreakdown`; it is fixed to two players and Gin's `BreakdownRow`/`Pair`, so build a Hearts-specific four-player ranked result.
 - Register in `src/app/_layout.tsx`: `<Stack.Screen name="hearts/game-over" options={{ animation: 'fade' }} />`.

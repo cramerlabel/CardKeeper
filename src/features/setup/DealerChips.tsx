@@ -1,21 +1,18 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { PlayerIndex } from '@/games/cribbage/engine';
 import { colors, radius, spacing, typography } from '@/theme';
 
-import type { FirstDealerChoice } from './cribbageSetup';
-
-interface DealerChipsProps {
+interface DealerChipsProps<T extends number> {
   players: readonly string[];
-  value: FirstDealerChoice;
-  onChange: (value: FirstDealerChoice) => void;
+  value: T | 'random';
+  onChange: (value: T | 'random') => void;
 }
 
 /** One chip per player plus "Random"; chips wrap so long names and large fonts never overflow. */
-export function DealerChips({ players, value, onChange }: DealerChipsProps) {
-  const options: { value: FirstDealerChoice; label: string; description: string }[] = [
+export function DealerChips<T extends number>({ players, value, onChange }: DealerChipsProps<T>) {
+  const options: { value: T | 'random'; label: string; description: string }[] = [
     ...players.map((name, index) => ({
-      value: index as PlayerIndex,
+      value: index as T,
       label: name,
       description: `${name} deals first`,
     })),

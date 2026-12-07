@@ -34,10 +34,12 @@ Read [hearts-plan.md](./hearts-plan.md) first, then the Handoffs of steps [3](./
 `npm run lint && npm run typecheck && npm test`; manual run on emulator/device.
 
 ## Handoff (fill in when done)
-- Files created:
+- Files created: `src/app/hearts/setup.tsx`, `src/features/setup/heartsSetup.ts`, `src/features/setup/heartsSetup.test.ts`, and `src/features/setup/heartsSetupScreen.test.tsx`.
 - Setup helper signatures:
-- How you reached the screen for testing:
-- Gotchas:
-- Updates made to later step plans:
+  - `resolveFirstDealer(choice: PlayerIndex | 'random', random?: () => number): PlayerIndex`
+  - `buildSetup(raw: { names: readonly string[]; target: TargetScore; moonRule: MoonRule; dealer: FirstDealerChoice }, random?: () => number): { valid; errors; names: [string,string,string,string]; target; moonRule; firstDealer }`
+- How you reached the screen for testing: direct route component import in the Hearts setup Jest screen suite; on a device it is reachable through `cardkeeper://hearts/setup`.
+- Gotchas: `/hearts/scoreboard` is still created in step 8, so replacement navigation remains `router.replace('/hearts/scoreboard' as never)`. The player and option columns sit side by side in landscape or at `MEDIUM_MIN_WIDTH` (600dp), while 360dp portrait stays compact and scrollable. `DealerChips` is now generic over the seating-index union so its existing Cribbage use remains 2–3 players while Hearts can select player 4. Name persistence passes the required third argument of `4`.
+- Updates made to later step plans: none; the helper and screen consume the step 3 store API without changing later contracts.
 
 **Before ending:** commit `Hearts step 5: setup screen`.

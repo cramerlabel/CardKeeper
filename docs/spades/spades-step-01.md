@@ -26,11 +26,31 @@ Create the pure, fully tested building blocks of the Spades engine under `src/ga
 `npm run lint && npm run typecheck && npm test -- spades`
 
 ## Handoff (fill in when done)
-- Files created:
-- Final exported API (note any deviations from the overview contract):
+- Files created: `src/games/spades/engine/{types,config,teams,game,scoring,index}.ts` and matching `config.test.ts`, `teams.test.ts`, `game.test.ts`, and `scoring.test.ts`.
+- Final exported API:
+  - Values: `getConfig`, `TRICKS_PER_HAND`, `MAX_BID`, `PLAYER_COUNT`, `TARGET_OPTIONS` (`{ value, label, floorCaption }[]`), `BID_KIND_LABELS`.
+  - Validation: `InvalidHandError`, `validateHand`, and all `ERROR_*` constants listed below.
+  - Scoring: `scoreHand`.
+  - Team helpers: `nextPlayer`, `teamOf`, `partnerOf`, `teamPlayers`, `dealerOf`.
+  - Types: the overview Step 1 types plus `SpadesTarget`, `SpadesFloor`, `TargetOption`.
+  - `scoreHand` validates its input and throws `InvalidHandError`; `InvalidHandError` therefore lives in `game.ts` in Step 1 rather than being introduced in Step 2.
 - Validation error constants:
-- Scoring decisions/ambiguities resolved (esp. nil tricks as bags, both-nil teams):
+  - `ERROR_HAND_LENGTH`: "A hand must have exactly 4 player entries."
+  - `ERROR_BID_KIND`: "Each bid kind must be Bid, Nil, or Blind Nil."
+  - `ERROR_BID_RANGE`: "A numeric bid must be a whole number from 1 to 13."
+  - `ERROR_NIL_BID`: "Nil and Blind Nil bids must have a bid value of 0."
+  - `ERROR_BLIND_NIL_DISABLED`: "Blind Nil is not enabled for this game."
+  - `ERROR_TRICKS_RANGE`: "Tricks must be a whole number from 0 to 13."
+  - `ERROR_TRICKS_SUM_PREFIX`: `"The 4 trick counts must total 13; current total is "`; the validator appends the integer sum and a period.
+- Scoring decisions/ambiguities resolved:
+  - Nil bidder tricks never contribute to the partner's contract. By default they are included in `bagsAdded`, including failed Nil and Blind Nil.
+  - When both partners bid Nil, `contractBid` and `contractTricks` are 0 and `madeContract` is `true`; there are no bid points, while Nil bonuses/penalties and bags still score normally.
+  - A missed contract has no overtrick bags; Nil tricks can still add bags independently of contract outcome.
+  - `TeamHandScore.points` excludes any cross-hand 10-bag penalty, as intended.
 - Gotchas:
-- Updates made to later step plans:
+  - `validateHand` collects errors in player order, then appends the total-tricks error. The same player-level constant can appear more than once.
+  - For four integer trick values, the sum error uses the current sum even when one or more values is outside 0–13.
+  - `scoreHand` assumes neither cross-hand bag carry nor game-end state; Step 2 owns both.
+- Updates made to later step plans: Step 2 now notes the real `TargetOption`, validation/scoring exports, and that `InvalidHandError` already exists.
 
 **Before ending:** update `spades-step-02.md` ("Context from previous steps") with the real API and commit `Spades step 1: engine foundations`.

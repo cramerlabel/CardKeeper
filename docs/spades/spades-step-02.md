@@ -3,7 +3,12 @@
 Read [spades-plan.md](./spades-plan.md) first, then the Handoff of [step 1](./spades-step-01.md).
 
 ## Context from previous steps
-- `src/games/spades/engine/{types,config,teams,scoring,index}.ts` exist with `validateHand`, `scoreHand`, `getConfig`, team/dealer helpers (see step 1 Handoff for the real API and `ERROR_*` constants).
+- `src/games/spades/engine/{types,config,teams,game,scoring,index}.ts` exist (plus 59 focused tests).
+- Step 1 exports `getConfig`, `TRICKS_PER_HAND`, `MAX_BID`, `PLAYER_COUNT`, `TARGET_OPTIONS` (`{ value, label, floorCaption }[]`), `BID_KIND_LABELS`, `nextPlayer`, `teamOf`, `partnerOf`, `teamPlayers`, and `dealerOf`.
+- `validateHand(input, config)` returns all player errors then a dynamic tricks-total error. Step 1 Handoff lists each `ERROR_*` string and `ERROR_TRICKS_SUM_PREFIX`.
+- `scoreHand(input, config)` validates and throws `InvalidHandError`, then returns stable `[TeamHandScore, TeamHandScore]` values. A both-Nil team has `contractBid: 0`, `contractTricks: 0`, and `madeContract: true`.
+- `InvalidHandError` already exists in `game.ts`; Step 2 should reuse it for `createHandRecord`.
+- `GameContext`, `HandRecord`, and all overview Step 1 types exist. `SpadesTarget`, `SpadesFloor`, and `TargetOption` are additional exported convenience types.
 - Reference for rebuild/aggregate patterns: `src/games/cribbage/engine/{game,scoring}.ts` (`rebuildEvents` throws `InvalidScoreError` on an invalid entry and truncates after the winning event; `computeResult`), and the gin engine.
 
 ## Goal
@@ -11,7 +16,7 @@ Add everything that depends on the sequence of hands: bag carry-over and penalti
 
 ## Tasks
 1. `game.ts`:
-   - `InvalidHandError` (with `errors: string[]`), `createHandRecord(id, number, input, config)` (throws on `validateHand` errors).
+   - `createHandRecord(id, number, input, config)` (uses the existing `InvalidHandError` and throws on `validateHand` errors).
    - `rebuildHands(entries: { id, input }[], ctx)`: recompute in order, renumber from 1, **stop after the hand that decides the game**, throw `InvalidHandError` on an invalid entry (the store must catch it).
 2. `scoring.ts` additions:
    - `computeHandResults(hands, ctx): HandResult[]` — per hand: `{ number, dealer, teams: [TeamHandScore & { bagPenalty: number, bagsAfter: number, pointsWithPenalty: number, totalAfter: number }, …] }`. Bag carry: `bags = prev + bagsAdded`; `while (bags >= bagLimit) { bags -= bagLimit; penalty += bagPenalty }`.

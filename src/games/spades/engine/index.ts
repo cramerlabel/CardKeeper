@@ -16,20 +16,35 @@ export {
   ERROR_TRICKS_RANGE,
   ERROR_TRICKS_SUM_PREFIX,
   InvalidHandError,
+  createHandRecord,
+  rebuildHands,
   validateHand,
 } from './game';
-export { scoreHand } from './scoring';
+export {
+  computeBags,
+  computeHandResults,
+  computeResult,
+  computeTotals,
+  getOutcome,
+  isGameOver,
+  scoreHand,
+} from './scoring';
 export { dealerOf, nextPlayer, partnerOf, teamOf, teamPlayers } from './teams';
 export type {
   BidKind,
   GameContext,
+  GameResult,
   HandInput,
   HandRecord,
+  HandResult,
+  NilStats,
+  Outcome,
   PlayerHand,
   PlayerIndex,
   SpadesConfig,
   SpadesFloor,
   SpadesTarget,
+  TeamHandResult,
   TeamHandScore,
   TeamIndex,
 } from './types';

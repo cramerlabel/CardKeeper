@@ -1,5 +1,6 @@
 import { MAX_BID, PLAYER_COUNT, TRICKS_PER_HAND } from './config';
-import type { BidKind, HandInput, SpadesConfig } from './types';
+import { computeTotals, getOutcome } from './scoring';
+import type { BidKind, GameContext, HandInput, HandRecord, SpadesConfig } from './types';
 
 export class InvalidHandError extends Error {
   readonly errors: string[];
@@ -73,4 +74,33 @@ export function validateHand(input: HandInput, config: SpadesConfig): string[] {
   }
 
   return errors;
+}
+
+/** Validates and wraps a hand for persistence. */
+export function createHandRecord(
+  id: string,
+  number: number,
+  input: HandInput,
+  config: SpadesConfig,
+): HandRecord {
+  const errors = validateHand(input, config);
+  if (errors.length > 0) throw new InvalidHandError(errors);
+  return {
+    id,
+    number,
+    input: [{ ...input[0] }, { ...input[1] }, { ...input[2] }, { ...input[3] }],
+  };
+}
+
+/** Replays entries in order, renumbering them and stopping after a deciding hand. */
+export function rebuildHands(
+  entries: readonly Pick<HandRecord, 'id' | 'input'>[],
+  ctx: GameContext,
+): HandRecord[] {
+  const hands: HandRecord[] = [];
+  for (const entry of entries) {
+    hands.push(createHandRecord(entry.id, hands.length + 1, entry.input, ctx.config));
+    if (getOutcome(computeTotals(hands, ctx), ctx.config).winner !== null) break;
+  }
+  return hands;
 }

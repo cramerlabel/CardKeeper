@@ -3,7 +3,7 @@
 Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of steps [2](./spades-step-02.md), [3](./spades-step-03.md) and [4](./spades-step-04.md) (especially the reuse verdict for `ScorePanel`/`HandHistory`/`GameMenu`).
 
 ## Context from previous steps
-- Engine: `computeHandResults` (per-hand points, bag deltas, penalties, running totals/bags), `computeBags`, `dealerOf`, `teamPlayers`; store selectors `selectHandResults`, `selectTotals`, `selectBags`, `selectDealer`, `selectHandNumber`, `selectResult`; `currentGame.draftBids`.
+- Engine: `computeHandResults` (per-hand points, bag deltas, penalties, running totals/bags), `computeBags`, `dealerOf`, `teamPlayers`; store selectors `selectHandResults`, `selectTotals`, `selectBags`, `selectDealer`, `selectHandNumber`, `selectResult`; `currentGame.draftBids`. Each `HandResult` includes `id`, original per-player `input`, dealer, and the two aggregated team results, so history can support editing and individual Nil badges without another data lookup.
 - Reference UI: `src/features/scoreboard/{ScorePanel,HandHistory,GameMenu,history,useTextScale}.ts*` (+ `history.test.ts`).
 - No screen is built in this step — step 8 assembles these pieces. Build and unit-test the pure logic, and build the presentational components so they can be dropped into the screen.
 

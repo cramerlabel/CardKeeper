@@ -36,9 +36,25 @@ Add everything that depends on the sequence of hands: bag carry-over and penalti
 
 ## Handoff (fill in when done)
 - Files created/changed:
-- Final exported API additions (`HandResult` shape, `getOutcome`, `NilStats`):
-- Behaviour of `computeResult` when nobody has won (early finish) — what the game-over summary should use:
+  - `src/games/spades/engine/{types,game,scoring,index}.ts`
+  - `src/games/spades/engine/aggregation.test.ts` (42 aggregation/rebuild/result cases, with the focused suite at 101 tests total)
+- Final exported API additions:
+  - `createHandRecord`, `rebuildHands`
+  - `computeHandResults`: returns `HandResult[]`; each result is `{ id, number, dealer, input, teams }`, where `teams` is `[TeamHandResult, TeamHandResult]`.
+  - `TeamHandResult = TeamHandScore & { bagPenalty, bagsAfter, pointsWithPenalty, totalAfter }`.
+  - `computeTotals`, `computeBags`, `getOutcome`, `isGameOver`, `computeResult`.
+  - `getOutcome` returns `{ winner: TeamIndex | null, reason: 'target' | 'floor' | null }`.
+  - `NilStats = { attempted, made, blindAttempted, blindMade }`; `GameResult.nil` is the four-player tuple.
+- Behaviour of `computeResult` when nobody has won (early finish):
+  - `winner` and `reason` stay `null`, `margin` is `0`, and `totals`, `bags`, Nil stats and bag penalties still describe all played hands.
+  - The game-over summary should present an early-finish/leader-by-points state based on `totals`; if totals are tied, present a tie. It must not infer a natural `winner` from score alone.
 - Gotchas:
-- Updates made to later step plans:
+  - `bagPenalty` is the positive points amount deducted from a hand (`pointsWithPenalty = points - bagPenalty`).
+  - A single hand can apply multiple bag penalties; bag carry is always reduced by the configured limit in a loop.
+  - `NilStats.attempted/made` count regular Nil only; `blindAttempted/blindMade` track Blind Nil separately.
+  - `HandResult.id` supports history edits, and `HandResult.input` preserves the per-player bids needed for Nil badges and contract labels in Step 6.
+  - An exact threshold tie has no winner, so `rebuildHands` continues replaying. Entries after a deciding hand are not validated or retained.
+  - `getOutcome` gives target precedence over floor when one team reaches the target while the opponent crosses the floor.
+- Updates made to later step plans: Step 3 and Step 6 now record the real `HandResult`, `GameResult`, Nil-stat and early-finish contracts.
 
 **Before ending:** update `spades-step-03.md` with the real API and commit `Spades step 2: game aggregation`.

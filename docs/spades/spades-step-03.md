@@ -4,6 +4,9 @@ Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of [step 1](./s
 
 ## Context from previous steps
 - Engine lives in `src/games/spades/engine` (see the Handoffs for the real API). `rebuildHands` **throws `InvalidHandError`** on an invalid entry — catch it in `updateHand` and in sanitize-on-hydrate. `createHandRecord`/`validateHand` do not know whether the game is already over — the store must reject `addHand` on a finished game.
+- Step 2 aggregation API: `computeHandResults(hands, ctx)` returns `{ id, number, dealer, input, teams }[]`; each team result extends `TeamHandScore` with `bagPenalty`, `bagsAfter`, `pointsWithPenalty`, and `totalAfter`. `computeTotals` and `computeBags` return zero pairs for no hands.
+- `getOutcome`/`computeResult` return `winner: TeamIndex | null` and `reason: 'target' | 'floor' | null`. On an early finish, both remain `null`, `margin` is `0`, and current totals/stats are still complete. `GameResult.nil` tracks regular Nil (`attempted`, `made`) separately from Blind Nil (`blindAttempted`, `blindMade`) for each player.
+- `rebuildHands` clones valid inputs, renumbers from 1, and truncates after a deciding hand; it continues through an exact threshold tie. Invalid entries after a deciding hand are intentionally ignored.
 - Reference implementation: `src/games/ginRummy/store/*` and `src/games/cribbage/store/*` (+ `createGinStore.test.ts` / `createCribbageStore.test.ts`). Mirror structure, `ActionResult`, `createSafeStorage` (`src/storage/safeStorage.ts`), sanitize-on-hydrate, `withHistory`, and WeakMap-memoised selectors (Zustand v5 needs stable selector results). Check cribbage's store Handoff (`docs/cribbage/step-02-store/plan.md`) for whether `ActionResult`/`GameStatus` were shared or redefined locally and do the same.
 
 ## Goal

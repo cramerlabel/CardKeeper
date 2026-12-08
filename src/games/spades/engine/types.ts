@@ -47,3 +47,41 @@ export interface HandRecord {
   number: number;
   input: HandInput;
 }
+
+export type TeamHandResult = TeamHandScore & {
+  bagPenalty: number;
+  bagsAfter: number;
+  pointsWithPenalty: number;
+  totalAfter: number;
+};
+
+export interface HandResult {
+  id: string;
+  number: number;
+  dealer: PlayerIndex;
+  input: HandInput;
+  teams: [TeamHandResult, TeamHandResult];
+}
+
+export interface Outcome {
+  winner: TeamIndex | null;
+  reason: 'target' | 'floor' | null;
+}
+
+export interface NilStats {
+  attempted: number;
+  made: number;
+  blindAttempted: number;
+  blindMade: number;
+}
+
+export interface GameResult {
+  winner: TeamIndex | null;
+  reason: 'target' | 'floor' | null;
+  totals: [number, number];
+  bags: [number, number];
+  margin: number;
+  handsPlayed: number;
+  nil: [NilStats, NilStats, NilStats, NilStats];
+  bagPenalties: [number, number];
+}

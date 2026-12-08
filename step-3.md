@@ -14,7 +14,7 @@ A game registry (so new games plug in) and a persisted Gin Rummy game store with
 
 ## Tasks
 1. `src/games/types.ts`: `GameDefinition { id; name; description; icon; playerCount; available: boolean; route(s) }`.
-2. `src/games/registry.ts`: array/map with Gin Rummy (available) and 2–3 "coming soon" placeholders (e.g. Hearts, Spades, Euchre) with `available: false`.
+2. `src/games/registry.ts`: array/map with playable game entries and any remaining "coming soon" placeholders (for the initial release, Spades and Euchre) with `available: false`.
 3. Gin Rummy store (Zustand + `persist` middleware with AsyncStorage), state:
    ```
    currentGame: { id, startedAt, players: [name,name], hands: HandRecord[], status: 'inProgress'|'finished' } | null

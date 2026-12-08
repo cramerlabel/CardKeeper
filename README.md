@@ -98,18 +98,18 @@ keytool -genkeypair -v -storetype PKCS12 -keystore ~/keystores/cardkeeper.jks \
 ```bash
 cd android && ./gradlew assembleRelease
 # -> android/app/build/outputs/apk/release/app-release.apk
-mkdir -p ../dist && cp app/build/outputs/apk/release/app-release.apk ../dist/CardKeeper-1.1.0.apk
+mkdir -p ../dist && cp app/build/outputs/apk/release/app-release.apk ../dist/CardKeeper-1.2.0.apk
 ```
 
 Verify the signature:
 
 ```bash
-$ANDROID_HOME/build-tools/36.0.0/apksigner verify --print-certs dist/CardKeeper-1.1.0.apk
+$ANDROID_HOME/build-tools/36.0.0/apksigner verify --print-certs dist/CardKeeper-1.2.0.apk
 ```
 
 ## Sideloading
 
-- **adb** (USB debugging or wireless): `adb install -r dist/CardKeeper-1.1.0.apk`
+- **adb** (USB debugging or wireless): `adb install -r dist/CardKeeper-1.2.0.apk`
 - **File transfer**: copy the APK to the device (USB, cloud drive, email), open it in a file manager, and allow **Install unknown apps** for that app when prompted (Settings → Apps → Special access → Install unknown apps).
 
 ## Bumping the version

@@ -31,8 +31,16 @@ Verify Hearts end to end, fix what's found, update docs, and cut a release build
 
 ## Handoff (fill in when done)
 - Test/coverage results:
-- Bugs found and fixed:
+  - `npm run lint`, `npm run typecheck`: clean.
+  - `npm test -- --runInBand`: **48 suites / 654 tests** passed.
+  - Hearts-focused coverage: **96.94% statements, 90.7% branches, 97.63% functions, 98.79% lines** overall; `src/games/hearts/engine/**` is **100%** in all four metrics.
+  - `npx expo-doctor`: 20/20. `npx expo install --check`: dependencies are up to date. `expo`, `expo-router`, `expo-splash-screen` and `jest-expo` were advanced to their SDK-compatible patch versions.
+  - Manual QA: Pixel 7 portrait/landscape, 360×740 font scale 1.5, and Pixel Tablet portrait/landscape. The 740×360 scoreboard keeps pass/action in one header; tablet portrait uses one four-player row. A target-50 game verified the `Others +26` moon shortcut, tied-lowest continuation, unique 30/40/56/56 finish, exact 10-point winner copy, highlights, read-only hand review, Android-back review close, history-only deep link, hidden Continue card and New game roster prefill.
+  - Robustness/accessibility: all four hand steppers, queen choices and state panels expose labels in seating order; controls meet the 48dp target. A persisted 30-hand history remained responsive while scrolling to hand 1. Malformed `card-keeper/hearts` persisted JSON returned to a clean home screen without crashing.
+- Bugs found and fixed: no Hearts logic/UI defects were found. SDK package drift reported by Expo Doctor was corrected with `npx expo install --fix`.
 - Remaining known issues:
-- Release version / artefact location:
+  - No spoken TalkBack session or iOS device/Expo Go pass was available; the Android accessibility hierarchy and labels were checked with `uiautomator`.
+  - The inherited development-build warning remains: changing Android font scale while the Activity is open recreates it and Expo Router resets to home. Hearts hydration preserved persisted state in this QA pass.
+- Release version / artefact location: **1.2.0 / versionCode 3**; `dist/CardKeeper-1.2.0.apk` (72 MB, SHA-256 `d86e4bc984f03c757ab52c89e4fed921c504d12f2b2498e464f03c971cb6cdc1`). `apksigner` verifies v2 signing with the existing `CN=Steve, O=Card Keeper, C=US` certificate (SHA-256 `118e4787…3eb9`); `aapt` reports version 1.2.0/code 3 and no application-debuggable flag. The APK installed on Pixel 7 API 35 and completed the full target-50 smoke game described above. The Gradle build succeeded but warned that the 512 MiB metaspace allocation was exhausted, so the daemon restarted for future builds.
 
 **Before ending:** commit `Hearts step 10: QA and release`.

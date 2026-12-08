@@ -1,5 +1,7 @@
 # Hearts — overview and step index
 
+Status: done (Steps 1–10 complete; release 1.2.0 / versionCode 3).
+
 Read this file first in **every** step session, then the step's own `hearts-step-NN.md`.
 
 ## Goal

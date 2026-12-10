@@ -66,7 +66,8 @@ export function scoreHand(input: HandInput, config: SpadesConfig): [TeamHandScor
   return [scoreTeam(input, config, 0), scoreTeam(input, config, 1)];
 }
 
-function carryBags(
+/** Applies carried bags once and reports any penalty crossing(s) for a team. */
+export function carryBags(
   previous: number,
   added: number,
   config: SpadesConfig,

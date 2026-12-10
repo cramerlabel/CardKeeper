@@ -21,6 +21,7 @@ export {
   validateHand,
 } from './game';
 export {
+  carryBags,
   computeBags,
   computeHandResults,
   computeResult,

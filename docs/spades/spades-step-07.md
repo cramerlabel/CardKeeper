@@ -36,10 +36,33 @@ A fast, error-resistant way to enter four bids and four tricks counts and see th
 
 ## Handoff (fill in when done)
 - Files created/changed:
+  - `src/games/spades/engine/{scoring,index}.ts`: exported the existing `carryBags` calculation so live previews use the same bag carry and penalty rule as completed hands.
+  - `src/features/spadesHandEntry/handEntry.ts` and `handEntry.test.ts`: form state, draft/edit initialization, bid and trick updates, auto-complete, validation, conversion, and live scoring.
+  - `src/features/spadesHandEntry/{BidPicker,TricksStepper,PlayerHandCard,HandPreviewSummary}.tsx`.
+  - `src/features/spadesHandEntry/{components.test,spadesHandScreen.test}.tsx`.
+  - `src/app/spades/hand.tsx` and `src/app/_layout.tsx`.
 - Route params and navigation contract (`handId`):
+  - `/spades/hand` starts the next hand and prefills bids from `currentGame.draftBids`.
+  - `/spades/hand?handId=<id>` edits that existing `HandRecord`; the parameter is read as an optional scalar/array search parameter and the first value is used.
+  - The route redirects to `/spades/setup` when there is no game, a requested `handId` is missing, or an add-mode game is already finished. It backs out when possible and otherwise replaces with `/spades/setup`.
+  - The route is registered with `slide_from_bottom`.
 - Helper signatures (`toHandInput`, `previewScores`, ...):
+  - `BidChoice = { kind: BidKind; bid: number }`.
+  - `SpadesHandForm = { bids: [BidChoice | null x4]; tricks: [number | null x4]; suggested?: PlayerIndex }`.
+  - `initFromDraft(draftBids)`, `initFromHand(record)`, `setBid(form, player, choice)`, and `setTricks(form, player, value)`.
+  - `toHandInput(form): HandInput | null`, `validateForm(form, config)`, `canSaveBids(form)`, and `canScore(form)`.
+  - `previewScores(form, config, previousBags): SpadesScorePreview | null`; each team result is `TeamHandScore` plus `{ bagPenalty, bagsAfter, pointsWithPenalty }`. It intentionally does not compute `totalAfter`; the route supplies totals from the hands before the current/edited hand to `HandPreviewSummary`.
 - UI decisions (grouping of players, auto-complete behaviour):
+  - Player cards are visually grouped by partnership (Team A: players 0 & 2; Team B: players 1 & 3), not strict seating order, because the score and bag state are team-scoped.
+  - Numeric bid chips are always arranged in two rows. On a 360dp phone each row scrolls horizontally to preserve true 48dp targets instead of shrinking them.
+  - When exactly one trick value is missing and the other three total at most 13, the fourth is filled and marked “Suggested”. Editing either of the entered values recomputes it; manually changing the suggested value clears the suggestion marker.
+  - Portrait scrolls the form with the action bar pinned. Landscape/tablet lays the two partnership groups side by side.
 - Gotchas:
+  - Edit previews call `computeBags`/`computeTotals` with only hands before the edited record; this makes bag penalties and totals match the replay performed by `updateHand`.
+  - `previewScores` validates the full form before calling `scoreHand`, so disabled Blind Nil and incomplete or out-of-range fields return `null` instead of throwing.
+  - `saveDraftBids` accepts only bids and leaves immediately. Scoring clears the draft through the store’s existing `addHand` behavior.
+  - Screen instances snapshot the game and edited record at mount, matching the Gin/Hearts pattern and preventing store mutation during save from invalidating the form before navigation completes.
 - Updates made to later step plans:
+  - Step 8 now documents the concrete add/edit route behavior, `handId` contract, and the fact that the scoreboard opens the same route for bid entry and completed-hand editing.
 
 **Before ending:** update `spades-step-08.md` with the route contract; commit `Spades step 7: hand entry`.

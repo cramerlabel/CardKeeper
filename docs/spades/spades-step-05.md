@@ -34,9 +34,19 @@ Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of steps [3](./
 
 ## Handoff (fill in when done)
 - Files created:
+  - `src/features/setup/spadesSetup.ts` (+ tests)
+  - `src/app/spades/setup.tsx`
+  - `src/features/setup/spadesSetupScreen.test.tsx`
 - Setup helper signatures:
+  - `resolveFirstDealer(choice: PlayerIndex | 'random', random = Math.random): PlayerIndex`
+  - `buildSetup({ names, target, blindNil, dealer }, random = Math.random)` returns `{ valid, errors, names: SpadesNames, target, blindNil, firstDealer }`.
 - How you reached the screen for testing:
+  - Route tests render `@/app/spades/setup` directly. On-device/dev-build access is by the deep link `cardkeeper://spades/setup` while Spades remains hidden from the home grid.
 - Gotchas:
-- Updates made to later step plans:
+  - The scoreboard route is not built until step 8, so the setup screen navigates with `router.replace('/spades/scoreboard' as never)`.
+  - The `"Random"` dealer is resolved inside `begin()`, not during render or option changes.
+  - At compact widths the four fields stay in clockwise seating order; at medium/expanded widths each team gets its own side-by-side card with players ordered by the across-table partnership.
+  - Last-name persistence remains best-effort through `loadLastNameList`/`saveLastNameList`; the Spades key requires the explicit player limit of 4.
+- Updates made to later step plans: None; the setup and store contracts match the planned step 6/8 APIs.
 
 **Before ending:** commit `Spades step 5: setup screen`.

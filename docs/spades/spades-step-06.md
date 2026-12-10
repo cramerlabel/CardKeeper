@@ -27,10 +27,29 @@ The reusable scoreboard building blocks for Spades: team score panels with bags 
 
 ## Handoff (fill in when done)
 - Files created/changed:
+  - Added `src/features/spadesScoreboard/{history.ts,history.test.ts,contracts.ts,contracts.test.ts}`.
+  - Added `src/features/spadesScoreboard/{SpadesTeamPanel.tsx,SpadesHistory.tsx,SpadesScoreboard.test.tsx}`.
 - Component props (final signatures):
+  - `describeContract(draftBids: readonly (DraftBid | null)[] | null, team: TeamIndex): ContractDescription`, where `ContractDescription = { text: string; teamBidTotal: number | null; complete: boolean }`.
+  - `describeBidTotalHint(draftBids): BidTotalHint`, where `BidTotalHint = { total: number | null; text: string; status: 'waiting' | 'underbid' | 'exact' | 'overbid' }`.
+  - `SpadesTeamPanelProps = { team, players: readonly [string, string, string, string], total, bags, target, floor, leading, dealer, draftBids, dense?, style? }`.
+  - `SpadesHistoryProps = { rows: readonly SpadesHistoryRow[]; onPressHand: (handId: string) => void; style? }`.
+  - `SpadesTeamPanel` exports `spadesPanelState` and `spadesProgress`; `describeSpadesTeamPanel` builds its full accessibility summary.
 - History row shape:
+  - `SpadesHistoryRow = { id, handNumber, dealer, dealerName, teams: [SpadesHistoryTeam, SpadesHistoryTeam], nilBadges: SpadesNilBadge[], missedContract, bagPenalty }`.
+  - `SpadesHistoryTeam = { team, label, bidLabel, tricks, points, bagPenalty?, runningTotal, bags, missedContract }`.
+  - `SpadesNilBadge = { player, playerName, team, kind: 'nil' | 'blindNil', label, made, status: 'made' | 'failed' }`.
+  - `buildSpadesHistory(handResults, players)` returns newest-first rows. Team `points` is signed `pointsWithPenalty`, `tricks` is the engine's `contractTricks`, and `bagPenalty` is omitted when no penalty applied.
 - Whether `ScorePanel` was reused or a separate panel built, and why:
+  - A separate `SpadesTeamPanel` was built. `ScorePanel`'s Gin-specific hands-won footer and progress scale cannot represent bags, contracts, the Spades floor, or which partner is dealing.
+  - A separate `SpadesHistory` was built for two-team bids/contracts, Nil badges and bag penalties.
 - Gotchas:
+  - Compact history bid labels are numeric-first (`7`, `6+Nil`); the saved in-hand contract sentence is phrase-oriented (`Bid 7`, `Nil + 4`).
+  - `SpadesTeamPanel` progress runs from floor to target. It uses danger styling at `total <= floor + 50` and near-target styling at `total >= target - 50`.
+  - The bag meter carries 0–9 pips; pips are warning-coloured at 8–9 because the next bag can trigger a 100-point penalty.
+  - Nil bidders' tricks remain outside team `contractTricks`; history exposes their made/failed Nil badge separately while the signed team points include Nil points and bag penalties.
+  - No shared Gin/Cribbage/Hearts component was changed.
 - Updates made to later step plans:
+  - Step 8 now records the concrete builder, panel, history and row contracts.
 
 **Before ending:** update `spades-step-08.md` with the real component props; commit `Spades step 6: scoreboard components`.

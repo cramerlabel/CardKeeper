@@ -3,11 +3,13 @@ import {
   HEARTS_NAMES_STORAGE_KEY,
   MAX_NAME_LENGTH,
   NAMES_STORAGE_KEY,
+  SPADES_NAMES_STORAGE_KEY,
   effectiveName,
   loadLastNameList,
   loadLastNames,
   saveLastNameList,
   saveLastNames,
+  teamLabel,
   validateNameList,
   validateNames,
 } from './playerNames';
@@ -51,6 +53,17 @@ describe('effectiveName', () => {
   it('uses the index-based default', () => {
     expect(effectiveName('', 0)).toBe('Player 1');
     expect(effectiveName(' ', 1)).toBe('Player 2');
+  });
+});
+
+describe('teamLabel', () => {
+  it('labels partners across the table', () => {
+    expect(teamLabel(['Alice', 'Bob', 'Carol', 'Dee'], 0)).toBe('Alice & Carol');
+    expect(teamLabel(['Alice', 'Bob', 'Carol', 'Dee'], 1)).toBe('Bob & Dee');
+  });
+
+  it('fills blank or missing names from seating order', () => {
+    expect(teamLabel([' ', 'Bob'], 0)).toBe('Player 1 & Player 3');
   });
 });
 
@@ -124,6 +137,14 @@ describe('last-used name lists', () => {
     await saveLastNameList(names, storage, HEARTS_NAMES_STORAGE_KEY);
     expect(await loadLastNameList(storage, HEARTS_NAMES_STORAGE_KEY, 4)).toEqual(names);
     expect(await loadLastNameList(storage, HEARTS_NAMES_STORAGE_KEY)).toBeNull();
+  });
+
+  it('round-trips four Spades names under the Spades key', async () => {
+    const storage = memoryStorage();
+    const names = ['Ann', 'Bob', 'Cy', 'Dee'];
+    await saveLastNameList(names, storage, SPADES_NAMES_STORAGE_KEY);
+    expect(await loadLastNameList(storage, SPADES_NAMES_STORAGE_KEY, 4)).toEqual(names);
+    expect(await loadLastNameList(storage, SPADES_NAMES_STORAGE_KEY)).toBeNull();
   });
 
   it('returns null for missing, corrupt or wrongly sized data', async () => {

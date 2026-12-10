@@ -4,9 +4,14 @@ import {
   HEARTS_PER_HAND,
   QUEEN_POINTS,
   TARGET_OPTIONS,
-  getConfig,
+  getConfig as getHeartsConfig,
   scoreHand,
 } from '../hearts/engine';
+import {
+  TARGET_OPTIONS as SPADES_TARGET_OPTIONS,
+  getConfig as getSpadesConfig,
+  scoreHand as scoreSpadesHand,
+} from '../spades/engine';
 import { games } from '../registry';
 import { getRules } from './index';
 
@@ -46,12 +51,38 @@ describe('game rules', () => {
     for (const { value } of TARGET_OPTIONS) {
       expect(text).toContain(String(value));
     }
-    const config = getConfig(100);
+    const config = getHeartsConfig(100);
     const worked = scoreHand({ hearts: [5, 4, 3, 1], queen: 2 }, config);
     expect(text).toContain(`all ${HEARTS_PER_HAND} hearts`);
     expect(text).toContain(`${QUEEN_POINTS} points`);
     expect(text).toContain(`${HAND_POINTS} points`);
     expect(text).toContain(`scores are ${worked.raw.join(', ')}`);
     expect(text).toContain('lowest total is tied, play continues');
+  });
+
+  it('keeps Spades rules and worked example in sync with the engine', () => {
+    const text = JSON.stringify(getRules('spades'));
+    for (const { value } of SPADES_TARGET_OPTIONS) {
+      const config = getSpadesConfig(value, true);
+      expect(text).toContain(String(config.target));
+      expect(text).toContain(String(config.floor));
+    }
+    const config = getSpadesConfig(500, true);
+    const worked = scoreSpadesHand(
+      [
+        { kind: 'bid', bid: 3, tricks: 4 },
+        { kind: 'bid', bid: 3, tricks: 3 },
+        { kind: 'bid', bid: 2, tricks: 2 },
+        { kind: 'bid', bid: 3, tricks: 4 },
+      ],
+      config,
+    );
+    expect(text).toContain(`${config.pointsPerBid} points per bid trick`);
+    expect(text).toContain(`Every ${config.bagLimit} bags`);
+    expect(text).toContain(`${config.bagPenalty} points`);
+    expect(text).toContain(`+${config.nilBonus}`);
+    expect(text).toContain(`+${config.blindNilBonus}`);
+    expect(text).toContain(`score ${worked.map(({ points }) => points).join(' and ')}`);
+    expect(text).toContain('totals are exactly tied, play another hand');
   });
 });

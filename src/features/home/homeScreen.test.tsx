@@ -5,6 +5,7 @@ import HomeScreen from '@/app/index';
 import { ContinueGameCard } from '@/features/home/ContinueGameCard';
 import { GameGrid } from '@/features/home/GameGrid';
 import { useHeartsStore } from '@/games/hearts/store';
+import { useSpadesStore } from '@/games/spades/store';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -35,8 +36,10 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   act(() => {
     useHeartsStore.getState().clear();
+    useSpadesStore.getState().clear();
   });
   await useHeartsStore.persist.rehydrate();
+  await useSpadesStore.persist.rehydrate();
 });
 
 describe('home Hearts entry points', () => {
@@ -96,5 +99,26 @@ describe('home Hearts entry points', () => {
       card.props.onDiscard();
     });
     expect(useHeartsStore.getState().currentGame).toBeNull();
+  });
+
+  it('does not expose saved Spades routes while the game is coming soon', async () => {
+    act(() => {
+      useSpadesStore.getState().startGame({
+        names: ['Alice', 'Bob', 'Cara', 'Dee'],
+        target: 500,
+        blindNil: true,
+        firstDealer: 0,
+      });
+    });
+    const renderer = await render();
+    const grid = renderer.root.findByType(GameGrid);
+    const spades = grid.props.games.find((game: { id: string }) => game.id === 'spades');
+
+    expect(renderer.root.findAllByType(ContinueGameCard)).toHaveLength(0);
+    act(() => {
+      grid.props.onSelect(spades);
+    });
+    expect(spades).toMatchObject({ available: false, route: '/spades/setup' });
+    expect(mockPush).not.toHaveBeenCalled();
   });
 });

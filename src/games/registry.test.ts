@@ -25,6 +25,14 @@ describe('game registry', () => {
     });
   });
 
+  it('keeps Spades coming soon at its setup route', () => {
+    expect(getGame('spades')).toMatchObject({
+      route: '/spades/setup',
+      available: false,
+      playerCount: 4,
+    });
+  });
+
   it('looks games up by id', () => {
     expect(getGame('ginRummy')?.name).toBe('Gin Rummy');
     expect(getGame('missing')).toBeUndefined();

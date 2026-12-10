@@ -30,9 +30,25 @@ Everything that must exist before building Spades screens, without making Spades
 
 ## Handoff (fill in when done)
 - Files created/changed:
-- Final signatures (saved-games builder, `ContinueGameCard` usage for teams, name helpers, `teamLabel`):
-- Reuse verdict for `ScorePanel` / `HandHistory` / `GameMenu` / `WinnerBanner` / `ScoreBreakdown`:
+  - Changed `src/games/rules/spades.ts`, `src/games/rules/rules.test.ts`, and `src/games/registry.ts`.
+  - Changed `src/features/home/savedGames.ts` (+ test), `src/app/index.tsx`, `src/features/setup/playerNames.ts` (+ test), `src/app/_layout.tsx`, and `src/features/gameOver/summary.ts`.
+- Final signatures:
+  - `buildSavedGames({ ginRummy, cribbage, hearts, spades }): SavedGameSummary[]`; every source is `... | null`. The Spades source is `{ players: readonly string[], totals: readonly number[], handCount: number }`.
+  - Spades produces `{ gameId: 'spades', gameName: 'Spades', players: [teamLabel(players, 0), teamLabel(players, 1)], totals, progressLabel, continueRoute: '/spades/scoreboard' }`. It therefore passes exactly two team columns to unchanged `ContinueGameCard({ gameName, players, totals, progressLabel, onContinue, onDiscard })`.
+  - `SPADES_NAMES_STORAGE_KEY = 'card-keeper/spades/last-names'`. `loadLastNameList(storage, key, maxPlayers = 3)` remains backward compatible; Spades calls it with `4`, and `saveLastNameList(names, storage, key)` stores all supplied names.
+  - `teamLabel(names: readonly string[], team: TeamIndex): string` in `@/features/setup/playerNames`; seating-derived teams are `0 = names[0] & names[2]` and `1 = names[1] & names[3]`. Blank/missing names use `Player N`.
+  - Home wiring maps Spades discard to `useSpadesStore.getState().abandonGame()`, while the ErrorBoundary reset calls `clear()`.
+- Reuse verdict:
+  - `ScorePanel`: do not reuse as-is. Its `handsWon` wording and progress-only footer are Gin-specific; Step 6 should build `SpadesTeamPanel` with bags, contracts and floor/target state.
+  - `HandHistory`: do not reuse. It is coupled to Gin outcomes, deadwood and the two-player Gin history row type; Step 6 should build `SpadesHistory`.
+  - `GameMenu`: reuse unchanged for two-team Spades screens.
+  - `WinnerBanner`: reuse unchanged; pass the team label in `headline` and use `hasChampion` for a real winner versus an early tie.
+  - `ScoreBreakdown`: reuse unchanged for two team columns. `BreakdownRow.key` is now `string` so Spades Step 9 can supply rows for contracts, bags, Nil bonuses and final totals without weakening rendering.
 - Gotchas:
+  - Spades remains `available: false`; home computes `spadesAvailable` from the registry, so the missing `/spades/scoreboard` route is not reachable through Continue Game until Step 8 flips availability.
+  - `loadLastNameList` intentionally keeps its default maximum at 3 so Cribbage behavior is unchanged. Spades setup must explicitly request 4.
+  - Rules scoring constants come from `getConfig`; target/floor pairs come from `TARGET_OPTIONS` plus `getConfig`.
 - Updates made to later step plans:
+  - Steps 5, 6 and 8 now contain the concrete saved-game, name-helper, `teamLabel`, discard and shared-component contracts above.
 
 **Before ending:** update `spades-step-05.md`, `spades-step-06.md`, `spades-step-08.md` with real signatures and the reuse verdict; commit `Spades step 4: rules, registry, shared UI`.

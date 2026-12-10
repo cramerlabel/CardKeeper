@@ -31,8 +31,8 @@ export const games: GameDefinition[] = [
   {
     id: 'spades',
     name: 'Spades',
-    description: 'Bid your tricks and partner up.',
-    route: '/spades',
+    description: 'Partnership bidding score keeper with nil and bags.',
+    route: '/spades/setup',
     icon: 'cards-spade-outline',
     playerCount: 4,
     available: false,

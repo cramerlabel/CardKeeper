@@ -1,4 +1,6 @@
-export type SavedGameId = 'ginRummy' | 'cribbage' | 'hearts';
+import { teamLabel } from '@/features/setup/playerNames';
+
+export type SavedGameId = 'ginRummy' | 'cribbage' | 'hearts' | 'spades';
 
 export interface SavedGameSummary {
   gameId: SavedGameId;
@@ -28,11 +30,18 @@ interface SavedHeartsGame {
   handCount: number;
 }
 
+interface SavedSpadesGame {
+  players: readonly string[];
+  totals: readonly number[];
+  handCount: number;
+}
+
 export interface SavedGameSources {
   /** Pass null when there is no in-progress game (or the store is not hydrated yet). */
   ginRummy: SavedGinGame | null;
   cribbage: SavedCribbageGame | null;
   hearts: SavedHeartsGame | null;
+  spades: SavedSpadesGame | null;
 }
 
 /** "A", "A and B", "A, B and C". */
@@ -46,6 +55,7 @@ export function buildSavedGames({
   ginRummy,
   cribbage,
   hearts,
+  spades,
 }: SavedGameSources): SavedGameSummary[] {
   const saved: SavedGameSummary[] = [];
   if (ginRummy) {
@@ -76,6 +86,16 @@ export function buildSavedGames({
       totals: hearts.totals,
       progressLabel: `${hearts.handCount} ${hearts.handCount === 1 ? 'hand' : 'hands'} played`,
       continueRoute: '/hearts/scoreboard',
+    });
+  }
+  if (spades) {
+    saved.push({
+      gameId: 'spades',
+      gameName: 'Spades',
+      players: [teamLabel(spades.players, 0), teamLabel(spades.players, 1)],
+      totals: spades.totals,
+      progressLabel: `${spades.handCount} ${spades.handCount === 1 ? 'hand' : 'hands'} played`,
+      continueRoute: '/spades/scoreboard',
     });
   }
   return saved;

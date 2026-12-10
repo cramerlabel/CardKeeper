@@ -6,7 +6,7 @@ import {
 } from '@/games/ginRummy/engine';
 
 export interface BreakdownRow {
-  key: 'hands' | 'points' | 'box' | 'game' | 'final';
+  key: string;
   label: string;
   /** Small explanatory text under the label. */
   detail?: string;

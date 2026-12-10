@@ -10,6 +10,7 @@ import { ErrorFallback } from '@/components/ErrorFallback';
 import { useCribbageStore } from '@/games/cribbage/store';
 import { useGinStore } from '@/games/ginRummy/store';
 import { useHeartsStore } from '@/games/hearts/store';
+import { useSpadesStore } from '@/games/spades/store';
 import { useTheme } from '@/theme';
 
 SplashScreen.setOptions({ duration: 300, fade: true });
@@ -26,6 +27,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
           useGinStore.getState().clear();
           useCribbageStore.getState().clear();
           useHeartsStore.getState().clear();
+          useSpadesStore.getState().clear();
           void retry();
         }}
       />

@@ -1,7 +1,10 @@
+import { teamPlayers, type TeamIndex } from '@/games/spades/engine';
+
 export const MAX_NAME_LENGTH = 20;
 export const NAMES_STORAGE_KEY = 'card-keeper/gin-rummy/last-names';
 export const CRIBBAGE_NAMES_STORAGE_KEY = 'card-keeper/cribbage/last-names';
 export const HEARTS_NAMES_STORAGE_KEY = 'card-keeper/hearts/last-names';
+export const SPADES_NAMES_STORAGE_KEY = 'card-keeper/spades/last-names';
 export const MIN_LIST_PLAYERS = 2;
 export const MAX_LIST_PLAYERS = 3;
 
@@ -12,6 +15,12 @@ export const defaultName = (index: number): string => `Player ${index + 1}`;
 /** Trimmed name, falling back to "Player N" when left empty. */
 export const effectiveName = (raw: string, index: number): string =>
   raw.trim() || defaultName(index);
+
+/** Display label for a fixed Spades partnership. */
+export function teamLabel(names: readonly string[], team: TeamIndex): string {
+  const [first, second] = teamPlayers(team);
+  return `${effectiveName(names[first] ?? '', first)} & ${effectiveName(names[second] ?? '', second)}`;
+}
 
 export interface NameValidation {
   valid: boolean;

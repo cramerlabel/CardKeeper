@@ -20,6 +20,12 @@ import {
   useHeartsStore,
 } from '@/games/hearts/store';
 import {
+  selectHasSavedGame as selectHasSavedSpades,
+  selectTotals as selectSpadesTotals,
+  useSpadesHydrated,
+  useSpadesStore,
+} from '@/games/spades/store';
+import {
   selectHasSavedGame as selectHasSavedGin,
   selectTotals as selectGinTotals,
   useGinHydrated,
@@ -32,6 +38,7 @@ import { useResponsive } from '@/hooks/useResponsive';
 import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 const heartsAvailable = games.find((game) => game.id === 'hearts')?.available === true;
+const spadesAvailable = games.find((game) => game.id === 'spades')?.available === true;
 
 export default function HomeScreen() {
   const { colors, styles } = useTheme(baseStyles);
@@ -53,6 +60,10 @@ export default function HomeScreen() {
   const heartsSaved = useHeartsStore(selectHasSavedHearts);
   const heartsGame = useHeartsStore((s) => s.currentGame);
   const heartsTotals = useHeartsStore(selectHeartsTotals);
+  const spadesHydrated = useSpadesHydrated();
+  const spadesSaved = useSpadesStore(selectHasSavedSpades);
+  const spadesGame = useSpadesStore((s) => s.currentGame);
+  const spadesTotals = useSpadesStore(selectSpadesTotals);
 
   const savedGames = useMemo(
     () =>
@@ -73,6 +84,14 @@ export default function HomeScreen() {
                 handCount: heartsGame.hands.length,
               }
             : null,
+        spades:
+          spadesAvailable && spadesHydrated && spadesSaved && spadesGame
+            ? {
+                players: spadesGame.players,
+                totals: spadesTotals,
+                handCount: spadesGame.hands.length,
+              }
+            : null,
       }),
     [
       ginHydrated,
@@ -87,6 +106,10 @@ export default function HomeScreen() {
       heartsSaved,
       heartsGame,
       heartsTotals,
+      spadesHydrated,
+      spadesSaved,
+      spadesGame,
+      spadesTotals,
     ],
   );
 
@@ -94,6 +117,7 @@ export default function HomeScreen() {
     ginRummy: () => useGinStore.getState().abandonGame(),
     cribbage: () => useCribbageStore.getState().abandonGame(),
     hearts: () => useHeartsStore.getState().abandonGame(),
+    spades: () => useSpadesStore.getState().abandonGame(),
   };
   const openGame = (game: GameDefinition) => {
     if (game.available) router.push(game.route as never);

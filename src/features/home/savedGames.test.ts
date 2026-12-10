@@ -3,14 +3,21 @@ import { buildSavedGames, formatNameList } from './savedGames';
 const gin = { players: ['Ann', 'Bob'], totals: [40, 25], handCount: 3 };
 const cribbage = { players: ['Ann', 'Bob', 'Cy'], totals: [61, 50, 12], deal: 4 };
 const hearts = { players: ['Ann', 'Bob', 'Cy', 'Dee'], totals: [8, 12, 3, 20], handCount: 2 };
+const spades = {
+  players: ['Ann', 'Bob', 'Cy', 'Dee'],
+  totals: [120, 95],
+  handCount: 1,
+};
 
 describe('buildSavedGames', () => {
   it('returns nothing when no game is saved', () => {
-    expect(buildSavedGames({ ginRummy: null, cribbage: null, hearts: null })).toEqual([]);
+    expect(buildSavedGames({ ginRummy: null, cribbage: null, hearts: null, spades: null })).toEqual(
+      [],
+    );
   });
 
   it('describes a gin game', () => {
-    expect(buildSavedGames({ ginRummy: gin, cribbage: null, hearts: null })).toEqual([
+    expect(buildSavedGames({ ginRummy: gin, cribbage: null, hearts: null, spades: null })).toEqual([
       {
         gameId: 'ginRummy',
         gameName: 'Gin Rummy',
@@ -27,12 +34,13 @@ describe('buildSavedGames', () => {
       ginRummy: { ...gin, handCount: 1 },
       cribbage: null,
       hearts: null,
+      spades: null,
     });
     expect(game.progressLabel).toBe('1 hand played');
   });
 
   it('describes a three-player cribbage game', () => {
-    expect(buildSavedGames({ ginRummy: null, cribbage, hearts: null })).toEqual([
+    expect(buildSavedGames({ ginRummy: null, cribbage, hearts: null, spades: null })).toEqual([
       {
         gameId: 'cribbage',
         gameName: 'Cribbage',
@@ -45,7 +53,7 @@ describe('buildSavedGames', () => {
   });
 
   it('describes a four-player Hearts game', () => {
-    expect(buildSavedGames({ ginRummy: null, cribbage: null, hearts })).toEqual([
+    expect(buildSavedGames({ ginRummy: null, cribbage: null, hearts, spades: null })).toEqual([
       {
         gameId: 'hearts',
         gameName: 'Hearts',
@@ -57,9 +65,22 @@ describe('buildSavedGames', () => {
     ]);
   });
 
-  it('lists gin, cribbage and Hearts in a stable order', () => {
-    const ids = buildSavedGames({ ginRummy: gin, cribbage, hearts }).map((g) => g.gameId);
-    expect(ids).toEqual(['ginRummy', 'cribbage', 'hearts']);
+  it('describes a Spades game with two team columns', () => {
+    expect(buildSavedGames({ ginRummy: null, cribbage: null, hearts: null, spades })).toEqual([
+      {
+        gameId: 'spades',
+        gameName: 'Spades',
+        players: ['Ann & Cy', 'Bob & Dee'],
+        totals: [120, 95],
+        progressLabel: '1 hand played',
+        continueRoute: '/spades/scoreboard',
+      },
+    ]);
+  });
+
+  it('lists gin, cribbage, Hearts and Spades in a stable order', () => {
+    const ids = buildSavedGames({ ginRummy: gin, cribbage, hearts, spades }).map((g) => g.gameId);
+    expect(ids).toEqual(['ginRummy', 'cribbage', 'hearts', 'spades']);
   });
 });
 

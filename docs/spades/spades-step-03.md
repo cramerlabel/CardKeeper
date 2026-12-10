@@ -34,10 +34,23 @@ A persisted `useSpadesStore` with the actions/selectors from the overview contra
 `npm run lint && npm run typecheck && npm test -- spades`
 
 ## Handoff (fill in when done)
-- Files created:
-- Final store API (deviations from the overview contract):
+- Files created: `src/games/spades/store/{types,persistence,selectors,createSpadesStore,index}.ts` and `createSpadesStore.test.ts` (23 focused store tests).
+- Final store API (matches the overview contract):
+  - Hooks/exports from `@/games/spades/store`: `useSpadesStore`, `useSpadesHydrated`, `createSpadesStore`, and selectors `selectContext`, `selectHandResults`, `selectTotals`, `selectBags`, `selectResult`, `selectDealer`, `selectHandNumber`, `selectIsGameOver`, `selectHasSavedGame`.
+  - Types: `ActionResult`, `DraftBid`, `GameStatus`, `SpadesActions`, `SpadesGame`, `SpadesState`, `SpadesStore`, `StartGameOptions`. `ActionResult` and `GameStatus` are redefined locally, matching the sibling stores.
+  - Actions: `startGame({ names, target, blindNil, firstDealer })`, `saveDraftBids((DraftBid | null)[] | null)`, `addHand(input)`, `updateHand(id, input)`, `undoLastHand()`, and `finishGame()` return `ActionResult`; `abandonGame()` and `clear()` return `void`.
+  - Persistence exports: `STORAGE_KEY = 'card-keeper/spades'`, `STORAGE_VERSION = 1`, `MAX_HISTORY = 20`, plus `buildContext`, `deriveStatus`, `parseGame`, `validateDraftBids`, `sanitizePersistedState`, and `migrateState`.
 - Behaviour notes (`updateHand` reopening a finished game, draft handling):
+  - `startGame` replaces the current game, defaults blank names, and starts with `hands: []` and `draftBids: null`.
+  - `saveDraftBids` requires exactly four entries; each entry may be `null`, and successful calls clone the drafts. An invalid save leaves the previous draft unchanged. Saving `null` clears it.
+  - A successful `addHand` clears `draftBids`; a rejected hand leaves the draft intact. Edits, undo, and early finish preserve any current draft.
+  - Natural target/floor wins auto-finish and enter newest-first history, capped at 20. `updateHand` and `undoLastHand` always replay from `inProgress`, so a no-longer-decided auto-finished game reopens and is removed from history.
+  - Hydration rebuilds every reachable hand, renumbers from 1, derives status again, and intentionally ignores malformed entries after a deciding hand. A malformed draft becomes `null` without discarding its valid game.
 - Gotchas:
-- Updates made to later step plans:
+  - `selectIsGameOver` reports the engine's natural decision only; an early-finished game remains `false`.
+  - `selectResult` is `GameResult | null`. For an early finish its winner/reason stay `null`, margin is `0`, and totals/bags/Nil stats still describe the played hands.
+  - Derived selectors memoise by both `hands` identity and stable `GameContext`; `selectContext` is stable per `{ target, blindNil, firstDealer }`.
+  - Drafts use `kind: 'bid' | 'nil' | 'blindNil'`; numeric bids are 1–13, Nil values must be 0, and Blind Nil is rejected when disabled.
+- Updates made to later step plans: Step 4 records the `clear`, game shape, and selector API; Step 5 records the exact setup options and `ActionResult` return.
 
 **Before ending:** update `spades-step-04.md` and `spades-step-05.md` with the real API (`startGame` options, `clear`, selectors) and commit `Spades step 3: store`.

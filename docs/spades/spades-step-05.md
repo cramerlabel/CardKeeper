@@ -3,7 +3,7 @@
 Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of steps [3](./spades-step-03.md) and [4](./spades-step-04.md).
 
 ## Context from previous steps
-- Store: `useSpadesStore.startGame({ names, target, blindNil, firstDealer })`, `selectHasSavedGame`, `useSpadesHydrated`.
+- Store: `useSpadesStore.getState().startGame({ names: [string, string, string, string], target: 500 | 300 | 200, blindNil: boolean, firstDealer: PlayerIndex })` returns `ActionResult`; blank names become `Player N`. The remaining public hooks/selectors are `useSpadesStore`, `useSpadesHydrated`, `selectContext`, `selectHandResults`, `selectTotals`, `selectBags`, `selectResult`, `selectDealer`, `selectHandNumber`, `selectIsGameOver`, and `selectHasSavedGame`. `clear()` resets current game and history and returns `void`.
 - Shared: `NameField` (`src/features/setup/NameField.tsx`), list-based name helpers with the spades key `card-keeper/spades/last-names`, `teamLabel`, `SegmentedControl`, `Button`, `Card`, `ScreenContainer`, engine `TARGET_OPTIONS`.
 - Reference screens: `src/app/gin/setup.tsx` and (if present) `src/app/cribbage/setup.tsx` (keyboard handling, saved-game guard, rules link, last-names prefill, random first dealer via an injectable `random` fn, pure `buildSetup` helper in `src/features/setup/*Setup.ts`). Mirror them.
 - Spades is still `available: false`; reach the screen by deep link (`cardkeeper://spades/setup`) or direct navigation. Do **not** flip `available` here.

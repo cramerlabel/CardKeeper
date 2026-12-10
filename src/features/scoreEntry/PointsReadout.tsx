@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import { WINS_NOTE, type ScoreMessage } from './scoreEntry';
 
@@ -15,6 +15,7 @@ interface PointsReadoutProps {
 
 /** Large points readout next to the live preview, validation or save errors. */
 export function PointsReadout({ pointsText, message }: PointsReadoutProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const { isDense } = useResponsive();
   const { tone, lines, notes } = message;
@@ -89,7 +90,7 @@ export function PointsReadout({ pointsText, message }: PointsReadoutProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   box: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -98,13 +99,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radius.md,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
   },
   boxDense: { minHeight: 48, paddingVertical: 0 },
-  boxError: { borderColor: colors.danger },
-  boxOk: { borderColor: colors.gold },
+  boxError: { borderColor: baseColors.danger },
+  boxOk: { borderColor: baseColors.gold },
   readout: {
     minWidth: 64,
     flexDirection: 'row',
@@ -112,12 +113,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 2,
   },
-  points: { color: colors.textPrimary, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  placeholder: { color: colors.textSecondary },
-  unit: { color: colors.textSecondary, fontWeight: '700' },
+  points: { color: baseColors.textPrimary, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  placeholder: { color: baseColors.textSecondary },
+  unit: { color: baseColors.textSecondary, fontWeight: '700' },
   texts: { flex: 1, gap: spacing.xxs },
   lineRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.xs },
   line: { flex: 1, fontWeight: '700' },
-  note: { color: colors.textSecondary, fontWeight: '600' },
-  win: { color: colors.gold, fontWeight: '800' },
+  note: { color: baseColors.textSecondary, fontWeight: '600' },
+  win: { color: baseColors.gold, fontWeight: '800' },
 });

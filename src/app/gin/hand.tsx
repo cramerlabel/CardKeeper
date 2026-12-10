@@ -29,7 +29,7 @@ import { useTextScale } from '@/features/scoreboard/useTextScale';
 import type { HandKind, PlayerId } from '@/games/ginRummy/engine';
 import { useGinHydrated, useGinStore } from '@/games/ginRummy/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 /** Add a hand, or edit one when `handId` is given. */
@@ -41,6 +41,7 @@ export default function GinHandEntryScreen() {
 }
 
 function HandEntryForm({ handId }: { handId?: string }) {
+  const { colors, styles } = useTheme(baseStyles);
   const game = useGinStore((s) => s.currentGame);
   const addHand = useGinStore((s) => s.addHand);
   const updateHand = useGinStore((s) => s.updateHand);
@@ -222,11 +223,11 @@ function HandEntryForm({ handId }: { handId?: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
+  title: { flex: 1, fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
   headerSave: { minHeight: 48, paddingHorizontal: spacing.lg },
   // Stacked portrait: natural heights, with the keypad block pinned to the bottom of tall screens.
   stackedForm: { flex: 0 },
@@ -238,7 +239,7 @@ const styles = StyleSheet.create({
   group: { flex: 1, gap: spacing.xs },
   groupWide: { flex: 1.35 },
   pickerRow: { flexDirection: 'row', gap: spacing.md },
-  label: { ...typography.label, color: colors.gold },
-  hint: { ...typography.caption, color: colors.textSecondary },
+  label: { ...typography.label, color: baseColors.gold },
+  hint: { ...typography.caption, color: baseColors.textSecondary },
   fields: { flexDirection: 'row', gap: spacing.md },
 });

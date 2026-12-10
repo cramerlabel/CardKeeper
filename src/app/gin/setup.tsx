@@ -22,9 +22,10 @@ import {
   validateNames,
 } from '@/features/setup/playerNames';
 import { selectHasSavedGame, useGinHydrated, useGinStore } from '@/games/ginRummy/store';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 export default function GinSetupScreen() {
+  const { styles } = useTheme(baseStyles);
   const hydrated = useGinHydrated();
   const startGame = useGinStore((s) => s.startGame);
   const [first, setFirst] = useState('');
@@ -112,10 +113,10 @@ export default function GinSetupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  avoider: { flex: 1, backgroundColor: colors.felt },
+const baseStyles = StyleSheet.create({
+  avoider: { flex: 1, backgroundColor: baseColors.felt },
   container: { justifyContent: 'center', gap: spacing.lg },
-  title: { ...typography.title, color: colors.textPrimary },
+  title: { ...typography.title, color: baseColors.textPrimary },
   card: { gap: spacing.lg },
   actions: { gap: spacing.md },
 });

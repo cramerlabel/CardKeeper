@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { laneColor } from '@/features/cribbageBoard/laneColors';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
 import type { PlayerIndex } from '@/games/cribbage/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface PlayerChipsProps {
   names: readonly string[];
@@ -16,6 +16,7 @@ interface PlayerChipsProps {
 
 /** One chip per player (2–3) with the peg colour, name, current total and a dealer mark. */
 export function PlayerChips({ names, totals, selected, dealer, onSelect }: PlayerChipsProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
 
   return (
@@ -67,7 +68,7 @@ export function PlayerChips({ names, totals, selected, dealer, onSelect }: Playe
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.sm },
   chip: {
     flex: 1,
@@ -77,14 +78,14 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radius.md,
     borderWidth: 2,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.surface,
+    borderColor: baseColors.borderStrong,
+    backgroundColor: baseColors.surface,
   },
-  selected: { borderColor: colors.gold, backgroundColor: colors.surfaceRaised },
+  selected: { borderColor: baseColors.gold, backgroundColor: baseColors.surfaceRaised },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   swatch: { width: 10, height: 10, borderRadius: 5 },
-  name: { flexShrink: 1, color: colors.textPrimary, fontWeight: '700' },
+  name: { flexShrink: 1, color: baseColors.textPrimary, fontWeight: '700' },
   totalRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-  total: { color: colors.textPrimary, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  dealer: { color: colors.gold, fontWeight: '800', letterSpacing: 0.8 },
+  total: { color: baseColors.textPrimary, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  dealer: { color: baseColors.gold, fontWeight: '800', letterSpacing: 0.8 },
 });

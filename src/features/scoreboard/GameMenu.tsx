@@ -3,7 +3,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, radius, shadows, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, shadows, spacing, typography, useTheme } from '@/theme';
 
 export interface MenuAction {
   key: string;
@@ -21,6 +21,7 @@ interface GameMenuProps {
 
 /** Bottom-aligned action sheet; closes itself before running the chosen action. */
 export function GameMenu({ visible, actions, onClose }: GameMenuProps) {
+  const { styles } = useTheme(baseStyles);
   const insets = useSafeAreaInsets();
   const { isLandscape } = useResponsive();
   return (
@@ -79,20 +80,20 @@ export function GameMenu({ visible, actions, onClose }: GameMenuProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: colors.overlay,
+    backgroundColor: baseColors.overlay,
     alignItems: 'center',
     paddingHorizontal: spacing.lg,
   },
   sheet: {
     width: '100%',
     maxWidth: 420,
-    backgroundColor: colors.surface,
+    backgroundColor: baseColors.surface,
     borderRadius: radius.lg,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
     padding: spacing.sm,
     ...shadows.raised,
   },
@@ -102,16 +103,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderRadius: radius.md,
   },
-  pressed: { backgroundColor: colors.surfaceRaised },
+  pressed: { backgroundColor: baseColors.surfaceRaised },
   disabled: { opacity: 0.4 },
-  label: { ...typography.bodyStrong, color: colors.textPrimary },
-  destructive: { color: colors.danger },
+  label: { ...typography.bodyStrong, color: baseColors.textPrimary },
+  destructive: { color: baseColors.danger },
   cancel: {
     marginTop: spacing.xs,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
+    borderTopColor: baseColors.border,
     borderTopLeftRadius: 0,
     borderTopRightRadius: 0,
   },
-  cancelLabel: { color: colors.textSecondary },
+  cancelLabel: { color: baseColors.textSecondary },
 });

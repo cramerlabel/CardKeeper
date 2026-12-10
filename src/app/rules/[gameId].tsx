@@ -7,9 +7,10 @@ import { ScreenContainer } from '@/components/ScreenContainer';
 import { RulesContent } from '@/features/rules/RulesContent';
 import { getGame } from '@/games/registry';
 import { getRules } from '@/games/rules';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 export default function RulesScreen() {
+  const { colors, styles } = useTheme(baseStyles);
   const { gameId } = useLocalSearchParams<{ gameId: string }>();
   const game = gameId ? getGame(gameId) : undefined;
   const rules = gameId ? getRules(gameId) : undefined;
@@ -45,7 +46,7 @@ export default function RulesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -54,8 +55,8 @@ const styles = StyleSheet.create({
   },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   titleBlock: { flex: 1 },
-  label: { ...typography.label, color: colors.gold },
-  title: { ...typography.title, color: colors.textPrimary },
-  missing: { ...typography.body, color: colors.textSecondary },
+  label: { ...typography.label, color: baseColors.gold },
+  title: { ...typography.title, color: baseColors.textPrimary },
+  missing: { ...typography.body, color: baseColors.textSecondary },
   footer: { marginTop: spacing.xl },
 });

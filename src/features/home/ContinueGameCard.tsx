@@ -5,7 +5,7 @@ import { Alert, StyleSheet, Text, View, useWindowDimensions } from 'react-native
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { formatNameList } from '@/features/home/savedGames';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 interface ContinueGameCardProps {
   gameName: string;
@@ -26,6 +26,7 @@ export function ContinueGameCard({
   onContinue,
   onDiscard,
 }: ContinueGameCardProps) {
+  const { colors, styles } = useTheme(baseStyles);
   // Side-by-side buttons don't fit once the system font is enlarged.
   const stackActions = useWindowDimensions().fontScale > 1.25;
 
@@ -81,19 +82,23 @@ export function ContinueGameCard({
   );
 }
 
-const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surfaceRaised, borderColor: colors.gold, gap: spacing.sm },
+const baseStyles = StyleSheet.create({
+  card: {
+    backgroundColor: baseColors.surfaceRaised,
+    borderColor: baseColors.gold,
+    gap: spacing.sm,
+  },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  label: { ...typography.label, color: colors.gold },
-  title: { ...typography.heading, color: colors.textPrimary },
+  label: { ...typography.label, color: baseColors.gold },
+  title: { ...typography.heading, color: baseColors.textPrimary },
   scoreRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   scoreGrid: { flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.sm },
   player: { flex: 1, alignItems: 'center' },
   gridPlayer: { flex: 0, width: '46%' },
-  playerName: { ...typography.caption, color: colors.textSecondary },
-  score: { ...typography.title, color: colors.cream },
-  vs: { ...typography.caption, color: colors.textSecondary },
-  meta: { ...typography.caption, color: colors.textSecondary, textAlign: 'center' },
+  playerName: { ...typography.caption, color: baseColors.textSecondary },
+  score: { ...typography.title, color: baseColors.cream },
+  vs: { ...typography.caption, color: baseColors.textSecondary },
+  meta: { ...typography.caption, color: baseColors.textSecondary, textAlign: 'center' },
   actions: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.sm },
   actionsStacked: { flexDirection: 'column' },
   action: { flex: 1 },

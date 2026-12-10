@@ -4,7 +4,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/Card';
 import { laneColor } from '@/features/cribbageBoard/laneColors';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 import type { HistoryListItem, HistoryRow, HistorySection } from './history';
 import { flattenHistory } from './history';
@@ -23,6 +23,7 @@ interface RowViewProps {
 }
 
 const RowView = memo(function RowView({ row, fontSize, onSelectScore }: RowViewProps) {
+  const { styles } = useTheme(baseStyles);
   const content = (
     <>
       <View
@@ -73,6 +74,7 @@ const RowView = memo(function RowView({ row, fontSize, onSelectScore }: RowViewP
 
 /** Scores grouped under "Deal N" headers, newest first; tapping a score opens it for editing (unless read-only). */
 export function CribbageHistory({ sections, onSelectScore }: CribbageHistoryProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const fontSize = scale(typography.body.fontSize);
   const captionSize = scale(typography.caption.fontSize);
@@ -119,7 +121,7 @@ export function CribbageHistory({ sections, onSelectScore }: CribbageHistoryProp
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   card: { flex: 1, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
   header: {
     flexDirection: 'row',
@@ -130,14 +132,14 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     paddingBottom: spacing.xs,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: baseColors.border,
   },
   headerText: {
-    color: colors.gold,
+    color: baseColors.gold,
     fontWeight: typography.label.fontWeight,
     letterSpacing: typography.label.letterSpacing,
   },
-  dealer: { flexShrink: 1, color: colors.textSecondary },
+  dealer: { flexShrink: 1, color: baseColors.textSecondary },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -146,27 +148,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
     borderRadius: 8,
   },
-  pressed: { backgroundColor: colors.surfaceRaised },
+  pressed: { backgroundColor: baseColors.surfaceRaised },
   swatch: { width: 10, height: 10, borderRadius: 5 },
   who: { flex: 1 },
-  player: { color: colors.textPrimary, fontWeight: typography.bodyStrong.fontWeight },
-  kind: { color: colors.textSecondary },
+  player: { color: baseColors.textPrimary, fontWeight: typography.bodyStrong.fontWeight },
+  kind: { color: baseColors.textSecondary },
   points: {
     minWidth: 40,
     textAlign: 'right',
-    color: colors.success,
+    color: baseColors.success,
     fontWeight: typography.bodyStrong.fontWeight,
     fontVariant: ['tabular-nums'],
   },
   total: {
     minWidth: 44,
     textAlign: 'right',
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontVariant: ['tabular-nums'],
   },
   empty: {
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.xs,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
   },
 });

@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface Option<T extends string | number> {
   value: T;
@@ -20,6 +20,7 @@ export function SegmentedControl<T extends string | number>({
   onChange,
   accessibilityLabel,
 }: SegmentedControlProps<T>) {
+  const { styles } = useTheme(baseStyles);
   return (
     <View
       style={styles.track}
@@ -50,10 +51,10 @@ export function SegmentedControl<T extends string | number>({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   track: {
     flexDirection: 'row',
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     borderRadius: radius.pill,
     padding: spacing.xs,
     gap: spacing.xs,
@@ -66,7 +67,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: colors.gold },
-  label: { ...typography.bodyStrong, color: colors.textSecondary },
-  labelSelected: { color: colors.textOnAccent },
+  selected: { backgroundColor: baseColors.gold },
+  label: { ...typography.bodyStrong, color: baseColors.textSecondary },
+  labelSelected: { color: baseColors.textOnAccent },
 });

@@ -23,7 +23,7 @@ import {
   useHeartsStore,
 } from '@/games/hearts/store';
 import { MEDIUM_MIN_WIDTH, useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 const goHome = () => (router.canGoBack() ? router.back() : router.replace('/'));
 const openHandEntry = (handId?: string) =>
@@ -32,6 +32,7 @@ const openHandEntry = (handId?: string) =>
   );
 
 export default function HeartsScoreboardScreen() {
+  const { colors, styles } = useTheme(baseStyles);
   const hydrated = useHeartsHydrated();
   const game = useHeartsStore((state) => state.currentGame);
   const totals = useHeartsStore(selectTotals);
@@ -210,7 +211,7 @@ export default function HeartsScoreboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.md },
   denseContainer: { gap: spacing.sm, paddingVertical: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
@@ -221,8 +222,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   titleBlock: { flex: 1, minWidth: 0 },
-  title: { fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
-  subtitle: { ...typography.caption, color: colors.textSecondary },
+  title: { fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
+  subtitle: { ...typography.caption, color: baseColors.textSecondary },
   headerAction: { minHeight: 48, paddingHorizontal: spacing.md },
   panelsRow: { flexDirection: 'row', gap: spacing.sm },
   panelsGrid: {

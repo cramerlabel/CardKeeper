@@ -40,6 +40,21 @@ beforeEach(async () => {
 });
 
 describe('home Hearts entry points', () => {
+  it('opens settings from the header', async () => {
+    const renderer = await render();
+    const settings = renderer.root.find(
+      (control) =>
+        control.props.accessibilityLabel === 'Settings' &&
+        typeof control.props.onPress === 'function',
+    );
+
+    act(() => {
+      settings.props.onPress();
+    });
+
+    expect(mockPush).toHaveBeenCalledWith('/settings');
+  });
+
   it('opens the Hearts setup route from the game grid', async () => {
     const renderer = await render();
     const grid = renderer.root.findByType(GameGrid);

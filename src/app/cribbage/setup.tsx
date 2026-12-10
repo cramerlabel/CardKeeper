@@ -34,7 +34,7 @@ import {
 import type { PlayerCount } from '@/games/cribbage/engine';
 import { selectHasSavedGame, useCribbageHydrated, useCribbageStore } from '@/games/cribbage/store';
 import { MEDIUM_MIN_WIDTH, useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 const PLAYER_OPTIONS = [
   { value: 2, label: '2 players' },
@@ -49,6 +49,7 @@ const LENGTH_OPTIONS = [
 const MAX_PLAYERS = 3;
 
 export default function CribbageSetupScreen() {
+  const { styles } = useTheme(baseStyles);
   const hydrated = useCribbageHydrated();
   const startGame = useCribbageStore((s) => s.startGame);
   const { width, isLandscape } = useResponsive();
@@ -208,16 +209,20 @@ export default function CribbageSetupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  avoider: { flex: 1, backgroundColor: colors.felt },
+const baseStyles = StyleSheet.create({
+  avoider: { flex: 1, backgroundColor: baseColors.felt },
   container: { justifyContent: 'center', gap: spacing.lg },
-  title: { ...typography.title, color: colors.textPrimary },
+  title: { ...typography.title, color: baseColors.textPrimary },
   sections: { gap: spacing.lg },
   sectionsRow: { flexDirection: 'row', alignItems: 'flex-start' },
   column: { flex: 1 },
   card: { gap: spacing.md },
-  sectionLabel: { ...typography.label, color: colors.textSecondary, textTransform: 'uppercase' },
-  caption: { ...typography.caption, color: colors.textSecondary },
+  sectionLabel: {
+    ...typography.label,
+    color: baseColors.textSecondary,
+    textTransform: 'uppercase',
+  },
+  caption: { ...typography.caption, color: baseColors.textSecondary },
   actions: { gap: spacing.md },
   secondaryActions: { flexDirection: 'row', gap: spacing.md },
   secondaryButton: { flex: 1 },

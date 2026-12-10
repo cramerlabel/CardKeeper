@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Card } from '@/components/Card';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import { progressFraction } from './history';
 import { useTextScale } from './useTextScale';
@@ -28,6 +28,7 @@ export function ScorePanel({
   dense,
   style,
 }: ScorePanelProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const scoreSize = dense ? 30 : scale(typography.display.fontSize);
   const scoreLine = dense ? 34 : scale(typography.display.lineHeight);
@@ -102,7 +103,7 @@ export function ScorePanel({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   panel: {
     gap: spacing.xs,
     padding: spacing.md,
@@ -111,8 +112,8 @@ const styles = StyleSheet.create({
   },
   dense: { padding: spacing.sm, gap: 2 },
   leading: {
-    borderColor: colors.gold,
-    backgroundColor: colors.surfaceRaised,
+    borderColor: baseColors.gold,
+    backgroundColor: baseColors.surfaceRaised,
   },
   nameRow: {
     flexDirection: 'row',
@@ -122,33 +123,33 @@ const styles = StyleSheet.create({
   name: {
     flexShrink: 1,
     fontWeight: typography.bodyStrong.fontWeight,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
   },
   badge: {
-    backgroundColor: colors.gold,
+    backgroundColor: baseColors.gold,
     borderRadius: radius.pill,
     padding: spacing.xs,
   },
   score: {
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.display.fontWeight,
     fontVariant: ['tabular-nums'],
   },
-  scoreLeading: { color: colors.gold },
+  scoreLeading: { color: baseColors.gold },
   track: {
     height: 8,
     borderRadius: radius.pill,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     overflow: 'hidden',
   },
   fill: {
     height: '100%',
     borderRadius: radius.pill,
-    backgroundColor: colors.textSecondary,
+    backgroundColor: baseColors.textSecondary,
   },
-  fillLeading: { backgroundColor: colors.gold },
+  fillLeading: { backgroundColor: baseColors.gold },
   meta: {
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontWeight: typography.caption.fontWeight,
   },
 });

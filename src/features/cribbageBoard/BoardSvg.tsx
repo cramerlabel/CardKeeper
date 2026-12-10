@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { View } from 'react-native';
 import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
-import { colors } from '@/theme';
+import { useTheme } from '@/theme';
 import {
   holesPathData,
   polylinePathData,
@@ -24,6 +24,7 @@ interface BoardSvgProps {
  * Memoised on the geometry so peg and dealer updates never redraw it.
  */
 export const BoardSvg = memo(function BoardSvg({ board }: BoardSvgProps) {
+  const { colors } = useTheme();
   const { width, height, holeRadius } = board;
   const target = board.lanes[0].holes.length - 1;
   const startRadius = Math.max(holeRadius * 1.7, 3.5);

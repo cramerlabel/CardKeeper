@@ -39,7 +39,7 @@ import {
   type HeartsGame,
 } from '@/games/hearts/store';
 import { MEDIUM_MIN_WIDTH, useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
@@ -81,6 +81,7 @@ function HeartsHandEntry({ handId }: { handId?: string }) {
 }
 
 function HeartsHandFormScreen({ game, editing }: { game: HeartsGame; editing: HandRecord | null }) {
+  const { colors, styles } = useTheme(baseStyles);
   const addHand = useHeartsStore((state) => state.addHand);
   const updateHand = useHeartsStore((state) => state.updateHand);
   const { isLandscape, width } = useResponsive();
@@ -277,13 +278,13 @@ function HeartsHandFormScreen({ game, editing }: { game: HeartsGame; editing: Ha
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   headerText: { flex: 1, minWidth: 0, gap: spacing.xxs },
-  title: { fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
-  subtitle: { color: colors.textSecondary },
+  title: { fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
+  subtitle: { color: baseColors.textSecondary },
   scroll: { flex: 1 },
   content: { gap: spacing.md, paddingBottom: spacing.md },
   section: { gap: spacing.sm },
@@ -291,21 +292,21 @@ const styles = StyleSheet.create({
   sectionLabel: {
     ...typography.label,
     flex: 1,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     textTransform: 'uppercase',
   },
-  remaining: { ...typography.caption, color: colors.gold, fontWeight: '700' },
-  remainingError: { color: colors.danger },
+  remaining: { ...typography.caption, color: baseColors.gold, fontWeight: '700' },
+  remainingError: { color: baseColors.danger },
   steppers: { gap: spacing.sm },
   steppersWide: { flexDirection: 'row', flexWrap: 'wrap' },
   stepperWide: { width: '49%' },
-  formError: { ...typography.bodyStrong, color: colors.danger },
+  formError: { ...typography.bodyStrong, color: baseColors.danger },
   actionBar: {
     flexDirection: 'row',
     gap: spacing.sm,
     paddingTop: spacing.sm,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
+    borderTopColor: baseColors.border,
   },
   action: { flex: 1, paddingHorizontal: spacing.sm },
 });

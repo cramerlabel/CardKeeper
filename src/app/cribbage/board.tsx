@@ -28,7 +28,7 @@ import {
   type ActionResult,
 } from '@/games/cribbage/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 const goHome = () => (router.canGoBack() ? router.back() : router.replace('/'));
 const openScoreEntry = (query?: string) =>
@@ -39,6 +39,7 @@ const showFailure = (result: ActionResult) => {
 };
 
 export default function CribbageBoardScreen() {
+  const { colors, styles } = useTheme(baseStyles);
   const hydrated = useCribbageHydrated();
   const game = useCribbageStore((s) => s.currentGame);
   const totals = useCribbageStore(selectTotals);
@@ -250,13 +251,13 @@ export default function CribbageBoardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   titleBlock: { flex: 1 },
-  title: { fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
-  subtitle: { ...typography.caption, color: colors.textSecondary },
+  title: { fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
+  subtitle: { ...typography.caption, color: baseColors.textSecondary },
   headerButton: { minHeight: 48, paddingHorizontal: spacing.lg },
   actionButton: { flex: 1 },
   actionsRow: { flexDirection: 'row', gap: spacing.md },

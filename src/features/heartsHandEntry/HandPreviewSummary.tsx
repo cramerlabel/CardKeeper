@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { MoonRule } from '@/games/hearts/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import type { HeartsScorePreview } from './handEntry';
 
@@ -21,6 +21,7 @@ export function HandPreviewSummary({
   moonRule,
   saveErrors = [],
 }: HandPreviewSummaryProps) {
+  const { colors, styles } = useTheme(baseStyles);
   if (saveErrors.length > 0) {
     return (
       <View style={[styles.box, styles.errorBox]} accessibilityRole="alert">
@@ -87,43 +88,43 @@ export function HandPreviewSummary({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   box: {
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.gold,
-    backgroundColor: colors.feltDark,
+    borderColor: baseColors.gold,
+    backgroundColor: baseColors.feltDark,
   },
-  errorBox: { flexDirection: 'row', borderColor: colors.danger },
+  errorBox: { flexDirection: 'row', borderColor: baseColors.danger },
   messages: { flex: 1, gap: spacing.xs },
-  errorText: { ...typography.bodyStrong, color: colors.danger },
-  placeholder: { ...typography.body, color: colors.textSecondary },
+  errorText: { ...typography.bodyStrong, color: baseColors.danger },
+  placeholder: { ...typography.body, color: baseColors.textSecondary },
   headingRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-  heading: { ...typography.heading, flex: 1, color: colors.textPrimary },
-  legend: { ...typography.caption, color: colors.textSecondary },
+  heading: { ...typography.heading, flex: 1, color: baseColors.textPrimary },
+  legend: { ...typography.caption, color: baseColors.textSecondary },
   scores: { gap: spacing.xs },
   scoreRow: {
     minHeight: 32,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: baseColors.border,
   },
-  player: { ...typography.bodyStrong, flex: 1, minWidth: 0, color: colors.textPrimary },
+  player: { ...typography.bodyStrong, flex: 1, minWidth: 0, color: baseColors.textPrimary },
   points: {
     width: 64,
     textAlign: 'right',
     ...typography.bodyStrong,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontVariant: ['tabular-nums'],
   },
   total: {
     width: 72,
     textAlign: 'right',
     ...typography.heading,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontVariant: ['tabular-nums'],
   },
   notice: {
@@ -132,8 +133,8 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingTop: spacing.sm,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
+    borderTopColor: baseColors.border,
   },
-  noticeText: { ...typography.bodyStrong, flex: 1, color: colors.gold },
-  gameOver: { borderTopColor: colors.gold },
+  noticeText: { ...typography.bodyStrong, flex: 1, color: baseColors.gold },
+  gameOver: { borderTopColor: baseColors.gold },
 });

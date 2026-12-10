@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { PlayerIndex } from '@/games/hearts/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 interface QueenPickerProps {
@@ -13,6 +13,7 @@ interface QueenPickerProps {
 }
 
 export function QueenPicker({ players, value, onChange, columns = 2, error }: QueenPickerProps) {
+  const { styles } = useTheme(baseStyles);
   return (
     <View style={styles.root}>
       <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Queen taker">
@@ -59,7 +60,7 @@ export function QueenPicker({ players, value, onChange, columns = 2, error }: Qu
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   root: { gap: spacing.xs },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
@@ -71,14 +72,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
     borderWidth: 1.5,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.feltDark,
+    borderColor: baseColors.borderStrong,
+    backgroundColor: baseColors.feltDark,
   },
   chipWide: { flex: 1, width: 'auto' },
-  selected: { borderColor: colors.gold, backgroundColor: colors.gold },
+  selected: { borderColor: baseColors.gold, backgroundColor: baseColors.gold },
   pressed: { opacity: 0.8 },
-  suit: { ...typography.bodyStrong, color: colors.textPrimary },
-  name: { ...typography.bodyStrong, flex: 1, minWidth: 0, color: colors.textPrimary },
-  selectedText: { color: colors.textOnAccent },
-  error: { ...typography.caption, color: colors.danger },
+  suit: { ...typography.bodyStrong, color: baseColors.textPrimary },
+  name: { ...typography.bodyStrong, flex: 1, minWidth: 0, color: baseColors.textPrimary },
+  selectedText: { color: baseColors.textOnAccent },
+  error: { ...typography.caption, color: baseColors.danger },
 });

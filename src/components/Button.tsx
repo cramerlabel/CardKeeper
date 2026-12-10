@@ -1,6 +1,6 @@
 import { StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 import { PressableScale } from './PressableScale';
@@ -14,6 +14,7 @@ interface ButtonProps {
 }
 
 export function Button({ label, onPress, variant = 'primary', disabled, style }: ButtonProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const primary = variant === 'primary';
   return (
     <PressableScale
@@ -44,7 +45,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, style }:
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   base: {
     minHeight: 48,
     paddingHorizontal: spacing.lg,
@@ -52,8 +53,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primary: { backgroundColor: colors.gold },
-  secondary: { borderWidth: 1.5, borderColor: colors.borderStrong, backgroundColor: 'transparent' },
+  primary: { backgroundColor: baseColors.gold },
+  secondary: {
+    borderWidth: 1.5,
+    borderColor: baseColors.borderStrong,
+    backgroundColor: 'transparent',
+  },
   pressed: { opacity: 0.8 },
   disabled: { opacity: 0.4 },
   label: { ...typography.bodyStrong },

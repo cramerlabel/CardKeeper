@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 import type { HeartsSummaryHighlight, HeartsSummaryRow } from './summary';
 
@@ -24,6 +24,7 @@ interface HeartsResultsProps {
 }
 
 export function HeartsResults({ rows, dense = false }: HeartsResultsProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const nameSize = dense ? 15 : scale(typography.bodyStrong.fontSize + 1);
   const pointsSize = dense ? 22 : scale(typography.heading.fontSize + 4);
@@ -81,6 +82,7 @@ interface HeartsHighlightsProps {
 }
 
 export function HeartsHighlights({ highlights, dense = false }: HeartsHighlightsProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   if (highlights.length === 0) return null;
 
@@ -120,7 +122,7 @@ export function HeartsHighlights({ highlights, dense = false }: HeartsHighlights
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   results: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   resultsDense: { paddingVertical: 0 },
   resultRow: {
@@ -131,33 +133,33 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   resultRowDense: { minHeight: 48, paddingVertical: spacing.xs },
-  divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: baseColors.border },
   place: {
     width: 32,
     flexShrink: 0,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontWeight: typography.label.fontWeight,
     textAlign: 'center',
   },
   who: { flex: 1, minWidth: 0 },
-  name: { color: colors.textPrimary, fontWeight: typography.bodyStrong.fontWeight },
-  stats: { color: colors.textSecondary },
+  name: { color: baseColors.textPrimary, fontWeight: typography.bodyStrong.fontWeight },
+  stats: { color: baseColors.textSecondary },
   points: {
     minWidth: 42,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
     textAlign: 'right',
   },
-  emphasized: { color: colors.gold },
+  emphasized: { color: baseColors.gold },
   highlights: { gap: spacing.sm },
   highlightsDense: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   highlight: { gap: 2 },
   highlightLabel: {
-    color: colors.gold,
+    color: baseColors.gold,
     fontWeight: typography.label.fontWeight,
     letterSpacing: typography.label.letterSpacing,
     textTransform: 'uppercase',
   },
-  highlightDetail: { color: colors.textPrimary },
+  highlightDetail: { color: baseColors.textPrimary },
 });

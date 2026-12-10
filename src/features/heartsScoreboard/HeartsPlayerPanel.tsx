@@ -3,10 +3,10 @@ import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-na
 
 import { Card } from '@/components/Card';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import { DealerBadge } from './DealerBadge';
-import { dangerLevel, type DangerLevel } from './history';
+import { dangerLevel } from './history';
 
 interface HeartsPlayerPanelProps {
   name: string;
@@ -53,6 +53,7 @@ export function HeartsPlayerPanel({
   dense = false,
   style,
 }: HeartsPlayerPanelProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const scoreSize = dense ? 28 : scale(typography.display.fontSize);
   const danger = dangerLevel(total, target);
@@ -133,7 +134,14 @@ export function HeartsPlayerPanel({
         <View
           style={[
             styles.fill,
-            DANGER_STYLES[danger],
+            {
+              backgroundColor:
+                danger === 'none'
+                  ? colors.textSecondary
+                  : danger === 'warning'
+                    ? colors.gold
+                    : colors.danger,
+            },
             { width: `${total <= 0 ? 0 : Math.max(percent, 2)}%` },
           ]}
         />
@@ -152,55 +160,49 @@ export function HeartsPlayerPanel({
   );
 }
 
-const DANGER_STYLES: Record<DangerLevel, ViewStyle> = {
-  none: { backgroundColor: colors.textSecondary },
-  warning: { backgroundColor: colors.gold },
-  danger: { backgroundColor: colors.danger },
-};
-
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   panel: {
     minHeight: 142,
     gap: spacing.xs,
     padding: spacing.sm,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
   },
   dense: { minHeight: 104, padding: spacing.xs, gap: 2 },
-  leading: { borderColor: colors.gold },
+  leading: { borderColor: baseColors.gold },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   name: {
     flex: 1,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.bodyStrong.fontWeight,
   },
   rank: {
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontWeight: typography.label.fontWeight,
     fontVariant: ['tabular-nums'],
   },
-  rankLeading: { color: colors.gold },
-  crown: { padding: 3, borderRadius: radius.pill, backgroundColor: colors.gold },
+  rankLeading: { color: baseColors.gold },
+  crown: { padding: 3, borderRadius: radius.pill, backgroundColor: baseColors.gold },
   scoreRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4 },
   score: {
     minWidth: 0,
     flexShrink: 1,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.display.fontWeight,
     fontVariant: ['tabular-nums'],
   },
-  scoreLeading: { color: colors.gold },
+  scoreLeading: { color: baseColors.gold },
   delta: {
-    color: colors.danger,
+    color: baseColors.danger,
     fontWeight: typography.bodyStrong.fontWeight,
     fontVariant: ['tabular-nums'],
   },
-  deltaGood: { color: colors.success },
+  deltaGood: { color: baseColors.success },
   track: {
     height: 8,
     overflow: 'hidden',
     borderRadius: radius.pill,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
   },
   fill: { height: '100%', borderRadius: radius.pill },
   footer: {
@@ -209,5 +211,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  target: { color: colors.textSecondary, fontWeight: typography.caption.fontWeight },
+  target: { color: baseColors.textSecondary, fontWeight: typography.caption.fontWeight },
 });

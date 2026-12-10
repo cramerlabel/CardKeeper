@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import type { PlayerIndex } from '@/games/hearts/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 interface MoonShortcutProps {
@@ -13,6 +13,7 @@ interface MoonShortcutProps {
 }
 
 export function MoonShortcut({ players, activePlayer, onSelect }: MoonShortcutProps) {
+  const { styles } = useTheme(baseStyles);
   const [open, setOpen] = useState(false);
   return (
     <View style={[styles.root, activePlayer !== null && styles.active]}>
@@ -61,15 +62,15 @@ export function MoonShortcut({ players, activePlayer, onSelect }: MoonShortcutPr
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   root: {
     gap: spacing.sm,
     padding: spacing.xs,
     borderRadius: radius.lg,
     borderWidth: 1.5,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
   },
-  active: { borderColor: colors.gold },
+  active: { borderColor: baseColors.gold },
   chooser: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   choice: {
     width: '48%',
@@ -78,10 +79,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.md,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
   },
-  selected: { backgroundColor: colors.gold },
+  selected: { backgroundColor: baseColors.gold },
   pressed: { opacity: 0.8 },
-  choiceText: { ...typography.bodyStrong, color: colors.textPrimary },
-  selectedText: { color: colors.textOnAccent },
+  choiceText: { ...typography.bodyStrong, color: baseColors.textPrimary },
+  selectedText: { color: baseColors.textOnAccent },
 });

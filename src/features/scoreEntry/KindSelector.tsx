@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { SCORE_KINDS, type ScoreKind } from '@/games/cribbage/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import { isDealerOnly } from './scoreEntry';
 
@@ -12,6 +12,7 @@ interface KindSelectorProps {
 
 /** Score kinds as chips that wrap onto a second row when the column is narrow or text is large. */
 export function KindSelector({ value, onChange }: KindSelectorProps) {
+  const { styles } = useTheme(baseStyles);
   return (
     <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Score type">
       {SCORE_KINDS.map(({ kind, label }) => {
@@ -42,7 +43,7 @@ export function KindSelector({ value, onChange }: KindSelectorProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   chip: {
     flexGrow: 1,
@@ -52,11 +53,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
     borderRadius: radius.pill,
     borderWidth: 1.5,
-    borderColor: colors.borderStrong,
+    borderColor: baseColors.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: colors.gold, borderColor: colors.gold },
-  label: { ...typography.bodyStrong, fontSize: 14, color: colors.textPrimary },
-  labelSelected: { color: colors.textOnAccent },
+  selected: { backgroundColor: baseColors.gold, borderColor: baseColors.gold },
+  label: { ...typography.bodyStrong, fontSize: 14, color: baseColors.textPrimary },
+  labelSelected: { color: baseColors.textOnAccent },
 });

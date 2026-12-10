@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
@@ -16,6 +16,7 @@ interface WinnerBannerProps {
 }
 
 export function WinnerBanner({ headline, subline, hasChampion }: WinnerBannerProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const { isDense } = useResponsive();
   const [pop] = useState(() => new Animated.Value(0));
@@ -92,13 +93,13 @@ export function WinnerBanner({ headline, subline, hasChampion }: WinnerBannerPro
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   banner: { alignItems: 'center', gap: spacing.md },
   badge: {
     borderRadius: radius.pill,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     borderWidth: 2,
-    borderColor: colors.gold,
+    borderColor: baseColors.gold,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -106,6 +107,6 @@ const styles = StyleSheet.create({
   textsDense: { flex: 1, alignItems: 'flex-start' },
   left: { textAlign: 'left' },
   texts: { alignItems: 'center', gap: spacing.xs, maxWidth: '100%' },
-  headline: { color: colors.gold, fontWeight: '800', textAlign: 'center' },
-  subline: { color: colors.textSecondary, textAlign: 'center' },
+  headline: { color: baseColors.gold, fontWeight: '800', textAlign: 'center' },
+  subline: { color: baseColors.textSecondary, textAlign: 'center' },
 });

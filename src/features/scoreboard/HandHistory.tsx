@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 import type { HistoryRow } from './history';
 import { useTextScale } from './useTextScale';
@@ -22,6 +22,7 @@ interface RowViewProps {
 }
 
 const RowView = memo(function RowView({ row, fontSize, players, onSelectHand }: RowViewProps) {
+  const { styles } = useTheme(baseStyles);
   return (
     <Pressable
       onPress={() => onSelectHand(row.id)}
@@ -68,6 +69,7 @@ const RowView = memo(function RowView({ row, fontSize, players, onSelectHand }: 
 });
 
 export function HandHistory({ rows, players, onSelectHand }: HandHistoryProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const fontSize = scale(typography.body.fontSize);
   const labelSize = scale(typography.label.fontSize);
@@ -164,10 +166,11 @@ export function HandHistory({ rows, players, onSelectHand }: HandHistoryProps) {
 }
 
 function Separator() {
+  const { styles } = useTheme(baseStyles);
   return <View style={styles.separator} />;
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   card: { flex: 1, padding: spacing.md, gap: spacing.sm },
   titleRow: {
     flexDirection: 'row',
@@ -175,18 +178,18 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.sm,
   },
-  title: { fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
-  legend: { flexShrink: 1, color: colors.textSecondary },
+  title: { fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
+  legend: { flexShrink: 1, color: baseColors.textSecondary },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.xs,
     paddingBottom: spacing.xs,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: baseColors.border,
   },
   headerText: {
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontWeight: typography.label.fontWeight,
     letterSpacing: typography.label.letterSpacing,
   },
@@ -198,37 +201,37 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: 8,
   },
-  pressed: { backgroundColor: colors.surfaceRaised },
+  pressed: { backgroundColor: baseColors.surfaceRaised },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.border,
+    backgroundColor: baseColors.border,
     opacity: 0.6,
   },
-  number: { color: colors.textSecondary, fontVariant: ['tabular-nums'] },
+  number: { color: baseColors.textSecondary, fontVariant: ['tabular-nums'] },
   winnerCell: { flex: 1, paddingRight: spacing.xs },
-  winner: { color: colors.textPrimary, fontWeight: typography.bodyStrong.fontWeight },
-  outcome: { color: colors.textSecondary },
-  undercut: { color: colors.gold, fontWeight: '700' },
+  winner: { color: baseColors.textPrimary, fontWeight: typography.bodyStrong.fontWeight },
+  outcome: { color: baseColors.textSecondary },
+  undercut: { color: baseColors.gold, fontWeight: '700' },
   deadwood: {
     width: '22%',
     textAlign: 'center',
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontVariant: ['tabular-nums'],
   },
   points: {
     width: '14%',
     textAlign: 'right',
-    color: colors.success,
+    color: baseColors.success,
     fontWeight: typography.bodyStrong.fontWeight,
     fontVariant: ['tabular-nums'],
   },
   total: {
     width: '24%',
     textAlign: 'right',
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontVariant: ['tabular-nums'],
   },
-  totalWinner: { color: colors.textPrimary, fontWeight: '700' },
+  totalWinner: { color: baseColors.textPrimary, fontWeight: '700' },
   empty: {
     flex: 1,
     alignItems: 'center',
@@ -236,6 +239,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.lg,
   },
-  emptyTitle: { fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
-  emptyBody: { textAlign: 'center', color: colors.textSecondary },
+  emptyTitle: { fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
+  emptyBody: { textAlign: 'center', color: baseColors.textSecondary },
 });

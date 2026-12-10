@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface DeadwoodFieldProps {
   name: string;
@@ -25,6 +25,7 @@ export function DeadwoodField({
   onStep,
   dense,
 }: DeadwoodFieldProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const shown = locked ? '0' : value;
 
@@ -88,6 +89,7 @@ interface StepperProps {
 }
 
 function Stepper({ icon, label, disabled, onPress }: StepperProps) {
+  const { colors, styles } = useTheme(baseStyles);
   return (
     <Pressable
       onPress={onPress}
@@ -106,23 +108,23 @@ function Stepper({ icon, label, disabled, onPress }: StepperProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   field: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: baseColors.surface,
     borderRadius: radius.lg,
     borderWidth: 2,
-    borderColor: colors.borderStrong,
+    borderColor: baseColors.borderStrong,
     padding: spacing.sm,
     gap: spacing.xs,
   },
-  active: { borderColor: colors.gold, backgroundColor: colors.surfaceRaised },
+  active: { borderColor: baseColors.gold, backgroundColor: baseColors.surfaceRaised },
   locked: { opacity: 0.7 },
   main: { alignItems: 'center' },
-  name: { color: colors.textPrimary, fontWeight: '700', maxWidth: '100%' },
-  value: { color: colors.textPrimary, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  placeholder: { color: colors.textSecondary },
-  note: { color: colors.textSecondary, fontWeight: '700', letterSpacing: 1 },
+  name: { color: baseColors.textPrimary, fontWeight: '700', maxWidth: '100%' },
+  value: { color: baseColors.textPrimary, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  placeholder: { color: baseColors.textSecondary },
+  note: { color: baseColors.textSecondary, fontWeight: '700', letterSpacing: 1 },
   steppers: { flexDirection: 'row', gap: spacing.sm },
   hidden: { display: 'none' },
   stepper: {
@@ -131,8 +133,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
   },
-  stepperPressed: { backgroundColor: colors.feltLight },
+  stepperPressed: { backgroundColor: baseColors.feltLight },
   disabled: { opacity: 0.4 },
 });

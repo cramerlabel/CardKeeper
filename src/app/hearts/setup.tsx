@@ -36,7 +36,7 @@ import {
 } from '@/games/hearts/engine';
 import { selectHasSavedGame, useHeartsHydrated, useHeartsStore } from '@/games/hearts/store';
 import { MEDIUM_MIN_WIDTH, useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 const TARGET_SEGMENTS = TARGET_OPTIONS.map((option) => ({
   value: option.value,
@@ -44,6 +44,7 @@ const TARGET_SEGMENTS = TARGET_OPTIONS.map((option) => ({
 }));
 
 export default function HeartsSetupScreen() {
+  const { styles } = useTheme(baseStyles);
   const hydrated = useHeartsHydrated();
   const startGame = useHeartsStore((state) => state.startGame);
   const recentPlayers = useHeartsStore((state) => state.history[0]?.players ?? null);
@@ -212,16 +213,20 @@ export default function HeartsSetupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  avoider: { flex: 1, backgroundColor: colors.felt },
+const baseStyles = StyleSheet.create({
+  avoider: { flex: 1, backgroundColor: baseColors.felt },
   container: { justifyContent: 'center', gap: spacing.lg },
-  title: { ...typography.title, color: colors.textPrimary },
+  title: { ...typography.title, color: baseColors.textPrimary },
   sections: { gap: spacing.lg },
   sectionsRow: { flexDirection: 'row', alignItems: 'flex-start' },
   column: { flex: 1 },
   card: { gap: spacing.md },
-  sectionLabel: { ...typography.label, color: colors.textSecondary, textTransform: 'uppercase' },
-  caption: { ...typography.caption, color: colors.textSecondary },
+  sectionLabel: {
+    ...typography.label,
+    color: baseColors.textSecondary,
+    textTransform: 'uppercase',
+  },
+  caption: { ...typography.caption, color: baseColors.textSecondary },
   actions: { gap: spacing.md },
   secondaryActions: { flexDirection: 'row', gap: spacing.md },
   secondaryButton: { flex: 1 },

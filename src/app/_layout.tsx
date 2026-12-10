@@ -2,13 +2,15 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
+import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorFallback } from '@/components/ErrorFallback';
 import { useCribbageStore } from '@/games/cribbage/store';
 import { useGinStore } from '@/games/ginRummy/store';
 import { useHeartsStore } from '@/games/hearts/store';
-import { colors } from '@/theme';
+import { useTheme } from '@/theme';
 
 SplashScreen.setOptions({ duration: 300, fade: true });
 
@@ -32,7 +34,14 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 }
 
 export default function RootLayout() {
+  const { colors } = useTheme();
   useKeepAwake();
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(colors.felt).catch((error: unknown) => {
+      console.warn('Card Keeper: could not update the system background', error);
+    });
+  }, [colors.felt]);
 
   return (
     <SafeAreaProvider>

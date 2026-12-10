@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface DealerBadgeProps {
   name?: string;
@@ -8,6 +8,7 @@ interface DealerBadgeProps {
 }
 
 export function DealerBadge({ name, dense = false }: DealerBadgeProps) {
+  const { styles } = useTheme(baseStyles);
   const label = name ? `Dealer: ${name}` : 'Dealer';
   return (
     <View
@@ -29,7 +30,7 @@ export function DealerBadge({ name, dense = false }: DealerBadgeProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   badge: {
     alignSelf: 'flex-start',
     maxWidth: '100%',
@@ -37,7 +38,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.sm,
     borderRadius: radius.pill,
-    backgroundColor: colors.gold,
+    backgroundColor: baseColors.gold,
   },
   dense: { minHeight: 18, paddingHorizontal: spacing.xs },
   text: {
@@ -45,6 +46,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     letterSpacing: 0.4,
-    color: colors.textOnAccent,
+    color: baseColors.textOnAccent,
   },
 });

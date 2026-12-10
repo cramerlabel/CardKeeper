@@ -20,7 +20,7 @@ import {
   useCribbageStore,
 } from '@/games/cribbage/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 const MAX_BOARD_HEIGHT = 520;
 
@@ -44,6 +44,7 @@ function portraitBoardSize(contentWidth: number, playerCount: number) {
  * `currentGame` is already gone (e.g. a deep link) the latest finished game from `history` is shown.
  */
 export default function CribbageGameOverScreen() {
+  const { styles } = useTheme(baseStyles);
   const hydrated = useCribbageHydrated();
   const current = useCribbageStore((s) => s.currentGame);
   const latest = useCribbageStore((s) => s.history[0] ?? null);
@@ -245,7 +246,7 @@ export default function CribbageGameOverScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.lg, justifyContent: 'center' },
   containerDense: { gap: spacing.sm, justifyContent: 'center', paddingVertical: spacing.sm },
   columns: { flexDirection: 'row', gap: spacing.xl, alignItems: 'center' },
@@ -258,7 +259,7 @@ const styles = StyleSheet.create({
   link: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   linkText: {
     ...typography.bodyStrong,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     textDecorationLine: 'underline',
   },
   review: { gap: spacing.md },
@@ -268,6 +269,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.md,
   },
-  reviewTitle: { flexShrink: 1, color: colors.textPrimary, fontWeight: '700' },
+  reviewTitle: { flexShrink: 1, color: baseColors.textPrimary, fontWeight: '700' },
   reviewButton: { flexShrink: 0 },
 });

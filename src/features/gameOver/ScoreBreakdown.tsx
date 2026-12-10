@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
 import { formatValue, type BreakdownRow } from './summary';
@@ -14,6 +14,7 @@ interface ScoreBreakdownProps {
 }
 
 export function ScoreBreakdown({ players, rows, champion }: ScoreBreakdownProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const { isDense } = useResponsive();
   const body = isDense ? 14 : scale(typography.body.fontSize);
@@ -97,19 +98,19 @@ export function ScoreBreakdown({ players, rows, champion }: ScoreBreakdownProps)
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   card: { padding: spacing.md, gap: 0 },
   cardDense: { padding: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'stretch' },
   dataRow: {
     minHeight: 52,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
+    borderTopColor: baseColors.border,
   },
   dataRowDense: { minHeight: 32 },
   finalRowDense: { minHeight: 40 },
   cellDense: { paddingVertical: spacing.xs },
-  finalRow: { borderTopWidth: 2, borderTopColor: colors.border },
+  finalRow: { borderTopWidth: 2, borderTopColor: baseColors.border },
   labelCell: {
     flex: 1.3,
     justifyContent: 'center',
@@ -117,19 +118,19 @@ const styles = StyleSheet.create({
     paddingRight: spacing.sm,
   },
   col: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.sm },
-  championCol: { backgroundColor: colors.surfaceRaised },
+  championCol: { backgroundColor: baseColors.surfaceRaised },
   playerName: {
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: '700',
     paddingHorizontal: spacing.xs,
     borderTopLeftRadius: radius.md,
     borderTopRightRadius: radius.md,
   },
-  label: { color: colors.textPrimary, fontWeight: '500' },
+  label: { color: baseColors.textPrimary, fontWeight: '500' },
   labelEmphasis: { fontWeight: '800' },
-  detail: { color: colors.textSecondary },
-  value: { color: colors.textPrimary, fontWeight: '600', fontVariant: ['tabular-nums'] },
-  valueMuted: { color: colors.textSecondary },
+  detail: { color: baseColors.textSecondary },
+  value: { color: baseColors.textPrimary, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  valueMuted: { color: baseColors.textSecondary },
   valueEmphasis: { fontWeight: '800' },
-  valueChampion: { color: colors.gold },
+  valueChampion: { color: baseColors.gold },
 });

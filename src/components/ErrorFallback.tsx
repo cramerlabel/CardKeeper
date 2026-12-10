@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 import { Button } from './Button';
 import { ScreenContainer } from './ScreenContainer';
@@ -14,6 +14,7 @@ interface ErrorFallbackProps {
 }
 
 export function ErrorFallback({ error, onRetry, onReset }: ErrorFallbackProps) {
+  const { colors, styles } = useTheme(baseStyles);
   return (
     <ScreenContainer scroll style={styles.container}>
       <View style={styles.icon}>
@@ -34,11 +35,11 @@ export function ErrorFallback({ error, onRetry, onReset }: ErrorFallbackProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { justifyContent: 'center', alignItems: 'center', gap: spacing.lg },
   icon: { alignItems: 'center' },
-  title: { ...typography.title, color: colors.textPrimary, textAlign: 'center' },
-  body: { ...typography.body, color: colors.textSecondary, textAlign: 'center' },
-  detail: { ...typography.caption, color: colors.danger, textAlign: 'center' },
+  title: { ...typography.title, color: baseColors.textPrimary, textAlign: 'center' },
+  body: { ...typography.body, color: baseColors.textSecondary, textAlign: 'center' },
+  detail: { ...typography.caption, color: baseColors.danger, textAlign: 'center' },
   actions: { alignSelf: 'stretch', gap: spacing.md },
 });

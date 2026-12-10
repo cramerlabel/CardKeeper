@@ -45,7 +45,7 @@ import {
   type CribbageGame,
 } from '@/games/cribbage/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 const BOARD_ROUTE = '/cribbage/board';
@@ -95,6 +95,7 @@ interface ScoreEntryFormProps {
 }
 
 function ScoreEntryForm({ initialGame, editing, playerParam }: ScoreEntryFormProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const addScore = useCribbageStore((s) => s.addScore);
   const updateScore = useCribbageStore((s) => s.updateScore);
   const deleteScore = useCribbageStore((s) => s.deleteScore);
@@ -345,12 +346,12 @@ function ScoreEntryForm({ initialGame, editing, playerParam }: ScoreEntryFormPro
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   // Tight portrait: a 40dp icon plus hitSlop keeps the touch target while saving height.
   iconButtonTight: { width: 40, height: 40 },
-  title: { flex: 1, fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
+  title: { flex: 1, fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
   headerActions: { flexDirection: 'row', gap: spacing.sm },
   headerButton: { paddingHorizontal: spacing.lg },
   // Stacked portrait: natural heights, with the keypad block pinned to the bottom of tall screens.
@@ -364,7 +365,7 @@ const styles = StyleSheet.create({
   twoColumn: { flexDirection: 'row', gap: spacing.lg, alignItems: 'flex-start' },
   column: { flex: 1 },
   kinds: { gap: spacing.xs },
-  hint: { ...typography.caption, color: colors.textSecondary },
+  hint: { ...typography.caption, color: baseColors.textSecondary },
   fixedPoints: { minHeight: 48, justifyContent: 'center', alignItems: 'center' },
   actions: { flexDirection: 'row', gap: spacing.sm },
   action: { flex: 1, paddingHorizontal: spacing.sm },

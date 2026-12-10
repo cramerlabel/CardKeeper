@@ -9,13 +9,14 @@ import { WinnerBanner } from '@/features/gameOver/WinnerBanner';
 import { buildSummary } from '@/features/gameOver/summary';
 import { selectFinalScore, useGinHydrated, useGinStore } from '@/games/ginRummy/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 /**
  * Results screen. The finished game stays in `currentGame` (and in `history`) while this screen is
  * showing; every way out either discards `currentGame` or replaces it, so Continue never offers it.
  */
 export default function GinGameOverScreen() {
+  const { styles } = useTheme(baseStyles);
   const hydrated = useGinHydrated();
   const game = useGinStore((s) => s.currentGame);
   const finalScore = useGinStore(selectFinalScore);
@@ -153,7 +154,7 @@ export default function GinGameOverScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.lg, justifyContent: 'center' },
   containerDense: { gap: spacing.sm, justifyContent: 'center', paddingVertical: spacing.sm },
   twoColumn: { flexDirection: 'row', gap: spacing.xl, alignItems: 'center' },
@@ -166,7 +167,7 @@ const styles = StyleSheet.create({
   link: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   linkText: {
     ...typography.bodyStrong,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     textDecorationLine: 'underline',
   },
 });

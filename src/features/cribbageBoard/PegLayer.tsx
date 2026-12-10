@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import type { PegPosition, PlayerIndex } from '@/games/cribbage/engine';
-import { colors } from '@/theme';
+import { colors as baseColors, useTheme } from '@/theme';
 import { DEALER_BADGE_RADIUS_RATIO, type BoardGeometry } from './geometry';
 import { laneColor } from './laneColors';
 import {
@@ -58,6 +58,7 @@ export function PegLayer({ board, pegs, dealer, animate, reduceMotion }: PegLaye
 }
 
 function DealerBadge({ board, lane }: { board: BoardGeometry; lane: number }) {
+  const { styles } = useTheme(baseStyles);
   const radius = board.pegRadius * DEALER_BADGE_RADIUS_RATIO;
   const point = board.dealerPoints[lane];
   return (
@@ -89,6 +90,7 @@ interface PlayerPegsProps {
 }
 
 function PlayerPegs({ board, lane, peg, animate, reduceMotion }: PlayerPegsProps) {
+  const { styles } = useTheme(baseStyles);
   // The first render places the pegs directly (no moves), so nothing animates from the start.
   const [plan, setPlan] = useState<PegPlan>(() => ({ slots: initialPegSlots(peg), moves: [] }));
   const next = planPegMoves(plan.slots, peg);
@@ -192,7 +194,7 @@ function PlayerPegs({ board, lane, peg, animate, reduceMotion }: PlayerPegsProps
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   peg: {
     position: 'absolute',
     left: 0,
@@ -207,22 +209,22 @@ const styles = StyleSheet.create({
     zIndex: 2,
     elevation: 4,
     borderWidth: 2,
-    borderColor: colors.cream,
+    borderColor: baseColors.cream,
   },
   backPeg: {
     zIndex: 1,
     elevation: 2,
     borderWidth: 3,
-    backgroundColor: colors.boardHole,
+    backgroundColor: baseColors.boardHole,
   },
   badge: {
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.gold,
+    backgroundColor: baseColors.gold,
   },
   badgeText: {
-    color: colors.textOnAccent,
+    color: baseColors.textOnAccent,
     fontWeight: '800',
     includeFontPadding: false,
   },

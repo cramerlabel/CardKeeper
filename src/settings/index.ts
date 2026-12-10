@@ -14,6 +14,7 @@ import {
 
 interface SettingsStore extends Settings {
   setHapticsEnabled: (enabled: boolean) => void;
+  setColorScheme: (scheme: Settings['colorScheme']) => void;
 }
 
 export const useSettingsStore = create<SettingsStore>()(
@@ -21,12 +22,13 @@ export const useSettingsStore = create<SettingsStore>()(
     (set) => ({
       ...DEFAULT_SETTINGS,
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
+      setColorScheme: (colorScheme) => set({ colorScheme }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
       version: SETTINGS_VERSION,
       storage: createJSONStorage(() => createSafeStorage(AsyncStorage)),
-      partialize: ({ hapticsEnabled }): Settings => ({ hapticsEnabled }),
+      partialize: ({ hapticsEnabled, colorScheme }): Settings => ({ hapticsEnabled, colorScheme }),
       merge: (persisted, current) => ({ ...current, ...sanitizeSettings(persisted) }),
     },
   ),

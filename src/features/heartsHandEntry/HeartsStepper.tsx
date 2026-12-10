@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } fro
 
 import { DealerBadge } from '@/features/heartsScoreboard/DealerBadge';
 import { HEARTS_PER_HAND } from '@/games/hearts/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 interface HeartsStepperProps {
@@ -25,6 +25,7 @@ export function HeartsStepper({
   onChange,
   style,
 }: HeartsStepperProps) {
+  const { styles } = useTheme(baseStyles);
   const step = (delta: -1 | 1) => {
     const next =
       value === null ? (delta < 0 ? 0 : 1) : Math.min(HEARTS_PER_HAND, Math.max(0, value + delta));
@@ -93,6 +94,7 @@ interface StepperButtonProps {
 }
 
 function StepperButton({ icon, label, disabled, onPress }: StepperButtonProps) {
+  const { colors, styles } = useTheme(baseStyles);
   return (
     <Pressable
       onPress={onPress}
@@ -112,7 +114,7 @@ function StepperButton({ icon, label, disabled, onPress }: StepperButtonProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   card: {
     minHeight: 80,
     flexDirection: 'row',
@@ -121,15 +123,15 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderRadius: radius.lg,
     borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
+    borderColor: baseColors.border,
+    backgroundColor: baseColors.surface,
   },
-  suggested: { borderColor: colors.gold, borderStyle: 'dashed' },
-  error: { borderColor: colors.danger },
+  suggested: { borderColor: baseColors.gold, borderStyle: 'dashed' },
+  error: { borderColor: baseColors.danger },
   identity: { flex: 1, minWidth: 0, gap: spacing.xs },
-  name: { ...typography.bodyStrong, color: colors.textPrimary },
-  suggestion: { ...typography.caption, color: colors.gold, fontWeight: '700' },
-  errorText: { ...typography.caption, color: colors.danger },
+  name: { ...typography.bodyStrong, color: baseColors.textPrimary },
+  suggestion: { ...typography.caption, color: baseColors.gold, fontWeight: '700' },
+  errorText: { ...typography.caption, color: baseColors.danger },
   controls: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   stepper: {
     width: 48,
@@ -137,9 +139,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
   },
-  pressed: { backgroundColor: colors.feltLight },
+  pressed: { backgroundColor: baseColors.feltLight },
   disabled: { opacity: 0.35 },
   value: {
     width: 38,
@@ -148,7 +150,7 @@ const styles = StyleSheet.create({
     lineHeight: 36,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
   },
-  placeholder: { color: colors.textSecondary },
+  placeholder: { color: baseColors.textSecondary },
 });

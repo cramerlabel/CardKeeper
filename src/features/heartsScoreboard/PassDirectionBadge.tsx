@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
 import { PASS_LABELS, type PassDirection } from '@/games/hearts/engine';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface PassDirectionBadgeProps {
   handNumber: number;
@@ -24,6 +24,7 @@ export function PassDirectionBadge({
   direction,
   dense = false,
 }: PassDirectionBadgeProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const passText = direction === 'hold' ? 'No pass this hand' : PASS_LABELS[direction];
   const label = `Hand ${handNumber} · ${passText}`;
@@ -53,7 +54,7 @@ export function PassDirectionBadge({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   badge: {
     minHeight: 48,
     flexDirection: 'row',
@@ -63,13 +64,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderRadius: radius.lg,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.surface,
+    borderColor: baseColors.borderStrong,
+    backgroundColor: baseColors.surface,
   },
   dense: { paddingVertical: spacing.xs },
   text: {
     flexShrink: 1,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.bodyStrong.fontWeight,
   },
 });

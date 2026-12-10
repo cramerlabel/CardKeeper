@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface DealerChipsProps<T extends number> {
   players: readonly string[];
@@ -10,6 +10,7 @@ interface DealerChipsProps<T extends number> {
 
 /** One chip per player plus "Random"; chips wrap so long names and large fonts never overflow. */
 export function DealerChips<T extends number>({ players, value, onChange }: DealerChipsProps<T>) {
+  const { styles } = useTheme(baseStyles);
   const options: { value: T | 'random'; label: string; description: string }[] = [
     ...players.map((name, index) => ({
       value: index as T,
@@ -42,7 +43,7 @@ export function DealerChips<T extends number>({ players, value, onChange }: Deal
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     minHeight: 48,
@@ -50,11 +51,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
     borderWidth: 1.5,
-    borderColor: colors.borderStrong,
+    borderColor: baseColors.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: colors.gold, borderColor: colors.gold },
-  label: { ...typography.bodyStrong, color: colors.textPrimary },
-  labelSelected: { color: colors.textOnAccent },
+  selected: { backgroundColor: baseColors.gold, borderColor: baseColors.gold },
+  label: { ...typography.bodyStrong, color: baseColors.textPrimary },
+  labelSelected: { color: baseColors.textOnAccent },
 });

@@ -29,13 +29,12 @@ import { games } from '@/games/registry';
 import type { GameDefinition } from '@/games/types';
 import { openRules } from '@/features/rules/openRules';
 import { useResponsive } from '@/hooks/useResponsive';
-import { useSettingsStore } from '@/settings';
-import { colors, radius, spacing, typography } from '@/theme';
-import { haptics } from '@/utils/haptics';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 const heartsAvailable = games.find((game) => game.id === 'hearts')?.available === true;
 
 export default function HomeScreen() {
+  const { colors, styles } = useTheme(baseStyles);
   const { scale, width, height } = useResponsive();
   // Size the title from the short side so landscape phones don't get a huge heading.
   const titleSize = Math.min(
@@ -96,15 +95,6 @@ export default function HomeScreen() {
     cribbage: () => useCribbageStore.getState().abandonGame(),
     hearts: () => useHeartsStore.getState().abandonGame(),
   };
-  const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
-  const setHapticsEnabled = useSettingsStore((s) => s.setHapticsEnabled);
-
-  const toggleHaptics = () => {
-    setHapticsEnabled(!hapticsEnabled);
-    // Confirm the new state with a buzz only when turning it on.
-    if (!hapticsEnabled) haptics.tap();
-  };
-
   const openGame = (game: GameDefinition) => {
     if (game.available) router.push(game.route as never);
   };
@@ -131,18 +121,13 @@ export default function HomeScreen() {
           <Text style={styles.subtitle}>Score keeping for your card games</Text>
         </View>
         <Pressable
-          onPress={toggleHaptics}
-          accessibilityRole="switch"
-          accessibilityLabel="Haptic feedback"
-          accessibilityState={{ checked: hapticsEnabled }}
+          onPress={() => router.push('/settings' as never)}
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
           hitSlop={4}
           style={styles.iconButton}
         >
-          <MaterialCommunityIcons
-            name={hapticsEnabled ? 'vibrate' : 'vibrate-off'}
-            size={24}
-            color={hapticsEnabled ? colors.gold : colors.textSecondary}
-          />
+          <MaterialCommunityIcons name="cog-outline" size={24} color={colors.gold} />
         </Pressable>
       </View>
 
@@ -167,7 +152,7 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -178,16 +163,16 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: radius.lg,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     borderWidth: 1.5,
-    borderColor: colors.goldDark,
+    borderColor: baseColors.goldDark,
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerText: { flex: 1 },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  title: { color: colors.cream, fontWeight: '800', letterSpacing: -0.5 },
-  subtitle: { ...typography.body, color: colors.textSecondary },
+  title: { color: baseColors.cream, fontWeight: '800', letterSpacing: -0.5 },
+  subtitle: { ...typography.body, color: baseColors.textSecondary },
   section: { marginBottom: spacing.xl },
-  sectionLabel: { ...typography.label, color: colors.gold, marginBottom: spacing.md },
+  sectionLabel: { ...typography.label, color: baseColors.gold, marginBottom: spacing.md },
 });

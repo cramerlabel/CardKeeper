@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 
-import { colors, radius, shadows, spacing } from '@/theme';
+import { colors as baseColors, radius, shadows, spacing, useTheme } from '@/theme';
 
 interface CardProps extends Pick<ViewProps, 'accessibilityLabel' | 'accessible'> {
   children: ReactNode;
@@ -9,6 +9,7 @@ interface CardProps extends Pick<ViewProps, 'accessibilityLabel' | 'accessible'>
 }
 
 export function Card({ children, style, ...a11y }: CardProps) {
+  const { styles } = useTheme(baseStyles);
   return (
     <View style={[styles.card, style]} {...a11y}>
       {children}
@@ -16,12 +17,12 @@ export function Card({ children, style, ...a11y }: CardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: baseColors.surface,
     borderRadius: radius.lg,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
     padding: spacing.lg,
     ...shadows.card,
   },

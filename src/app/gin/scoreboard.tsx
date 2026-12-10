@@ -14,7 +14,7 @@ import { useTextScale } from '@/features/scoreboard/useTextScale';
 import { DEFAULT_SCORING_CONFIG } from '@/games/ginRummy/engine';
 import { selectHandsWon, selectTotals, useGinHydrated, useGinStore } from '@/games/ginRummy/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 const TARGET = DEFAULT_SCORING_CONFIG.targetScore;
 
@@ -23,6 +23,7 @@ const openHandEntry = (handId?: string) =>
   router.push((handId ? `/gin/hand?handId=${handId}` : '/gin/hand') as never);
 
 export default function GinScoreboardScreen() {
+  const { colors, styles } = useTheme(baseStyles);
   const hydrated = useGinHydrated();
   const game = useGinStore((s) => s.currentGame);
   const totals = useGinStore(selectTotals);
@@ -164,7 +165,7 @@ export default function GinScoreboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   iconButton: {
@@ -174,8 +175,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   titleBlock: { flex: 1 },
-  title: { fontWeight: typography.heading.fontWeight, color: colors.textPrimary },
-  subtitle: { ...typography.caption, color: colors.textSecondary },
+  title: { fontWeight: typography.heading.fontWeight, color: baseColors.textPrimary },
+  subtitle: { ...typography.caption, color: baseColors.textSecondary },
   headerAdd: { minHeight: 48, paddingHorizontal: spacing.lg },
   panelSlot: { flex: 1 },
   panelsRow: { flexDirection: 'row', gap: spacing.md },

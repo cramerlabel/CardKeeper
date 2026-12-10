@@ -18,7 +18,7 @@ import {
   useHeartsStore,
 } from '@/games/hearts/store';
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing, typography } from '@/theme';
+import { colors as baseColors, spacing, typography, useTheme } from '@/theme';
 
 /**
  * The finished game remains in `currentGame` and `history` while results are visible. Every
@@ -26,6 +26,7 @@ import { colors, spacing, typography } from '@/theme';
  * deep link can still show the latest completed result.
  */
 export default function HeartsGameOverScreen() {
+  const { styles } = useTheme(baseStyles);
   const hydrated = useHeartsHydrated();
   const current = useHeartsStore((state) => state.currentGame);
   const latest = useHeartsStore((state) => state.history[0] ?? null);
@@ -149,7 +150,7 @@ export default function HeartsGameOverScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   container: { gap: spacing.lg, justifyContent: 'center' },
   containerDense: { gap: spacing.sm, justifyContent: 'center', paddingVertical: spacing.sm },
   columns: { flexDirection: 'row', gap: spacing.xl, alignItems: 'center' },
@@ -167,6 +168,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.md,
   },
-  reviewTitle: { flexShrink: 1, color: colors.textPrimary, fontWeight: '700' },
+  reviewTitle: { flexShrink: 1, color: baseColors.textPrimary, fontWeight: '700' },
   reviewButton: { flexShrink: 0 },
 });

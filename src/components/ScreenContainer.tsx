@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useResponsive } from '@/hooks/useResponsive';
-import { colors, spacing } from '@/theme';
+import { colors as baseColors, spacing, useTheme } from '@/theme';
 
 interface ScreenContainerProps {
   children: ReactNode;
@@ -13,6 +13,7 @@ interface ScreenContainerProps {
 
 /** Felt background, safe-area padding, and content centered to a max width. */
 export function ScreenContainer({ children, scroll = false, style }: ScreenContainerProps) {
+  const { styles } = useTheme(baseStyles);
   const insets = useSafeAreaInsets();
   const { maxContentWidth, sizeClass } = useResponsive();
   const padding = sizeClass === 'compact' ? spacing.lg : spacing.xl;
@@ -47,10 +48,10 @@ export function ScreenContainer({ children, scroll = false, style }: ScreenConta
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: colors.felt,
+    backgroundColor: baseColors.felt,
     alignItems: 'center',
   },
   scroll: {

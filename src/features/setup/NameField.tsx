@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 
 import { MAX_NAME_LENGTH } from '@/features/setup/playerNames';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface NameFieldProps extends Pick<TextInputProps, 'returnKeyType' | 'onSubmitEditing'> {
   label: string;
@@ -28,6 +28,7 @@ export function NameField({
   inputRef,
   ...input
 }: NameFieldProps) {
+  const { colors, styles } = useTheme(baseStyles);
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -54,19 +55,19 @@ export function NameField({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   field: { gap: spacing.xs },
-  label: { ...typography.label, color: colors.textSecondary, textTransform: 'uppercase' },
+  label: { ...typography.label, color: baseColors.textSecondary, textTransform: 'uppercase' },
   input: {
     ...typography.body,
     minHeight: 48,
     paddingHorizontal: spacing.md,
     borderRadius: radius.md,
     borderWidth: 1.5,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.feltDark,
-    color: colors.textPrimary,
+    borderColor: baseColors.borderStrong,
+    backgroundColor: baseColors.feltDark,
+    color: baseColors.textPrimary,
   },
-  inputError: { borderColor: colors.danger },
-  error: { ...typography.caption, color: colors.danger },
+  inputError: { borderColor: baseColors.danger },
+  error: { ...typography.caption, color: baseColors.danger },
 });

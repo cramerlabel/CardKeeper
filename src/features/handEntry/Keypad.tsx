@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useResponsive } from '@/hooks/useResponsive';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface KeypadProps {
   onDigit: (digit: string) => void;
@@ -29,6 +29,7 @@ export function Keypad({
   disabled,
   keyHeight: height,
 }: KeypadProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const { isDense } = useResponsive();
   const keyHeight = height ?? (isDense ? 48 : scale(52));
@@ -84,7 +85,7 @@ export function Keypad({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   pad: { gap: spacing.sm },
   row: { flexDirection: 'row', gap: spacing.sm },
   key: {
@@ -92,13 +93,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.md,
-    backgroundColor: colors.surfaceRaised,
+    backgroundColor: baseColors.surfaceRaised,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
   },
-  secondary: { backgroundColor: colors.surface },
-  pressed: { backgroundColor: colors.feltLight },
+  secondary: { backgroundColor: baseColors.surface },
+  pressed: { backgroundColor: baseColors.feltLight },
   disabled: { opacity: 0.4 },
-  digit: { color: colors.textPrimary, fontWeight: '600', fontVariant: ['tabular-nums'] },
-  action: { color: colors.textSecondary, fontWeight: '600' },
+  digit: { color: baseColors.textPrimary, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  action: { color: baseColors.textSecondary, fontWeight: '600' },
 });

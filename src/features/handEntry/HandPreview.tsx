@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useResponsive } from '@/hooks/useResponsive';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import type { Evaluation } from './handEntry';
 
@@ -15,6 +15,7 @@ interface HandPreviewProps {
 }
 
 export function HandPreview({ evaluation, players, saveErrors = [] }: HandPreviewProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const { isDense } = useResponsive();
   const size = scale(typography.bodyStrong.fontSize);
@@ -78,7 +79,7 @@ export function HandPreview({ evaluation, players, saveErrors = [] }: HandPrevie
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   box: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -86,13 +87,13 @@ const styles = StyleSheet.create({
     minHeight: 56,
     padding: spacing.md,
     borderRadius: radius.md,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
   },
-  boxError: { borderColor: colors.danger },
-  boxOk: { borderColor: colors.gold },
+  boxError: { borderColor: baseColors.danger },
+  boxOk: { borderColor: baseColors.gold },
   texts: { flex: 1, gap: spacing.xxs },
   line: { fontWeight: '700' },
-  note: { color: colors.textSecondary, fontWeight: '500' },
+  note: { color: baseColors.textSecondary, fontWeight: '500' },
 });

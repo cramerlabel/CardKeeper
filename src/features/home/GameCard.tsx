@@ -5,7 +5,7 @@ import { Card } from '@/components/Card';
 import { PressableScale } from '@/components/PressableScale';
 import { formatPlayerCount } from '@/games/playerCount';
 import type { GameDefinition } from '@/games/types';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 interface GameCardProps {
@@ -17,6 +17,7 @@ interface GameCardProps {
 type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
 export function GameCard({ game, onPress, onShowRules }: GameCardProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const players = formatPlayerCount(game.playerCount);
   const label = `${game.name}, ${players}. ${game.description}${game.available ? '' : ' Coming soon.'}`;
 
@@ -84,7 +85,7 @@ export function GameCard({ game, onPress, onShowRules }: GameCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   wrapper: { flex: 1 },
   rulesButton: {
     position: 'absolute',
@@ -97,10 +98,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: colors.goldDark,
-    backgroundColor: colors.feltDark,
+    borderColor: baseColors.goldDark,
+    backgroundColor: baseColors.feltDark,
   },
-  rulesText: { ...typography.caption, color: colors.gold, fontWeight: '700' },
+  rulesText: { ...typography.caption, color: baseColors.gold, fontWeight: '700' },
   pressable: { flex: 1, minHeight: 48 },
   pressed: { opacity: 0.85 },
   dimmed: { opacity: 0.5 },
@@ -116,13 +117,13 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: radius.md,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
     alignItems: 'center',
     justifyContent: 'center',
   },
   text: { flex: 1 },
-  name: { ...typography.heading, color: colors.textPrimary },
-  description: { ...typography.caption, color: colors.textSecondary, marginTop: spacing.xxs },
+  name: { ...typography.heading, color: baseColors.textPrimary },
+  description: { ...typography.caption, color: baseColors.textSecondary, marginTop: spacing.xxs },
   // Leaves room (and a 44pt row) for the Rules button, which is overlaid on the card's corner.
   footer: {
     flexDirection: 'row',
@@ -139,9 +140,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radius.pill,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
   },
-  chipText: { ...typography.caption, color: colors.textSecondary },
-  soonChip: { backgroundColor: colors.gold },
-  soonText: { color: colors.textOnAccent, fontWeight: '700' },
+  chipText: { ...typography.caption, color: baseColors.textSecondary },
+  soonChip: { backgroundColor: baseColors.gold },
+  soonText: { color: baseColors.textOnAccent, fontWeight: '700' },
 });

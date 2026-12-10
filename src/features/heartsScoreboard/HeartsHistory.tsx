@@ -5,7 +5,7 @@ import { FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from
 import { Card } from '@/components/Card';
 import { useTextScale } from '@/features/scoreboard/useTextScale';
 import { MEDIUM_MIN_WIDTH } from '@/hooks/useResponsive';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 import type { HeartsHistoryRow } from './history';
 
@@ -62,6 +62,7 @@ const RowView = memo(function RowView({
   showTotals,
   onPressHand,
 }: RowViewProps) {
+  const { colors, styles } = useTheme(baseStyles);
   const content = (
     <>
       <View style={styles.scoreRow}>
@@ -151,6 +152,7 @@ export function HeartsHistory({
   onPressHand,
   showTotals = true,
 }: HeartsHistoryProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const { width, fontScale } = useWindowDimensions();
   const useShortNames = width < MEDIUM_MIN_WIDTH || fontScale > 1.15;
@@ -225,22 +227,23 @@ export function HeartsHistory({
 }
 
 function Separator() {
+  const { styles } = useTheme(baseStyles);
   return <View style={styles.separator} />;
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   card: { flex: 1, minHeight: 160, padding: spacing.sm, gap: spacing.xs },
-  title: { color: colors.textPrimary, fontWeight: typography.heading.fontWeight },
+  title: { color: baseColors.textPrimary, fontWeight: typography.heading.fontWeight },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 28,
     paddingHorizontal: spacing.xs,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: baseColors.border,
   },
   header: {
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     fontWeight: typography.label.fontWeight,
     letterSpacing: typography.label.letterSpacing,
     textAlign: 'center',
@@ -253,33 +256,33 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radius.md,
   },
-  pressed: { backgroundColor: colors.surfaceRaised },
+  pressed: { backgroundColor: baseColors.surfaceRaised },
   scoreRow: { flexDirection: 'row', alignItems: 'flex-start' },
   number: {
     width: 32,
     flexShrink: 0,
-    color: colors.textSecondary,
+    color: baseColors.textSecondary,
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
   },
   scoreCell: { flex: 1, minWidth: 0, alignItems: 'center' },
   points: {
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.bodyStrong.fontWeight,
     fontVariant: ['tabular-nums'],
   },
-  positive: { color: colors.danger },
-  negative: { color: colors.success },
-  total: { color: colors.textSecondary, fontVariant: ['tabular-nums'] },
+  positive: { color: baseColors.danger },
+  negative: { color: baseColors.success },
+  total: { color: baseColors.textSecondary, fontVariant: ['tabular-nums'] },
   statuses: { minHeight: 14, flexDirection: 'row', alignItems: 'center', gap: 2 },
   queen: {
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontSize: 10,
     lineHeight: 14,
     fontWeight: typography.label.fontWeight,
   },
-  meta: { color: colors.textSecondary, textAlign: 'center' },
-  separator: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
+  meta: { color: baseColors.textSecondary, textAlign: 'center' },
+  separator: { height: StyleSheet.hairlineWidth, backgroundColor: baseColors.border },
   empty: {
     flex: 1,
     minHeight: 120,
@@ -288,6 +291,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.lg,
   },
-  emptyTitle: { color: colors.textPrimary, fontWeight: typography.heading.fontWeight },
-  emptyBody: { color: colors.textSecondary, textAlign: 'center' },
+  emptyTitle: { color: baseColors.textPrimary, fontWeight: typography.heading.fontWeight },
+  emptyBody: { color: baseColors.textSecondary, textAlign: 'center' },
 });

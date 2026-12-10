@@ -2,9 +2,10 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/Card';
 import type { GameRules, RulesSection } from '@/games/rules';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 function Section({ section }: { section: RulesSection }) {
+  const { styles } = useTheme(baseStyles);
   return (
     <Card style={styles.card}>
       <Text style={styles.sectionTitle} accessibilityRole="header">
@@ -43,6 +44,7 @@ function Section({ section }: { section: RulesSection }) {
 }
 
 export function RulesContent({ rules }: { rules: GameRules }) {
+  const { styles } = useTheme(baseStyles);
   return (
     <View style={styles.root}>
       <Text style={styles.summary}>{rules.summary}</Text>
@@ -60,23 +62,23 @@ export function RulesContent({ rules }: { rules: GameRules }) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   root: { gap: spacing.md },
-  summary: { ...typography.body, color: colors.textPrimary },
+  summary: { ...typography.body, color: baseColors.textPrimary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radius.pill,
-    backgroundColor: colors.feltDark,
+    backgroundColor: baseColors.feltDark,
   },
-  chipText: { ...typography.caption, color: colors.textSecondary },
+  chipText: { ...typography.caption, color: baseColors.textSecondary },
   card: { gap: spacing.sm },
-  sectionTitle: { ...typography.heading, color: colors.gold },
-  body: { ...typography.body, color: colors.textPrimary },
-  bodyStrong: { ...typography.bodyStrong, color: colors.textPrimary },
+  sectionTitle: { ...typography.heading, color: baseColors.gold },
+  body: { ...typography.body, color: baseColors.textPrimary },
+  bodyStrong: { ...typography.bodyStrong, color: baseColors.textPrimary },
   bulletRow: { flexDirection: 'row', gap: spacing.sm },
-  bullet: { ...typography.body, color: colors.gold },
+  bullet: { ...typography.body, color: baseColors.gold },
   bulletText: { flex: 1 },
   table: { marginTop: spacing.xs },
   scoreRow: {
@@ -86,7 +88,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingVertical: spacing.sm,
   },
-  scoreRowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  scoreRowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: baseColors.border },
   scoreLabel: { flex: 1 },
-  scoreValue: { flex: 1, textAlign: 'right', color: colors.cream },
+  scoreValue: { flex: 1, textAlign: 'right', color: baseColors.cream },
 });

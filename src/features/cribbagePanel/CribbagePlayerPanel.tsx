@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, radius, shadows, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, shadows, spacing, typography, useTheme } from '@/theme';
 import { haptics } from '@/utils/haptics';
 
 interface CribbagePlayerPanelProps {
@@ -40,6 +40,7 @@ export function CribbagePlayerPanel({
   onAddScore,
   style,
 }: CribbagePlayerPanelProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
   const totalSize = dense ? 28 : scale(34);
 
@@ -120,39 +121,39 @@ export function CribbagePlayerPanel({
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   panel: {
     minHeight: 48,
     gap: spacing.xs,
     padding: spacing.sm,
-    backgroundColor: colors.surface,
+    backgroundColor: baseColors.surface,
     borderRadius: radius.lg,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: baseColors.border,
     ...shadows.card,
   },
   dense: { gap: 2, padding: spacing.xs },
-  leading: { borderColor: colors.gold, backgroundColor: colors.surfaceRaised },
-  pressed: { backgroundColor: colors.surfaceRaised },
+  leading: { borderColor: baseColors.gold, backgroundColor: baseColors.surfaceRaised },
+  pressed: { backgroundColor: baseColors.surfaceRaised },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   swatch: { width: 10, height: 10, borderRadius: 5 },
   name: {
     flexShrink: 1,
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.bodyStrong.fontWeight,
   },
   total: {
-    color: colors.textPrimary,
+    color: baseColors.textPrimary,
     fontWeight: typography.display.fontWeight,
     fontVariant: ['tabular-nums'],
   },
-  totalLeading: { color: colors.gold },
+  totalLeading: { color: baseColors.gold },
   totalRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4 },
   totalDense: { flexShrink: 1 },
   badgeSlot: { minHeight: 18, alignItems: 'flex-start' },
   badge: {
     maxWidth: '100%',
-    backgroundColor: colors.gold,
+    backgroundColor: baseColors.gold,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.sm,
   },
@@ -161,7 +162,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 18,
     fontWeight: typography.label.fontWeight,
-    color: colors.textOnAccent,
+    color: baseColors.textOnAccent,
   },
   addPill: {
     alignItems: 'center',
@@ -169,7 +170,7 @@ const styles = StyleSheet.create({
     minHeight: 28,
     borderRadius: radius.pill,
     borderWidth: 1.5,
-    borderColor: colors.borderStrong,
+    borderColor: baseColors.borderStrong,
   },
-  addText: { ...typography.caption, color: colors.textPrimary },
+  addText: { ...typography.caption, color: baseColors.textPrimary },
 });

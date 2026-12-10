@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTextScale } from '@/features/scoreboard/useTextScale';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors as baseColors, radius, spacing, typography, useTheme } from '@/theme';
 
 interface QuickPointsProps {
   values: readonly number[];
@@ -13,6 +13,7 @@ interface QuickPointsProps {
 
 /** A single row of shortcut buttons for common point values. */
 export function QuickPoints({ values, selected, disabled, onSelect }: QuickPointsProps) {
+  const { styles } = useTheme(baseStyles);
   const scale = useTextScale();
 
   return (
@@ -51,7 +52,7 @@ export function QuickPoints({ values, selected, disabled, onSelect }: QuickPoint
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.sm },
   button: {
     flex: 1,
@@ -60,12 +61,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.md,
     borderWidth: 1.5,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.feltDark,
+    borderColor: baseColors.borderStrong,
+    backgroundColor: baseColors.feltDark,
   },
-  selected: { backgroundColor: colors.gold, borderColor: colors.gold },
-  pressed: { backgroundColor: colors.feltLight },
+  selected: { backgroundColor: baseColors.gold, borderColor: baseColors.gold },
+  pressed: { backgroundColor: baseColors.feltLight },
   disabled: { opacity: 0.4 },
-  label: { color: colors.textPrimary, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  labelSelected: { color: colors.textOnAccent },
+  label: { color: baseColors.textPrimary, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  labelSelected: { color: baseColors.textOnAccent },
 });

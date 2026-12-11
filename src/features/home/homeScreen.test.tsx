@@ -101,7 +101,7 @@ describe('home Hearts entry points', () => {
     expect(useHeartsStore.getState().currentGame).toBeNull();
   });
 
-  it('does not expose saved Spades routes while the game is coming soon', async () => {
+  it('opens Spades setup from the grid and continues or discards a saved game', async () => {
     act(() => {
       useSpadesStore.getState().startGame({
         names: ['Alice', 'Bob', 'Cara', 'Dee'],
@@ -109,16 +109,44 @@ describe('home Hearts entry points', () => {
         blindNil: true,
         firstDealer: 0,
       });
+      useSpadesStore.getState().addHand([
+        { kind: 'bid', bid: 4, tricks: 4 },
+        { kind: 'bid', bid: 3, tricks: 3 },
+        { kind: 'bid', bid: 3, tricks: 3 },
+        { kind: 'bid', bid: 3, tricks: 3 },
+      ]);
+      useSpadesStore.getState().saveDraftBids([
+        { kind: 'bid', bid: 4 },
+        { kind: 'bid', bid: 3 },
+        { kind: 'nil', bid: 0 },
+        { kind: 'bid', bid: 3 },
+      ]);
     });
     const renderer = await render();
     const grid = renderer.root.findByType(GameGrid);
     const spades = grid.props.games.find((game: { id: string }) => game.id === 'spades');
+    const card = renderer.root.findByType(ContinueGameCard);
 
-    expect(renderer.root.findAllByType(ContinueGameCard)).toHaveLength(0);
     act(() => {
       grid.props.onSelect(spades);
     });
-    expect(spades).toMatchObject({ available: false, route: '/spades/setup' });
-    expect(mockPush).not.toHaveBeenCalled();
+    expect(spades).toMatchObject({ available: true, route: '/spades/setup' });
+    expect(mockPush).toHaveBeenCalledWith('/spades/setup');
+
+    expect(card.props).toMatchObject({
+      gameName: 'Spades',
+      players: ['Alice & Cara', 'Bob & Dee'],
+      totals: [70, 60],
+      progressLabel: '1 hand played',
+    });
+    act(() => {
+      card.props.onContinue();
+    });
+    expect(mockPush).toHaveBeenCalledWith('/spades/scoreboard');
+
+    act(() => {
+      card.props.onDiscard();
+    });
+    expect(useSpadesStore.getState().currentGame).toBeNull();
   });
 });

@@ -1,14 +1,15 @@
 import { games, getGame } from './registry';
 
 describe('game registry', () => {
-  it('has unique ids and exactly Gin Rummy, Cribbage and Hearts available', () => {
+  it('has unique ids and exactly Gin Rummy, Cribbage, Hearts and Spades available', () => {
     expect(new Set(games.map((g) => g.id)).size).toBe(games.length);
     expect(games.filter((g) => g.available).map((g) => g.id)).toEqual([
       'ginRummy',
       'cribbage',
       'hearts',
+      'spades',
     ]);
-    expect(games.filter((g) => !g.available).length).toBeGreaterThanOrEqual(2);
+    expect(games.filter((g) => !g.available).length).toBeGreaterThanOrEqual(1);
   });
 
   it('points the playable games at their setup screens', () => {
@@ -25,10 +26,10 @@ describe('game registry', () => {
     });
   });
 
-  it('keeps Spades coming soon at its setup route', () => {
+  it('makes Spades playable with four players', () => {
     expect(getGame('spades')).toMatchObject({
       route: '/spades/setup',
-      available: false,
+      available: true,
       playerCount: 4,
     });
   });

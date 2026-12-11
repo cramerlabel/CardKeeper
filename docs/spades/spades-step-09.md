@@ -4,7 +4,8 @@ Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of steps [2](./
 
 ## Context from previous steps
 - Engine `computeResult(hands, ctx)` => `{ winner, reason ('target' | 'floor' | null), totals, bags, margin, handsPlayed, nil, bagPenalties }` (see step 2 Handoff for the behaviour when nobody has won); store `selectResult`, `finishGame`, `abandonGame`, `startGame`, `history`.
-- The scoreboard redirects to `/spades/game-over` when the game finishes (step 8).
+- The step 8 scoreboard redirects to `/spades/game-over` when focused and `status === 'finished'`. Its primary action is "Enter bids" without a draft and "Enter results" with one; "Change bids" always opens `/spades/hand`.
+- Step 8 uses `SpadesHistory` with `onPressHand` for editing. If step 9 wants a read-only review, either generalise that callback to optional or pass a clearly read-only presentation.
 - Reference: `src/app/gin/game-over.tsx`, `src/features/gameOver/{WinnerBanner,ScoreBreakdown,summary}.ts*` + `summary.test.ts` (and cribbage's game-over if present — reuse whatever generalisation it did).
 - Register in `src/app/_layout.tsx`: `<Stack.Screen name="spades/game-over" options={{ animation: 'fade' }} />`.
 

@@ -35,7 +35,7 @@ export const games: GameDefinition[] = [
     route: '/spades/setup',
     icon: 'cards-spade-outline',
     playerCount: 4,
-    available: false,
+    available: true,
   },
   {
     id: 'euchre',

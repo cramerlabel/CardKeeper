@@ -4,6 +4,7 @@ Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of **all** earl
 
 ## Context from previous steps
 - Spades is fully playable (setup, scoreboard, hand entry, game-over). No new native dependencies were added for Spades, so a native Android regeneration should only be needed if other games (cribbage `react-native-svg`) added some since the last release — check `git log` and `package.json`.
+- Step 8 made Spades available on the home grid, wired its saved-game Continue/discard path with two team labels, and updated the README. Scoreboard tests cover 360×740 at system font scales 1.3 and 1.5 plus 740×360 landscape.
 - Existing QA conventions: screenshots in `docs/qa/` (phone/small/tablet, portrait/landscape, font scale 1.5), release process in `README.md` ("Building the release APK", "Bumping the version"), Android toolchain notes in the root `step-0.md`/`step-9.md`/`step-10.md` (JDK 17, `ANDROID_HOME`, emulator `emulator-5554`).
 
 ## Goal

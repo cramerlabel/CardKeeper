@@ -39,9 +39,25 @@ Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of steps [3](./
 
 ## Handoff (fill in when done)
 - Files created/changed:
+  - Added `src/app/spades/scoreboard.tsx` and `src/features/spadesScoreboard/spadesScoreboardScreen.test.tsx`.
+  - Updated `src/games/registry.ts` to make Spades available, plus the registry and home screen tests.
+  - Updated `README.md` so Spades is listed as playable.
 - Layout breakpoints/decisions:
+  - Phones below 600dp in portrait use dense, side-by-side team panels followed by dealer/leader text, Enter bids/results plus Change bids, then independently scrolling history.
+  - Landscape at any width and portrait tablets (`width >= 600dp`) use a left column for panels and hand actions with history on the right.
+  - Header/title and panel copy use `useTextScale` with capped font multipliers; tests cover 1.3 and 1.5 system font scale at 360×740.
+- Route/store contracts used:
+  - `/spades/hand` opens for both new bids/results and bid changes. History rows open `/spades/hand?handId=<encoded id>`.
+  - `selectTotals`, `selectBags`, `selectDealer`, `selectHandNumber`, and `selectHandResults` feed the screen. A draft is any non-null `currentGame.draftBids`, and clearing it calls `saveDraftBids(null)`.
+  - The menu uses the store's `undoLastHand`, `finishGame`, and `abandonGame`, surfacing `ActionResult` failures through an alert.
 - What the game-over screen needs (selectors/routes):
+  - Focus-only `status === 'finished'` navigation now replaces to `/spades/game-over` (as `never` until step 9 adds the route).
+  - Step 9 still needs `selectResult`, persisted `history`, the shared team labels, and the current game's target/config.
 - Known issues:
+  - The redirect has no target screen until step 9 is implemented, by design. A finished game can remain on the scoreboard until then.
+  - Full device/emulator visual QA remains for step 10.
 - Updates made to later step plans:
+  - Step 9 now records the scoreboard action labels, route transition, and the fact that `SpadesHistory` currently expects an edit callback.
+  - Step 10 now records the go-live and large-font test coverage plus remaining emulator QA.
 
 **Before ending:** update `spades-step-09.md` and `spades-step-10.md`; commit `Spades step 8: scoreboard screen`.

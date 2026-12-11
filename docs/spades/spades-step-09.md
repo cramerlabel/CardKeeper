@@ -28,8 +28,29 @@ Celebrate the result, show the final breakdown, and offer next actions.
 
 ## Handoff (fill in when done)
 - Files created/changed:
-- "Review hands" decision:
+  - Added `src/features/spadesGameOver/summary.ts` and `summary.test.ts`.
+  - Added `src/features/spadesGameOver/SpadesResults.tsx` and
+    `spadesGameOverScreen.test.tsx`.
+  - Added `src/app/spades/game-over.tsx` and registered its fade transition in `src/app/_layout.tsx`.
+  - Generalised `SpadesHistory` so omitting `onPressHand` produces accessible read-only rows.
+  - Updated the Spades setup screen to prefer the newest finished game's player names for New game.
+- "Review hands" decision: the game-over screen switches to an in-place read-only `SpadesHistory`
+  with no edit callback; hardware back closes the review before leaving the result. The finished
+  game's scores cannot be edited from this flow.
+- Summary contract: `buildSpadesSummary(result, players, config)` returns `winner`, `leaders`,
+  `hasChampion`, headline/subline copy, two ordered team rows with final score/bags/penalty totals
+  and emphasis, plus optional per-player Nil/Blind Nil highlights. Early finishes never invent an
+  engine winner; a unique score leader is emphasised, while an exact tie uses the handshake state.
+- Navigation/persistence: the screen uses a finished `currentGame`, otherwise `history[0]`. Every
+  exit clears only `currentGame`, so the completed game remains in history and `selectHasSavedGame`
+  stays false. Setup reads the newest history entry to prefill all four names.
 - Known issues:
+  - Phone portrait and short-landscape emulator checks passed, including a target-200 finish,
+    bag-penalty/Nil highlights, read-only hand review, history fallback, and setup-name prefill.
+    Broader phone/tablet/rotation QA remains with step 10.
 - Updates made to later step plans:
+  - Step 10 records the summary, history-review, route fallback, prefill, and completed automated
+    coverage to include in its full QA pass.
+- Verification: `npm run lint`, `npm run typecheck`, and all 67 Jest suites (946 tests) pass.
 
 **Before ending:** update `spades-step-10.md`; commit `Spades step 9: game over`.

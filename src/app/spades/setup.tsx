@@ -55,10 +55,14 @@ export default function SpadesSetupScreen() {
   const { styles } = useTheme(baseStyles);
   const hydrated = useSpadesHydrated();
   const startGame = useSpadesStore((state) => state.startGame);
+  const recentPlayers = useSpadesStore((state) => state.history[0]?.players ?? null);
   const { width } = useResponsive();
   const teamCardsSideBySide = width >= MEDIUM_MIN_WIDTH;
 
-  const [rawNames, setRawNames] = useState<string[]>(() => Array<string>(PLAYER_COUNT).fill(''));
+  const prefilled = recentPlayers !== null;
+  const [rawNames, setRawNames] = useState<string[]>(() =>
+    recentPlayers ? [...recentPlayers] : Array<string>(PLAYER_COUNT).fill(''),
+  );
   const [target, setTarget] = useState<SpadesTarget>(500);
   const [blindNil, setBlindNil] = useState<BlindNilChoice>('on');
   const [dealer, setDealer] = useState<FirstDealerChoice>('random');
@@ -67,6 +71,7 @@ export default function SpadesSetupScreen() {
 
   useEffect(() => {
     let active = true;
+    if (prefilled) return () => undefined;
     void loadLastNameList(AsyncStorage, SPADES_NAMES_STORAGE_KEY, PLAYER_COUNT).then((saved) => {
       if (!active || !saved || edited.current) return;
       setRawNames(Array.from({ length: PLAYER_COUNT }, (_, index) => saved[index] ?? ''));
@@ -74,7 +79,7 @@ export default function SpadesSetupScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [prefilled]);
 
   const { valid, errors, names: effectiveNames } = validateNameList(rawNames);
   const selectedTarget = TARGET_OPTIONS.find((option) => option.value === target);

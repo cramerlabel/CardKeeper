@@ -18,7 +18,8 @@ import type { SpadesHistoryRow, SpadesHistoryTeam } from './history';
 export interface SpadesHistoryProps {
   /** Newest-first rows from `buildSpadesHistory`. */
   rows: readonly SpadesHistoryRow[];
-  onPressHand: (handId: string) => void;
+  /** Omit for a read-only result/history view. */
+  onPressHand?: (handId: string) => void;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -26,7 +27,7 @@ interface RowViewProps {
   row: SpadesHistoryRow;
   pointSize: number;
   metaSize: number;
-  onPressHand: (handId: string) => void;
+  onPressHand?: (handId: string) => void;
 }
 
 function signedPoints(points: number): string {
@@ -115,15 +116,8 @@ const TeamScore = memo(function TeamScore({
 
 const RowView = memo(function RowView({ row, pointSize, metaSize, onPressHand }: RowViewProps) {
   const { styles } = useTheme(baseStyles);
-
-  return (
-    <Pressable
-      onPress={() => onPressHand(row.id)}
-      accessibilityRole="button"
-      accessibilityLabel={describeHistoryRow(row)}
-      accessibilityHint="Opens this hand for editing"
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-    >
+  const contents = (
+    <>
       <View style={styles.rowHeading} importantForAccessibility="no-hide-descendants">
         <Text maxFontSizeMultiplier={1.2} style={[styles.handNumber, { fontSize: pointSize }]}>
           Hand {row.handNumber}
@@ -179,6 +173,26 @@ const RowView = memo(function RowView({ row, pointSize, metaSize, onPressHand }:
           ) : null}
         </View>
       ) : null}
+    </>
+  );
+
+  if (!onPressHand) {
+    return (
+      <View accessible accessibilityLabel={describeHistoryRow(row)} style={styles.row}>
+        {contents}
+      </View>
+    );
+  }
+
+  return (
+    <Pressable
+      onPress={() => onPressHand(row.id)}
+      accessibilityRole="button"
+      accessibilityLabel={describeHistoryRow(row)}
+      accessibilityHint="Opens this hand for editing"
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      {contents}
     </Pressable>
   );
 });

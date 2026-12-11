@@ -228,6 +228,29 @@ describe('SpadesSetupScreen', () => {
     ]);
   });
 
+  it('prefills the latest finished game players after its current game is cleared', async () => {
+    act(() => {
+      useSpadesStore.getState().startGame({
+        names: ['Ann', 'Bob', 'Cy', 'Dee'],
+        target: 200,
+        blindNil: true,
+        firstDealer: 0,
+      });
+      useSpadesStore.getState().addHand([
+        { kind: 'blindNil', bid: 0, tricks: 0 },
+        { kind: 'bid', bid: 13, tricks: 13 },
+        { kind: 'blindNil', bid: 0, tricks: 0 },
+        { kind: 'nil', bid: 0, tricks: 0 },
+      ]);
+      useSpadesStore.getState().abandonGame();
+    });
+
+    const renderer = await render();
+    expect(
+      nameFields(renderer).map((field: { props: TextInputProps }) => field.props.value),
+    ).toEqual(['Ann', 'Bob', 'Cy', 'Dee']);
+  });
+
   it('does not overwrite a typed name with late saved-name loading', async () => {
     await AsyncStorage.setItem(
       SPADES_NAMES_STORAGE_KEY,

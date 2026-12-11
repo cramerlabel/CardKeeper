@@ -110,4 +110,19 @@ describe('Spades scoreboard components', () => {
     expect(pressable.props.accessibilityLabel).toContain('Alice Nil made');
     expect(pressable.props.accessibilityLabel).toContain('missed contract');
   });
+
+  it('renders history rows read-only when no edit callback is provided', () => {
+    act(() => {
+      renderer = create(<SpadesHistory rows={[row]} />);
+    });
+
+    const readOnly = renderer!.root.find(
+      (node) =>
+        node.props.accessible === true &&
+        typeof node.props.accessibilityLabel === 'string' &&
+        node.props.accessibilityLabel.startsWith('Hand 1.'),
+    );
+    expect(readOnly.props.accessibilityRole).toBeUndefined();
+    expect(readOnly.props.accessibilityHint).toBeUndefined();
+  });
 });

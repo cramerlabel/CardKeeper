@@ -5,6 +5,11 @@ Read [spades-plan.md](./spades-plan.md) first, then the Handoffs of **all** earl
 ## Context from previous steps
 - Spades is fully playable (setup, scoreboard, hand entry, game-over). No new native dependencies were added for Spades, so a native Android regeneration should only be needed if other games (cribbage `react-native-svg`) added some since the last release — check `git log` and `package.json`.
 - Step 8 made Spades available on the home grid, wired its saved-game Continue/discard path with two team labels, and updated the README. Scoreboard tests cover 360×740 at system font scales 1.3 and 1.5 plus 740×360 landscape.
+- Step 9 added the finished-game route, fallback to the newest history entry, target/floor/early
+  summary copy, final score/bag/penalty rows, Nil and Blind Nil highlights, and an in-place read-only
+  hand review. New game pre-fills all four names from the newest completed game. Finished games stay
+  in history and are excluded from Continue. Game-over summary/screen/setup tests cover the guards,
+  actions, read-only review, history fallback, short landscape, target wins and early finishes.
 - Existing QA conventions: screenshots in `docs/qa/` (phone/small/tablet, portrait/landscape, font scale 1.5), release process in `README.md` ("Building the release APK", "Bumping the version"), Android toolchain notes in the root `step-0.md`/`step-9.md`/`step-10.md` (JDK 17, `ANDROID_HOME`, emulator `emulator-5554`).
 
 ## Goal
@@ -14,6 +19,8 @@ Verify Spades end to end, fix what's found, update docs, and cut a release build
 1. Full automated check: `npm run lint && npm run typecheck && npm test` (and coverage for `src/games/spades/**` and the new `src/features/spades*` helpers — pure logic should be ~100%).
 2. Cross-check rules vs engine: play through worked examples from `src/games/rules/spades.ts` by hand in the app and confirm the numbers (made/missed bid, bags and the 10-bag penalty, nil/blind nil, nil tricks as bags, both teams over target, floor loss).
 3. Emulator QA with screenshots saved to `docs/qa/` (names like `spades-phone-scoreboard.png`, `spades-small-hand-font15.png`, `spades-tablet-hand.png`, `spades-gameover.png`): phone + small phone + tablet, portrait + landscape, font scale 1.5; setup with keyboard open; hand entry with all bid kinds; draft bids across an app restart; edit an old hand that changes a bag penalty and the winner; undo; end early; abandon; Continue card with several saved games (gin + cribbage + spades); ErrorBoundary reset clears spades.
+   Include target and floor game-over outcomes, verify the Nil/Blind Nil and bag-penalty callouts,
+   exercise read-only "Review hands", and confirm New game restores the completed game's four names.
 4. Accessibility pass: labels on chips/steppers/panels, 48dp targets, contrast (`src/theme/contrast.test.ts` must stay green; warning/danger colours used by the bag meter need checking), screen-reader reading order of the hand-entry form.
 5. Performance/robustness: a 30+ hand game scrolls smoothly; corrupt `card-keeper/spades` storage does not crash on launch.
 6. Docs: README (playable games sentence, any features list, "Adding a new game" unchanged), mark the spades plan files as complete (add a short "Status: done" line at the top of `spades-plan.md`), and remove any stale "coming soon" wording for Spades.

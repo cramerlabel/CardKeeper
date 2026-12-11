@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Alert } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import SpadesHandScreen from '@/app/spades/hand';
@@ -7,6 +7,7 @@ import { Button } from '@/components/Button';
 import { HandPreviewSummary } from '@/features/spadesHandEntry/HandPreviewSummary';
 import { PlayerHandCard } from '@/features/spadesHandEntry/PlayerHandCard';
 import { useSpadesStore } from '@/games/spades/store';
+import * as responsive from '@/hooks/useResponsive';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -220,5 +221,49 @@ describe('Spades hand-entry screen', () => {
       expect.any(Array),
     );
     alert.mockRestore();
+  });
+
+  it('stacks teams in short landscape so neither partnership is clipped', async () => {
+    const responsiveSpy = jest.spyOn(responsive, 'useResponsive').mockReturnValue({
+      width: 740,
+      height: 360,
+      sizeClass: 'medium',
+      isLandscape: true,
+      isDense: true,
+      scale: (value) => value,
+      maxContentWidth: 720,
+    });
+    act(start);
+
+    try {
+      const renderer = await render();
+      const layout = renderer.root.findByProps({ testID: 'spades-team-entry-layout' });
+      expect(StyleSheet.flatten(layout.props.style).flexDirection).toBeUndefined();
+      act(() => renderer.unmount());
+    } finally {
+      responsiveSpy.mockRestore();
+    }
+  });
+
+  it('keeps tablet partnerships side by side in portrait', async () => {
+    const responsiveSpy = jest.spyOn(responsive, 'useResponsive').mockReturnValue({
+      width: 800,
+      height: 1280,
+      sizeClass: 'medium',
+      isLandscape: false,
+      isDense: false,
+      scale: (value) => value,
+      maxContentWidth: 720,
+    });
+    act(start);
+
+    try {
+      const renderer = await render();
+      const layout = renderer.root.findByProps({ testID: 'spades-team-entry-layout' });
+      expect(StyleSheet.flatten(layout.props.style).flexDirection).toBe('row');
+      act(() => renderer.unmount());
+    } finally {
+      responsiveSpy.mockRestore();
+    }
   });
 });

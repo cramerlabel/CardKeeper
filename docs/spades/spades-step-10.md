@@ -36,8 +36,35 @@ Verify Spades end to end, fix what's found, update docs, and cut a release build
 
 ## Handoff (fill in when done)
 - Test/coverage results:
+  - `npm run lint`, `npm run typecheck`, and all 67 Jest suites / 948 tests pass.
+  - `npx expo-doctor` passes 20/20 and `npx expo install --check` reports current
+    dependencies. Expo SDK 58 native pins were aligned to 58.1.2 / current patch releases.
+  - Spades coverage: 96.17% statements, 90.23% branches, 96.19% functions, 97.06% lines;
+    `src/games/spades/engine/**` is 100% statements, functions and lines.
+  - Release QA used Pixel 7 API 35 and Pixel Tablet API 35 emulators. Verified setup with the
+    keyboard open; draft bids across an app kill/restart; Continue; made/missed contracts;
+    regular Nil, failed Blind Nil, Nil tricks as bags; 10-bag penalties (including replay after an
+    old-hand edit); target, both-over-target, floor and early finishes; read-only hand review;
+    New game name prefill; undo; 32-hand history scrolling; three simultaneous saved games
+    (Gin Rummy, Cribbage, Spades); and corrupt Spades storage recovery.
+  - Portrait/landscape screenshots cover phone, compact font-scale-1.5 phone and tablet. The
+    accessibility trees expose labelled bids, steppers, panels, menus and read-only history;
+    contrast tests remain green and controls retain 48dp targets.
 - Bugs found and fixed:
+  - Removed a `spades/engine/game.ts` ↔ `scoring.ts` require cycle. Its Metro warning banner had
+    covered the pinned hand-entry action bar in development.
+  - Changed hand entry to use the shortest responsive dimension for two-column partnership
+    grouping. Compact phone landscape now stacks teams without clipping; tablet portrait and
+    landscape keep both partnerships side by side.
 - Remaining known issues:
+  - None blocking for Spades. Spoken TalkBack and physical-device/iOS QA were not available;
+    emulator rendering here uses SwiftShader, so animation/frame-rate feel was not treated as
+    a substitute for real mid-range hardware.
 - Release version / artefact location:
+  - Card Keeper **1.3.0 / versionCode 4**.
+  - `dist/CardKeeper-1.3.0.apk` (72 MB). Signed and verified with the existing release key;
+    certificate SHA-256 `118e4787a3066be287e9788e270f4bc4964ecd5540debf145486053cb48e3eb9`.
+  - The initial clean release build took about 14 minutes; the final incremental rebuild took
+    about 40 seconds. The APK installs and passes the release smoke path.
 
 **Before ending:** commit `Spades step 10: QA and release`.

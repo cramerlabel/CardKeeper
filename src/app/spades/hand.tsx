@@ -95,7 +95,7 @@ function SpadesHandFormScreen({ game, editing }: { game: SpadesGame; editing: Ha
   const addHand = useSpadesStore((state) => state.addHand);
   const updateHand = useSpadesStore((state) => state.updateHand);
   const saveDraftBids = useSpadesStore((state) => state.saveDraftBids);
-  const { isLandscape, width } = useResponsive();
+  const { height, width } = useResponsive();
   const scale = useTextScale();
   const [baseline] = useState<SpadesHandForm>(() =>
     editing ? initFromHand(editing) : initFromDraft(game.draftBids),
@@ -132,7 +132,7 @@ function SpadesHandFormScreen({ game, editing }: { game: SpadesGame; editing: Ha
   const bidsStarted = form.bids.some((choice) => choice !== null);
   const tricksStarted = form.tricks.some((value) => value !== null);
   const formReady = canScore(form) && preview !== null;
-  const twoColumns = isLandscape || width >= MEDIUM_MIN_WIDTH;
+  const twoColumns = Math.min(width, height) >= MEDIUM_MIN_WIDTH;
 
   const update = (next: SpadesHandForm) => {
     setForm(next);
@@ -233,7 +233,10 @@ function SpadesHandFormScreen({ game, editing }: { game: SpadesGame; editing: Ha
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={[styles.teams, twoColumns && styles.teamsWide]}>
+        <View
+          testID="spades-team-entry-layout"
+          style={[styles.teams, twoColumns && styles.teamsWide]}
+        >
           {([0, 1] as const).map((team) => (
             <TeamEntryGroup
               key={team}

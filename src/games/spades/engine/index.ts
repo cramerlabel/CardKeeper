@@ -17,7 +17,6 @@ export {
   ERROR_TRICKS_SUM_PREFIX,
   InvalidHandError,
   createHandRecord,
-  rebuildHands,
   validateHand,
 } from './game';
 export {
@@ -28,6 +27,7 @@ export {
   computeTotals,
   getOutcome,
   isGameOver,
+  rebuildHands,
   scoreHand,
 } from './scoring';
 export { dealerOf, nextPlayer, partnerOf, teamOf, teamPlayers } from './teams';

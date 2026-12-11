@@ -1,5 +1,7 @@
 # Spades — overview and step index
 
+Status: done
+
 Read this file first in **every** step session, then the step's own `spades-step-NN.md`.
 
 ## Goal

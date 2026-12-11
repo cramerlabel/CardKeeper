@@ -1,4 +1,4 @@
-import { InvalidHandError, validateHand } from './game';
+import { InvalidHandError, createHandRecord, validateHand } from './game';
 import { dealerOf, teamPlayers } from './teams';
 import type {
   GameContext,
@@ -153,6 +153,19 @@ export function getOutcome(totals: readonly [number, number], config: SpadesConf
   if (floor0) return { winner: 1, reason: 'floor' };
   if (floor1) return { winner: 0, reason: 'floor' };
   return { winner: null, reason: null };
+}
+
+/** Replays entries in order, renumbering them and stopping after a deciding hand. */
+export function rebuildHands(
+  entries: readonly Pick<HandRecord, 'id' | 'input'>[],
+  ctx: GameContext,
+): HandRecord[] {
+  const hands: HandRecord[] = [];
+  for (const entry of entries) {
+    hands.push(createHandRecord(entry.id, hands.length + 1, entry.input, ctx.config));
+    if (getOutcome(computeTotals(hands, ctx), ctx.config).winner !== null) break;
+  }
+  return hands;
 }
 
 export function isGameOver(hands: readonly HandRecord[], ctx: GameContext): boolean {

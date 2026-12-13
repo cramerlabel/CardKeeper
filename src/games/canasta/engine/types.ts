@@ -59,3 +59,42 @@ export interface InitialMeldWarning {
   melded: number;
   message: string;
 }
+
+export type SideHandResult = SideHandScore & {
+  totalBefore: number;
+  totalAfter: number;
+  initialMeldRequired: number;
+};
+
+export interface HandResult {
+  id: string;
+  number: number;
+  dealer: PlayerIndex;
+  input: HandInput;
+  sides: readonly [SideHandResult, SideHandResult];
+  warnings: readonly InitialMeldWarning[];
+}
+
+export interface Outcome {
+  winner: TeamIndex | null;
+}
+
+export interface SideStats {
+  naturalCanastas: number;
+  mixedCanastas: number;
+  redThrees: number;
+  timesOut: number;
+  concealedOuts: number;
+  bestHand: number | null;
+  worstHand: number | null;
+}
+
+export type GameStats = readonly [SideStats, SideStats];
+
+export interface GameResult {
+  winner: TeamIndex | null;
+  totals: readonly [number, number];
+  margin: number;
+  handsPlayed: number;
+  stats: GameStats;
+}

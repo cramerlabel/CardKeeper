@@ -18,6 +18,16 @@ export {
 export type { CanastaModeOption, CardValueOption } from './config';
 export { dealerOf, teamOf, teamPlayers } from './players';
 export {
+  InvalidHandError,
+  computeHandResults,
+  computeResult,
+  computeTotals,
+  createHandRecord,
+  getOutcome,
+  isGameOver,
+  rebuildHands,
+} from './game';
+export {
   ERROR_COMBINED_CARD_POINTS,
   ERROR_FINISH,
   ERROR_HAND_SIDES,
@@ -40,12 +50,18 @@ export type {
   CanastaMode,
   CardValueCategory,
   GameContext,
+  GameResult,
+  GameStats,
   HandFinish,
   HandInput,
   HandRecord,
+  HandResult,
   InitialMeldWarning,
+  Outcome,
   PlayerIndex,
   SideHandInput,
+  SideHandResult,
   SideHandScore,
+  SideStats,
   TeamIndex,
 } from './types';

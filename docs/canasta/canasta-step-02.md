@@ -92,16 +92,53 @@ npm run lint && npm run typecheck && npm test
 
 ## Handoff (fill in when done)
 
-- Scope completed/deferred:
+- Scope completed/deferred: completed deterministic Canasta hand replay, running totals, deciding-hand truncation, outcome resolution, dealer enrichment, advisory initial-meld warnings, and final per-side statistics. Deferred persistence, selectors, and edit UI to Step 3 and later steps.
 - Files created/changed:
+  - `src/games/canasta/engine/game.ts`
+  - `src/games/canasta/engine/game.test.ts`
+  - `src/games/canasta/engine/types.ts`
+  - `src/games/canasta/engine/index.ts`
+  - `docs/canasta/canasta-step-02.md` (this Handoff)
+  - `docs/canasta/canasta-step-03.md` (actual Step 2 API recorded)
 - Actual `HandResult`/`Outcome`/`GameResult`/stats shapes:
+  - `SideHandResult = SideHandScore & { totalBefore: number; totalAfter: number; initialMeldRequired: number }`
+  - `HandResult = { id: string; number: number; dealer: PlayerIndex; input: HandInput; sides: readonly [SideHandResult, SideHandResult]; warnings: readonly InitialMeldWarning[] }`
+  - `Outcome = { winner: TeamIndex | null }`
+  - `SideStats = { naturalCanastas: number; mixedCanastas: number; redThrees: number; timesOut: number; concealedOuts: number; bestHand: number | null; worstHand: number | null }`
+  - `GameStats = readonly [SideStats, SideStats]`
+  - `GameResult = { winner: TeamIndex | null; totals: readonly [number, number]; margin: number; handsPlayed: number; stats: GameStats }`
+  - No `nextDealer` or final-dealer field was added to `GameResult`; Step 3's `selectDealer` derives the next dealer from `hands.length + 1`.
+- Public aggregation functions:
+  - `createHandRecord(id: string, number: number, input: HandInput, context: GameContext): HandRecord`
+  - `rebuildHands(entries: readonly Pick<HandRecord, 'id' | 'input'>[], context: GameContext): HandRecord[]`
+  - `computeHandResults(hands: readonly HandRecord[], context: GameContext): HandResult[]`
+  - `computeTotals(hands: readonly HandRecord[], context: GameContext): readonly [number, number]`
+  - `getOutcome(totals: readonly [number, number], config: CanastaConfig): Outcome`
+  - `isGameOver(hands: readonly HandRecord[], context: GameContext): boolean`
+  - `computeResult(hands: readonly HandRecord[], context: GameContext): GameResult`
 - Replay, renumbering, and truncation behavior (including the discarded-hand count):
+  - `createHandRecord` validates with `validateHand`, deep-copies both side inputs and the finish object, and throws instead of producing an invalid record.
+  - `rebuildHands` processes entries in order and assigns fresh numbers starting at 1. It uses only `id` and `input`, so persisted numbers, scores, totals, and other derived fields are ignored.
+  - Replay stops immediately after the first `getOutcome` winner. All later entries are unvalidated and omitted; the UI's confirmation count is `entries.length - result.length`.
+  - `rebuildHands` maintains totals in one pass and produces deterministic output for the same entries and context.
 - Tie and game-end rules as implemented:
+  - Equal totals always return `winner: null`, including an exact tie at or above 5,000.
+  - Otherwise the strictly higher total wins only when that winning total is at or above the config target.
+  - `margin` is the positive winner-minus-opponent difference for a decided result and `0` while no winner exists.
+  - `computeTotals` returns `[0, 0]` for an empty replay and seating-side order for both modes.
 - Edit/recompute behavior and warnings:
+  - `computeHandResults` recalculates each side's score, `totalBefore`, `totalAfter`, initial-meld requirement, and warnings from the replayed pre-hand totals.
+  - Advisory warnings do not reject a hand. A later meld below a requirement changed by an earlier edit is still retained and scored.
+  - If an edit removes a deciding result, `winner` becomes `null`; if it makes an earlier hand decisive, that and later entries after the decisive prefix are omitted by `rebuildHands`.
+  - Dealer information is derived from the renumbered hand number, first dealer, and mode.
 - `InvalidHandError` shape and messages:
-- Tests run, counts, and coverage:
+  - `InvalidHandError extends Error`, has `readonly errors: string[]`, copies the validation messages, uses `InvalidHandError` as `name`, and joins the messages with `; ` for `message`.
+  - It carries the exact Step 1 `validateHand` messages in validation order; no new validation copy was added.
+- Tests run, counts, and coverage: focused `npm test -- canasta --runInBand` passed 4 suites and 103 tests; the new `game.test.ts` covers 20 aggregation/replay cases. The required full `npm run lint && npm run typecheck && npm test` passed lint and typecheck plus 71 suites and 1,051 tests. Coverage was not collected; focused tests cover the Step 2 replay, outcome, warning, and statistics branches.
 - Known issues/gotchas:
-- Step 3 files updated for the real API:
-- Commit:
+  - `scoreHand`, `computeHandResults`, `computeTotals`, and `computeResult` assume already-validated `HandRecord` inputs. `createHandRecord` and `rebuildHands` are the validation boundaries.
+  - `GameResult.bestHand` is the highest single-hand score and `worstHand` is the lowest, including negative scores.
+- Step 3 files updated for the real API: `canasta-step-03.md` now includes the exact result/stat types, linear replay/truncation contract, and the public aggregation signatures above.
+- Commit: `Canasta step 2: aggregation and outcome` (created after final verification with the standard co-author trailer)
 
 **Before ending:** patch `canasta-step-03.md` with the real aggregation API and commit `Canasta step 2: aggregation and outcome`. Do not start Step 3.
